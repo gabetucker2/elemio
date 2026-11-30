@@ -1,7 +1,8 @@
 # elem.io
 
-No AI was used in the making of this game.
+AI was only used for:
+* Low-level systems programming, e.g., to fix compatibility issues that have less to do with the actual game than getting the code set up properly on various types of machines.
 
 ## Links
-* MONOGAME (getting started): https://docs.monogame.net/articles/tutorials/getting_started/index.html
+* MONOGAME: https://docs.monogame.net/articles/tutorials/building_2d_games/index.html
 * 
