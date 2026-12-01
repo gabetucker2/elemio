@@ -40,7 +40,7 @@ public static class Map_Client
 
         foreach (Vector2 grid_pos in Map_Client_Data.render_grids_at)
         {
-            Draw_Shapes.Draw_Line(
+            Draw_Shapes.Draw_Plus(
                 sprite_batch,
                 _origin_line_texture,
                 grid_pos,

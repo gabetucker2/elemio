@@ -9,5 +9,5 @@ public enum Server_Client
 public enum Coord_Type
 {
     Respect_To_Camera,
-    Respect_To_Coords
+    Respect_To_Global
 }

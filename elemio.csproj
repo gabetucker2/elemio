@@ -1,0 +1,29 @@
+<Project DefaultTargets="Build">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <RunProject>Platforms/DesktopVK/elemio.DesktopVK.csproj</RunProject>
+    <RunProject Condition="'$(OS)' == 'Windows_NT'">Platforms/WindowsDX12/elemio.WindowsDX12.csproj</RunProject>
+  </PropertyGroup>
+
+  <Target Name="Restore">
+    <MSBuild Projects="$(RunProject)" Targets="Restore" Properties="Configuration=$(Configuration)" />
+  </Target>
+
+  <Target Name="Build">
+    <MSBuild Projects="$(RunProject)" Targets="Build" Properties="Configuration=$(Configuration)" />
+  </Target>
+
+  <Target Name="ComputeRunArguments">
+    <PropertyGroup>
+      <RunCommand>dotnet</RunCommand>
+      <RunArguments>run --project &quot;$(RunProject)&quot; --configuration $(Configuration) --no-restore</RunArguments>
+      <RunWorkingDirectory>$(MSBuildProjectDirectory)</RunWorkingDirectory>
+    </PropertyGroup>
+  </Target>
+
+  <Target Name="Run">
+    <Exec Command="dotnet run --project &quot;$(RunProject)&quot; --configuration $(Configuration) --no-restore" />
+  </Target>
+</Project>

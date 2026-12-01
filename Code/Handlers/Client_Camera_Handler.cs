@@ -42,7 +42,7 @@ public static class Client_Camera_Handler
                 window_bottom_border_y
             ),
             // Offset with cam position so it doesn't follow camera
-            Coord_Type.Respect_To_Coords => new Vector2(
+            Coord_Type.Respect_To_Global => new Vector2(
                 window_right_border_x,
                 window_bottom_border_y
             ) + camera_center,

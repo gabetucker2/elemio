@@ -32,26 +32,24 @@ public class Data_Elems
         // TN
         public int TN
         {
-            get;
-            private set
-            {
+            get {
                 if (_t1s.Length != _tn) // Crash program if incorrect amount of T1s entered into T2/T3/T4
                     throw new Exception($"{_tn} '_t1s' expected; {_t1s.Length} received.");
-                this = _t1s.Length;
+                return _t1s.Length;
             }
+            set;
         }
 
         // T1 storage
         private T1[] t1s = null;
         public static T1[] T1s
         {
-            get;
-            set
-            {
+            get {
                 if (_tn != _t1s)
                     throw new Exception($"_tn ({_tn}) != _t1s.Length ({_t1s.Length}).");
-                this = _t1s;
+                return _t1s;
             }
+            set;
         }
 
         public float Calc_Counter_Mult_Against(Elem _against) // Return a multiplier to account for this element against that element

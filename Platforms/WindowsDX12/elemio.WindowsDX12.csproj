@@ -20,12 +20,14 @@
   <ItemGroup>
     <Compile Include="..\..\Source\**\*.cs" />
     <Compile Include="..\..\Code\Data\Client_Settings.cs" Link="Code\Data\Client_Settings.cs" />
-    <Compile Include="..\..\Code\Data\Enums.cs" Link="Code\Data\Enums.cs" />
+    <Compile Include="..\..\Code\Data\Data_Enums.cs" Link="Code\Data\Data_Enums.cs" />
     <Compile Include="..\..\Code\UI\Map_Client.cs" Link="Code\UI\Map_Client.cs" />
     <Compile Include="..\..\Code\Visuals\Draw_Shapes.cs" Link="Code\Visuals\Draw_Shapes.cs" />
     <Compile Include="..\..\Code\Data\Map_Client_Data.cs" Link="Code\Data\Map_Client_Data.cs" />
     <Compile Include="..\..\Code\Handlers\Client_Camera_Handler.cs" Link="Code\Handlers\Client_Camera_Handler.cs" />
     <Compile Include="..\..\Code\Handlers\Windows_Handler.cs" Link="Code\Handlers\Windows_Handler.cs" />
+    <Compile Include="..\..\Code\Math\Math_Functions.cs" Link="Code\Math\Math_Functions.cs" />
+    <Compile Include="..\..\Code\Math\Math_Structs.cs" Link="Code\Math\Math_Structs.cs" />
   </ItemGroup>
   <ItemGroup>
     <UpToDateCheckInput Include="..\..\Content\Assets\**\*" />
