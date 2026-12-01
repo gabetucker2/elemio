@@ -10,6 +10,5 @@ public static class Client_Settings
     // Map
     public static Color Background_Color { get; set; } = Color.Black;
     public static Color map_gridline_color = Color.Gray;
-    public const int map_gridline_length = 100;
-    public const int map_gridline_thickness = 3;
+    public const int line_thickness = 5;
 }

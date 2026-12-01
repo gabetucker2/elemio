@@ -1,55 +1,41 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
 namespace elemio;
 
-public class Data_Elems
+public static class Data_Elems
 {
 
     // Elem meta
-    public Dictionary <string,Elem> elems = []; // key: string Name_English ; val: Elem elem
+    private readonly static Dictionary <string,Elem> elems; // key: string Name_English ; val: Elem elem
 
-    public static struct Elem(string _name_english_first_cap, string _name_cryptic_first_cap, int _tn, T1[] _t1s)
-    {
-        // Naming stuff
-        public string Name_English
-        {
-            readonly get => name_cryptic_first_cap;
-            readonly set => _name_english_first_cap;
-        }
-        private readonly string name_cryptic_first_cap;
+    public readonly struct Elem {
+        public readonly int TN;
+        public readonly T1[] T1s;
 
-        public string Name_Cryptic
-        {
-            readonly get => name_cryptic_stylized;
-            private set
-            {
-                name_cryptic_first_cap = _name_cryptic_first_cap;
-                name_cryptic_stylized =
-                    _name_cryptic_first_cap.ToUpper().Replace('u','v').Replace('U','V');
-            }
-        }
-        private readonly string name_cryptic_first_cap;
-        private string name_cryptic_stylized;
+        private readonly string _name_english_first_cap; // raw name input
+        private readonly string _name_cryptic_first_cap; // raw name input
 
-        // TN
-        public int TN
+        public Elem(string _name_english_first_cap, string _name_cryptic_first_cap, int _tn, T1[] _t1s)
         {
-            get {
-                if (_t1s.Length != _tn) // Crash program if incorrect amount of T1s entered into T2/T3/T4
-                    throw new Exception($"{_tn} '_t1s' expected; {_t1s.Length} received.");
-                return _t1s.Length;
-            }
-            set;
+            this._name_english_first_cap = _name_english_first_cap;
+            this._name_cryptic_first_cap = _name_cryptic_first_cap;
+
+            T1s = _t1s;
+            TN = T1s.Length;
+
+            // Crash program if incorrect amount of T1s entered into T2/T3/T4
+            if (TN != _tn)
+                throw new Exception($"{_tn} '_t1s' expected; {TN} received.");
         }
 
-        // T1 storage
-        private T1[] t1s = null;
-        public static T1[] T1s
-        {
-            get {
-                if (_tn != _t1s)
-                    throw new Exception($"_tn ({_tn}) != _t1s.Length ({_t1s.Length}).");
-                return _t1s;
-            }
-            set;
+        public string Name_English => _name_english_first_cap;
+        public string Name_Cryptic => _name_cryptic_first_cap;
+        public string Name_Cryptic_Stylized => _name_cryptic_first_cap.ToUpper().Replace('u', 'v').Replace('U', 'V');
+
+        public bool Equals(Elem other) {
+            return Name_English == other.Name_English;
         }
 
         public float Calc_Counter_Mult_Against(Elem _against) // Return a multiplier to account for this element against that element
@@ -58,7 +44,7 @@ public class Data_Elems
             {
                 foreach (T1_Counter _t1_counter in t1_counters)
                 {
-                    if (_t1_counter.Counterer == _this_t1 && _t1_counter.Countered == _that_t1)
+                    if (_t1_counter.Counterer.Elem.Equals(_this_t1) && _t1_counter.Countered.Elem.Equals(_that_t1))
                         return true;
                 }
                 return false;
@@ -70,9 +56,9 @@ public class Data_Elems
                 foreach (T1 _that_t1 in _against.T1s)
                 {
                     if (This_Counters_That(_this_t1, _that_t1))
-                        _working_mult += counter_mult_offset_per_t1;
+                        _working_mult += Server_Settings.counter_mult_offset_per_t1;
                     else if (This_Counters_That(_that_t1, _this_t1))
-                        _working_mult -= counter_mult_offset_per_t1;
+                        _working_mult -= Server_Settings.counter_mult_offset_per_t1;
                 }
             }
 
@@ -83,51 +69,42 @@ public class Data_Elems
     // T1 ~ T1 ~ T1 ~ T1 ~ T1 ~ T1 ~ T1 ~ T1 ~ T1 ~ T1 ~ T1 ~ T1
     // Tier 1 Elements section
 
-    public static struct T1(string _name_english_first_cap, string _name_cryptic_first_cap, T1[] _t1s)
+    public struct T1(string _name_english_first_cap, string _name_cryptic_first_cap, T1[] _t1s)
     {
         private const int _tn = 1;
         public Elem Elem
         {
-            get => elems[Elem.name_english];
-            private set => elems[Elem.name_english] = new Elem(_name_english_first_cap, _name_cryptic_first_cap, _tn, _t1s);
+            get => elems[Elem.Name_English];
+            private set => elems[Elem.Name_English] = new Elem(_name_english_first_cap, _name_cryptic_first_cap, _tn, _t1s);
         }
     }
 
-    private static struct T1_Counter(T1 _counterer, T1 _countered)
+    private struct T1_Counter(T1 _counterer, T1 _countered)
     {
-        public T1 Counterer
-        {
-            get;
-            readonly set => _counterer;
-        }
-        public T1 Countered
-        {
-            get;
-            readonly set => _countered;
-        }
+        public readonly T1 Counterer => _counterer;
+        public readonly T1 Countered => _countered;
     }
 
-    public static T1[] New_T1s(T1 _t1_1, T1 _t1_2 = null, T1 _t1_3 = null, T1 _t1_4 = null)
+    public static T1[] New_T1s(T1 _t1_1, params T1[] _additional_t1s)
     {
-        T1[] _working_t1s = [_t1_1];
-        if (_t1_2 != null)
-            _working_t1s = _working_t1s.Append(_t1_2);
-        if (_t1_3 != null)
-            _working_t1s = _working_t1s.Append(_t1_3);
-        if (_t1_4 != null)
-            _working_t1s = _working_t1s.Append(_t1_4);
-        t1_order = [.. t1_order.OrderBy(_v => Array.IndexOf(t1_order, _v))]; // Sort into fire / earth / air / water uniform order
-        return _working_t1s;
+        ArgumentNullException.ThrowIfNull(_additional_t1s);
+
+        if (_additional_t1s.Length > 3)
+            throw new ArgumentException("Maximum of four T1 values allowed.", nameof(_additional_t1s));
+
+        T1[] _working_t1s = [_t1_1, .. _additional_t1s];
+
+        // Sort into fire / earth / air / water uniform order
+        return [.. _working_t1s.OrderBy(_v => Array.IndexOf(t1_order, _v))];
     }
 
-    private const T1
+    private static readonly T1
         fire = new("Fire", "Ignis"),
         earth = new("Earth", "Terra"),
         air = new("Air", "Aer"),
         water = new("Water", "Aqua");
-    private const T1[] t1_order = [fire, earth, air, water];
-    public const float counter_mult_offset_per_t1 = 0.1f;
-    public const T1_Counter[] t1_counters = [
+    private static readonly T1[] t1_order = [fire, earth, air, water];
+    public static readonly T1_Counter[] t1_counters = [
         new(fire, earth),
         new(earth, air),
         new(air, water),
@@ -137,12 +114,12 @@ public class Data_Elems
     // T2 ~ T2 ~ T2 ~ T2 ~ T2 ~ T2 ~ T2 ~ T2 ~ T2 ~ T2 ~ T2 ~ T2
     // Tier 2 Elements section
 
-    public static struct T2(string _name_english_first_cap, string _name_cryptic_first_cap, T1[] _t1s)
+    public struct T2(string _name_english_first_cap, string _name_cryptic_first_cap, T1[] _t1s)
     {
         private const int _tn = 2;
         public Elem Elem
         {
-            get => elems[Elem.name_english];
+            get => elems[Elem.Name_English];
             private set {
                 this = new Elem(_name_english_first_cap, _name_cryptic_first_cap, _tn, _t1s);
                 T1s = _t1s;
@@ -150,18 +127,18 @@ public class Data_Elems
         }
     }
 
-    private const T2
+    private static readonly T2
         oil = new("Oil", "Oleum", New_T1s(earth,water));
 
     // T3 ~ T3 ~ T3 ~ T3 ~ T3 ~ T3 ~ T3 ~ T3 ~ T3 ~ T3 ~ T3 ~ T3
     // Tier 3 Elements section
 
-    public static struct T3(string _name_english_first_cap, string _name_cryptic_first_cap, T1[] _t1s)
+    public struct T3(string _name_english_first_cap, string _name_cryptic_first_cap, T1[] _t1s)
     {
         private const int _tn = 3;
         public Elem Elem
         {
-            get => elems[Elem.name_english];
+            get => elems[Elem.Name_English];
             private set {
                 this = new Elem(_name_english_first_cap, _name_cryptic_first_cap, _tn, _t1s);
                 T1s = _t1s;
@@ -169,18 +146,18 @@ public class Data_Elems
         }
     }
 
-    private const T3
+    private static readonly T3
         stone = new("Stone", "Lapis", New_T1s(earth,earth,earth));
 
     // T4 ~ T4 ~ T4 ~ T4 ~ T4 ~ T4 ~ T4 ~ T4 ~ T4 ~ T4 ~ T4 ~ T4
     // Tier 4 Elements section
 
-    public static struct T4(string _name_english_first_cap, string _name_cryptic_first_cap, T1[] _t1s)
+    public struct T4(string _name_english_first_cap, string _name_cryptic_first_cap, T1[] _t1s)
     {
         private const int _tn = 4;
         public Elem Elem
         {
-            get => elems[Elem.name_english];
+            get => elems[Elem.Name_English];
             private set {
                 this = new Elem(_name_english_first_cap, _name_cryptic_first_cap, _tn, _t1s);
                 T1s = _t1s;
@@ -188,7 +165,7 @@ public class Data_Elems
         }
     }
 
-    private const T4
+    private static readonly T4
         vvoid = new("Void", "Aether", New_T1s(fire,earth,water,air));
 
 }
