@@ -20,8 +20,10 @@ public static class Map_Client
 
     public static void Update()
     {
-        if (_graphics_device is null)
-            throw new InvalidOperationException("Map_Client.Initialize must run before Map_Client.Update.");
+        ArgumentNullException.ThrowIfNull(
+            _graphics_device,
+            "Map_Client.Initialize must run before Map_Client.Update."
+        );
 
         _origin_line_texture?.Dispose();
         _origin_line_texture = new Texture2D(_graphics_device, 1, 1);
@@ -31,23 +33,19 @@ public static class Map_Client
     public static void Draw(SpriteBatch sprite_batch)
     {
         ArgumentNullException.ThrowIfNull(sprite_batch);
-
-        if (_origin_line_texture is null)
-            throw new InvalidOperationException("Map_Client.Update must run before Map_Client.Draw.");
+        ArgumentNullException.ThrowIfNull(
+            _origin_line_texture,
+            "Map_Client.Update must run before Map_Client.Draw."
+        );
 
         foreach (Vector2 grid_pos in Map_Client_Data.render_grids_at)
         {
-            Vector2 render_coords_init = grid_pos.Coords_To_Cam(); // !!! Need better functions for these
-            Vector2 render_coords_centered =
-                new Vector2(render_coords_init.X - Client_Settings.map_gridline_length/2,
-                            render_coords_init.Y - Client_Settings.map_gridline_thickness/2);
-            Rectangle destination = new(
-                (int)render_coords_centered.X,
-                (int)render_coords_centered.Y,
-                Client_Settings.map_gridline_length,
-                Client_Settings.map_gridline_thickness
+            Draw_Shapes.Draw_Line(
+                sprite_batch,
+                _origin_line_texture,
+                grid_pos,
+                Coord_Type.Respect_To_Camera
             );
-            sprite_batch.Draw(_origin_line_texture, destination, Color.White);
         }
     }
 

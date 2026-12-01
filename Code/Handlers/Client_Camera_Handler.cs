@@ -6,6 +6,7 @@ namespace elemio;
 public static class Client_Camera_Handler
 {
     private static GameWindow _window;
+    public static Vector2 camera_center = Map_Client_Data.map_client_origin;
 
     // !!! Need better standard for naming coordinate types
     public static float window_left_border_x;
@@ -29,15 +30,30 @@ public static class Client_Camera_Handler
         Update();
     }
 
-    public static Vector2 Coords_To_Cam(this Vector2 _pos)
+    public static Vector2 Get_Coords(this Vector2 _pos, Coord_Type coord_type)
     {
-        if (_window is null)
-            throw new InvalidOperationException("Client_Camera_Handler.Initialize must run before Coords_To_Cam.");
+        ArgumentNullException.ThrowIfNull(_window, "Client_Camera_Handler.Initialize must run before Get_Coords.");
 
-        return new Vector2(
-            _pos.X + window_right_border_x,
-            _pos.Y + window_bottom_border_y
-        );
+        Vector2 render_offset = coord_type switch
+        {
+            // e.g. so UI will follow camera
+            Coord_Type.Respect_To_Camera => new Vector2(
+                window_right_border_x,
+                window_bottom_border_y
+            ),
+            // Offset with cam position so it doesn't follow camera
+            Coord_Type.Respect_To_Coords => new Vector2(
+                window_right_border_x,
+                window_bottom_border_y
+            ) + camera_center,
+            _ => throw new ArgumentOutOfRangeException(
+                nameof(coord_type),
+                coord_type,
+                "Unsupported coordinate type."
+            ),
+        };
+
+        return _pos + render_offset;
     }
 
     public static void Update()
