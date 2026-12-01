@@ -5,7 +5,7 @@ namespace elemio;
 public static class Client_Settings
 {
     // System
-    public static bool fullscreen_Mode = false;
+    public static bool fullscreen_mode = false;
 
     // Map
     public static Color Background_Color { get; set; } = Color.Black;

@@ -6,3 +6,6 @@ AI was only used for:
 ## Links
 * MONOGAME: https://docs.monogame.net/articles/tutorials/building_2d_games/index.html
 * 
+
+## TODO
+* Figure out server/client allocation of responsibilities and handling

@@ -6,28 +6,28 @@ public class Data_Elems
     // Elem meta
     public Dictionary <string,Elem> elems = []; // key: string Name_English ; val: Elem elem
 
-    public static struct Elem(string _name_English_FirstCap, string _name_Cryptic_FirstCap, int _tn, T1[] _t1s)
+    public static struct Elem(string _name_english_first_cap, string _name_cryptic_first_cap, int _tn, T1[] _t1s)
     {
         // Naming stuff
         public string Name_English
         {
-            readonly get => name_Cryptic_FirstCap;
-            readonly set => _name_English_FirstCap;
+            readonly get => name_cryptic_first_cap;
+            readonly set => _name_english_first_cap;
         }
-        private readonly string name_Cryptic_FirstCap;
+        private readonly string name_cryptic_first_cap;
 
         public string Name_Cryptic
         {
-            readonly get => name_Cryptic_Stylized;
+            readonly get => name_cryptic_stylized;
             private set
             {
-                name_Cryptic_FirstCap = _name_Cryptic_FirstCap;
-                name_Cryptic_Stylized =
-                    _name_Cryptic_FirstCap.ToUpper().Replace('u','v').Replace('U','V');
+                name_cryptic_first_cap = _name_cryptic_first_cap;
+                name_cryptic_stylized =
+                    _name_cryptic_first_cap.ToUpper().Replace('u','v').Replace('U','V');
             }
         }
-        private readonly string name_Cryptic_FirstCap;
-        private string name_Cryptic_Stylized;
+        private readonly string name_cryptic_first_cap;
+        private string name_cryptic_stylized;
 
         // TN
         public int TN
@@ -56,25 +56,25 @@ public class Data_Elems
 
         public float Calc_Counter_Mult_Against(Elem _against) // Return a multiplier to account for this element against that element
         {
-            static bool This_Counters_That(T1 _this_T1, T1 _that_T1)
+            static bool This_Counters_That(T1 _this_t1, T1 _that_t1)
             {
-                foreach (T1_Counter _t1_counter in t1_Counters)
+                foreach (T1_Counter _t1_counter in t1_counters)
                 {
-                    if (_t1_counter.Counterer == _this_T1 && _t1_counter.Countered == _that_T1)
+                    if (_t1_counter.Counterer == _this_t1 && _t1_counter.Countered == _that_t1)
                         return true;
                 }
                 return false;
             }
 
             float _working_mult = 1f;
-            foreach (T1 _this_T1 in T1s)
+            foreach (T1 _this_t1 in T1s)
             {
-                foreach (T1 _that_T1 in _against.T1s)
+                foreach (T1 _that_t1 in _against.T1s)
                 {
-                    if (This_Counters_That(_this_T1, _that_T1))
-                        _working_mult += counter_Mult_Offset_Per_T1;
-                    else if (This_Counters_That(_that_T1, _this_T1))
-                        _working_mult -= counter_Mult_Offset_Per_T1;
+                    if (This_Counters_That(_this_t1, _that_t1))
+                        _working_mult += counter_mult_offset_per_t1;
+                    else if (This_Counters_That(_that_t1, _this_t1))
+                        _working_mult -= counter_mult_offset_per_t1;
                 }
             }
 
@@ -85,13 +85,13 @@ public class Data_Elems
     // T1 ~ T1 ~ T1 ~ T1 ~ T1 ~ T1 ~ T1 ~ T1 ~ T1 ~ T1 ~ T1 ~ T1
     // Tier 1 Elements section
 
-    public static struct T1(string _name_English_FirstCap, string _name_Cryptic_FirstCap, T1[] _t1s)
+    public static struct T1(string _name_english_first_cap, string _name_cryptic_first_cap, T1[] _t1s)
     {
         private const int _tn = 1;
         public Elem Elem
         {
-            get => elems[Elem.name_English];
-            private set => elems[Elem.name_English] = new Elem(_name_English_FirstCap, _name_Cryptic_FirstCap, _tn, _t1s);
+            get => elems[Elem.name_english];
+            private set => elems[Elem.name_english] = new Elem(_name_english_first_cap, _name_cryptic_first_cap, _tn, _t1s);
         }
     }
 
@@ -128,8 +128,8 @@ public class Data_Elems
         air = new("Air", "Aer"),
         water = new("Water", "Aqua");
     private const T1[] t1_order = [fire, earth, air, water];
-    public const float counter_Mult_Offset_Per_T1 = 0.1f;
-    public const T1_Counter[] t1_Counters = [
+    public const float counter_mult_offset_per_t1 = 0.1f;
+    public const T1_Counter[] t1_counters = [
         new(fire, earth),
         new(earth, air),
         new(air, water),
@@ -139,14 +139,14 @@ public class Data_Elems
     // T2 ~ T2 ~ T2 ~ T2 ~ T2 ~ T2 ~ T2 ~ T2 ~ T2 ~ T2 ~ T2 ~ T2
     // Tier 2 Elements section
 
-    public static struct T2(string _name_English_FirstCap, string _name_Cryptic_FirstCap, T1[] _t1s)
+    public static struct T2(string _name_english_first_cap, string _name_cryptic_first_cap, T1[] _t1s)
     {
         private const int _tn = 2;
         public Elem Elem
         {
-            get => elems[Elem.name_English];
+            get => elems[Elem.name_english];
             private set {
-                this = new Elem(_name_English_FirstCap, _name_Cryptic_FirstCap, _tn, _t1s);
+                this = new Elem(_name_english_first_cap, _name_cryptic_first_cap, _tn, _t1s);
                 T1s = _t1s;
             }
         }
@@ -158,14 +158,14 @@ public class Data_Elems
     // T3 ~ T3 ~ T3 ~ T3 ~ T3 ~ T3 ~ T3 ~ T3 ~ T3 ~ T3 ~ T3 ~ T3
     // Tier 3 Elements section
 
-    public static struct T3(string _name_English_FirstCap, string _name_Cryptic_FirstCap, T1[] _t1s)
+    public static struct T3(string _name_english_first_cap, string _name_cryptic_first_cap, T1[] _t1s)
     {
         private const int _tn = 3;
         public Elem Elem
         {
-            get => elems[Elem.name_English];
+            get => elems[Elem.name_english];
             private set {
-                this = new Elem(_name_English_FirstCap, _name_Cryptic_FirstCap, _tn, _t1s);
+                this = new Elem(_name_english_first_cap, _name_cryptic_first_cap, _tn, _t1s);
                 T1s = _t1s;
             }
         }
@@ -177,14 +177,14 @@ public class Data_Elems
     // T4 ~ T4 ~ T4 ~ T4 ~ T4 ~ T4 ~ T4 ~ T4 ~ T4 ~ T4 ~ T4 ~ T4
     // Tier 4 Elements section
 
-    public static struct T4(string _name_English_FirstCap, string _name_Cryptic_FirstCap, T1[] _t1s)
+    public static struct T4(string _name_english_first_cap, string _name_cryptic_first_cap, T1[] _t1s)
     {
         private const int _tn = 4;
         public Elem Elem
         {
-            get => elems[Elem.name_English];
+            get => elems[Elem.name_english];
             private set {
-                this = new Elem(_name_English_FirstCap, _name_Cryptic_FirstCap, _tn, _t1s);
+                this = new Elem(_name_english_first_cap, _name_cryptic_first_cap, _tn, _t1s);
                 T1s = _t1s;
             }
         }

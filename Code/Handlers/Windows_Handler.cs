@@ -16,9 +16,9 @@ public static class Windows_Handler
         graphics.IsFullScreen = false; // Legacy fullscreen
         graphics.HardwareModeSwitch = false; // More seamless transition between borderless and bordered
 
-        game.Window.IsBorderless = Client_Settings.fullscreen_Mode; // Fullscreen bordered
+        game.Window.IsBorderless = Client_Settings.fullscreen_mode; // Fullscreen bordered
 
-        if (Client_Settings.fullscreen_Mode)
+        if (Client_Settings.fullscreen_mode)
         {
             DisplayMode display = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode;
             game.Window.Position = Point.Zero;

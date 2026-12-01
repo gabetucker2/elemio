@@ -7,8 +7,7 @@ namespace elemio;
 public class Game1 : Microsoft.Xna.Framework.Game
 {
     private GraphicsDeviceManager _graphics;
-    private SpriteBatch _spriteBatch;
-    private readonly Client_Camera_Handler _clientCameraHandler = new();
+    private SpriteBatch _sprite_batch;
 
     public Game1()
     {
@@ -25,20 +24,21 @@ public class Game1 : Microsoft.Xna.Framework.Game
 
     protected override void LoadContent()
     {
-        _spriteBatch = new SpriteBatch(GraphicsDevice);
+        _sprite_batch = new SpriteBatch(GraphicsDevice);
         Map_Client.Initialize(GraphicsDevice);
-        _clientCameraHandler.Initialize();
+        Client_Camera_Handler.Initialize(Window);
 
         // TODO: use this.Content to load your game content here
     }
 
     protected override void UnloadContent()
     {
+        Client_Camera_Handler.Dispose();
         Map_Client.Dispose();
         base.UnloadContent();
     }
 
-    protected override void Update(GameTime gameTime)
+    protected override void Update(GameTime game_time)
     {
 #if !__IOS__
         // Exit the game if the Back button (GamePad) or Escape key (Keyboard) is pressed.
@@ -49,19 +49,19 @@ public class Game1 : Microsoft.Xna.Framework.Game
 
         // TODO: Add your update logic here
 
-        base.Update(gameTime);
+        base.Update(game_time);
     }
 
-    protected override void Draw(GameTime gameTime)
+    protected override void Draw(GameTime game_time)
     {
         GraphicsDevice.Clear(Client_Settings.Background_Color);
 
-        _spriteBatch.Begin();
-        Map_Client.Draw(_spriteBatch);
-        _spriteBatch.End();
+        _sprite_batch.Begin();
+        Map_Client.Draw(_sprite_batch);
+        _sprite_batch.End();
 
         // TODO: Add your drawing code here
 
-        base.Draw(gameTime);
+        base.Draw(game_time);
     }
 }
