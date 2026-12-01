@@ -3,12 +3,15 @@
 ## Links
 Technical:
 * MONOGAME: https://docs.monogame.net/articles/tutorials/building_2d_games/index.html
-Ideas:
+Inspiration:
 * diep.io build paths: https://diepio.fandom.com/wiki/Tiers
 * Nova Drift: https://nova-drift.fandom.com/wiki/Category:General
 * Magicka 1: https://magicka.fandom.com/wiki/Magicks_(Magicka_1)
 * Magicka 2: https://magicka.fandom.com/wiki/Magicks_(Magicka_2)
 * Subterfuge: https://subterfuge.fandom.com/wiki/Subterfuge_Game_Wikia
+Images:
+* Classical elements: https://en.wikipedia.org/wiki/Classical_element
+** Logo: https://en.wikipedia.org/wiki/Classical_element#/media/File:AMA_Symbol_of_Meetei_Sanamahism.jpg
 
 ## TODO
 * Figure out server/client allocation of responsibilities and handling

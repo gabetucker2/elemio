@@ -11,11 +11,9 @@ public static class Float_Functions{
     public static float Get_Normalized_Slope(Vector2 p1, Vector2 p2) {
         if ((p1.X == p2.X && p1.Y == p2.Y)
             || p1.X == p2.X) {
-            Console.WriteLine("Notice: Normalized linear scalar to 0.");
             return 0f;
         }
         else if (p1.Y == p2.Y) {
-            Console.WriteLine("Notice: Normalized linear scalar to infinity.");
             return float.PositiveInfinity;
         }
         else {

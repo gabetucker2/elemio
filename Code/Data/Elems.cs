@@ -8,7 +8,7 @@ public static class Data_Elems
 {
 
     // Elem meta
-    private readonly static Dictionary <string,Elem> elems; // key: string Name_English ; val: Elem elem
+    private static readonly Dictionary<string, Elem> elems = []; // key: string Name_English ; val: Elem elem
 
     public readonly struct Elem {
         public readonly int TN;
@@ -69,14 +69,25 @@ public static class Data_Elems
     // T1 ~ T1 ~ T1 ~ T1 ~ T1 ~ T1 ~ T1 ~ T1 ~ T1 ~ T1 ~ T1 ~ T1
     // Tier 1 Elements section
 
-    public struct T1(string _name_english_first_cap, string _name_cryptic_first_cap, T1[] _t1s)
+    public readonly struct T1
     {
         private const int _tn = 1;
-        public Elem Elem
+
+        private readonly string _name_english_first_cap;
+        private readonly string _name_cryptic_first_cap;
+
+        public T1(string _name_english_first_cap, string _name_cryptic_first_cap)
         {
-            get => elems[Elem.Name_English];
-            private set => elems[Elem.Name_English] = new Elem(_name_english_first_cap, _name_cryptic_first_cap, _tn, _t1s);
+            this._name_english_first_cap = _name_english_first_cap;
+            this._name_cryptic_first_cap = _name_cryptic_first_cap;
+
+            T1[] _t1s = [this];
+            elems.Add(
+                _name_english_first_cap,
+                new Elem(_name_english_first_cap, _name_cryptic_first_cap, _tn, _t1s));
         }
+
+        public Elem Elem => elems[_name_english_first_cap];
     }
 
     private struct T1_Counter(T1 _counterer, T1 _countered)
@@ -104,7 +115,7 @@ public static class Data_Elems
         air = new("Air", "Aer"),
         water = new("Water", "Aqua");
     private static readonly T1[] t1_order = [fire, earth, air, water];
-    public static readonly T1_Counter[] t1_counters = [
+    private static readonly T1_Counter[] t1_counters = [
         new(fire, earth),
         new(earth, air),
         new(air, water),
@@ -114,17 +125,21 @@ public static class Data_Elems
     // T2 ~ T2 ~ T2 ~ T2 ~ T2 ~ T2 ~ T2 ~ T2 ~ T2 ~ T2 ~ T2 ~ T2
     // Tier 2 Elements section
 
-    public struct T2(string _name_english_first_cap, string _name_cryptic_first_cap, T1[] _t1s)
+    public readonly struct T2
     {
         private const int _tn = 2;
-        public Elem Elem
+
+        private readonly string _name_english_first_cap;
+
+        public T2(string _name_english_first_cap, string _name_cryptic_first_cap, T1[] _t1s)
         {
-            get => elems[Elem.Name_English];
-            private set {
-                this = new Elem(_name_english_first_cap, _name_cryptic_first_cap, _tn, _t1s);
-                T1s = _t1s;
-            }
+            this._name_english_first_cap = _name_english_first_cap;
+            elems.Add(
+                _name_english_first_cap,
+                new Elem(_name_english_first_cap, _name_cryptic_first_cap, _tn, _t1s));
         }
+
+        public Elem Elem => elems[_name_english_first_cap];
     }
 
     private static readonly T2
@@ -133,17 +148,21 @@ public static class Data_Elems
     // T3 ~ T3 ~ T3 ~ T3 ~ T3 ~ T3 ~ T3 ~ T3 ~ T3 ~ T3 ~ T3 ~ T3
     // Tier 3 Elements section
 
-    public struct T3(string _name_english_first_cap, string _name_cryptic_first_cap, T1[] _t1s)
+    public readonly struct T3
     {
         private const int _tn = 3;
-        public Elem Elem
+
+        private readonly string _name_english_first_cap;
+
+        public T3(string _name_english_first_cap, string _name_cryptic_first_cap, T1[] _t1s)
         {
-            get => elems[Elem.Name_English];
-            private set {
-                this = new Elem(_name_english_first_cap, _name_cryptic_first_cap, _tn, _t1s);
-                T1s = _t1s;
-            }
+            this._name_english_first_cap = _name_english_first_cap;
+            elems.Add(
+                _name_english_first_cap,
+                new Elem(_name_english_first_cap, _name_cryptic_first_cap, _tn, _t1s));
         }
+
+        public Elem Elem => elems[_name_english_first_cap];
     }
 
     private static readonly T3
@@ -152,17 +171,21 @@ public static class Data_Elems
     // T4 ~ T4 ~ T4 ~ T4 ~ T4 ~ T4 ~ T4 ~ T4 ~ T4 ~ T4 ~ T4 ~ T4
     // Tier 4 Elements section
 
-    public struct T4(string _name_english_first_cap, string _name_cryptic_first_cap, T1[] _t1s)
+    public readonly struct T4
     {
         private const int _tn = 4;
-        public Elem Elem
+
+        private readonly string _name_english_first_cap;
+
+        public T4(string _name_english_first_cap, string _name_cryptic_first_cap, T1[] _t1s)
         {
-            get => elems[Elem.Name_English];
-            private set {
-                this = new Elem(_name_english_first_cap, _name_cryptic_first_cap, _tn, _t1s);
-                T1s = _t1s;
-            }
+            this._name_english_first_cap = _name_english_first_cap;
+            elems.Add(
+                _name_english_first_cap,
+                new Elem(_name_english_first_cap, _name_cryptic_first_cap, _tn, _t1s));
         }
+
+        public Elem Elem => elems[_name_english_first_cap];
     }
 
     private static readonly T4
