@@ -8,7 +8,7 @@ using static elemio.Coord_Structs;
 namespace elemio;
 
 internal static class Draw_Shapes {
-    public static void Draw_Plus(
+    internal static void Draw_Plus(
         SpriteBatch sprite_batch,
         Texture2D line_texture,
         Coords2 grid_coords2

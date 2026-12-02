@@ -9,9 +9,9 @@ internal static class Elem_Structs {
     // Elem meta
     private static readonly Dictionary<string, Elem> elems = []; // key: string Name_English ; val: Elem elem
 
-    public readonly struct Elem {
-        public readonly int TN;
-        public readonly T1[] T1s;
+    internal readonly struct Elem {
+        internal readonly int TN;
+        internal readonly T1[] T1s;
 
         private readonly string _name_english_first_cap; // raw name input
         private readonly string _name_cryptic_first_cap; // raw name input
@@ -28,15 +28,15 @@ internal static class Elem_Structs {
                 throw new Exception($"{_tn} '_t1s' expected; {TN} received.");
         }
 
-        public string Name_English => _name_english_first_cap;
-        public string Name_Cryptic => _name_cryptic_first_cap;
-        public string Name_Cryptic_Stylized => _name_cryptic_first_cap.ToUpper().Replace('u', 'v').Replace('U', 'V');
+        internal string Name_English => _name_english_first_cap;
+        internal string Name_Cryptic => _name_cryptic_first_cap;
+        internal string Name_Cryptic_Stylized => _name_cryptic_first_cap.ToUpper().Replace('u', 'v').Replace('U', 'V');
 
-        public bool Equals(Elem other) {
+        internal bool Equals(Elem other) {
             return Name_English == other.Name_English;
         }
 
-        public float Calc_Counter_Mult_Against(Elem _against) { // Return a multiplier to account for this element against that element
+        internal float Calc_Counter_Mult_Against(Elem _against) { // Return a multiplier to account for this element against that element
             static bool This_Counters_That(T1 _this_t1, T1 _that_t1) {
                 foreach (T1_Counter _t1_counter in t1_counters) {
                     if (_t1_counter.Counterer.Elem.Equals(_this_t1) && _t1_counter.Countered.Elem.Equals(_that_t1))
@@ -62,7 +62,7 @@ internal static class Elem_Structs {
     // T1 ~ T1 ~ T1 ~ T1 ~ T1 ~ T1 ~ T1 ~ T1 ~ T1 ~ T1 ~ T1 ~ T1
     // Tier 1 Elements section
 
-    public readonly struct T1 {
+    internal readonly struct T1 {
         private const int _tn = 1;
 
         private readonly string _name_english_first_cap;
@@ -78,15 +78,15 @@ internal static class Elem_Structs {
                 new Elem(_name_english_first_cap, _name_cryptic_first_cap, _tn, _t1s));
         }
 
-        public Elem Elem => elems[_name_english_first_cap];
+        internal Elem Elem => elems[_name_english_first_cap];
     }
 
     private struct T1_Counter(T1 _counterer, T1 _countered) {
-        public readonly T1 Counterer => _counterer;
-        public readonly T1 Countered => _countered;
+        internal readonly T1 Counterer => _counterer;
+        internal readonly T1 Countered => _countered;
     }
 
-    public static T1[] New_T1s(T1 _t1_1, params T1[] _additional_t1s) {
+    internal static T1[] New_T1s(T1 _t1_1, params T1[] _additional_t1s) {
         ArgumentNullException.ThrowIfNull(_additional_t1s);
 
         if (_additional_t1s.Length > 3)
@@ -114,7 +114,7 @@ internal static class Elem_Structs {
     // T2 ~ T2 ~ T2 ~ T2 ~ T2 ~ T2 ~ T2 ~ T2 ~ T2 ~ T2 ~ T2 ~ T2
     // Tier 2 Elements section
 
-    public readonly struct T2 {
+    internal readonly struct T2 {
         private const int _tn = 2;
 
         private readonly string _name_english_first_cap;
@@ -126,7 +126,7 @@ internal static class Elem_Structs {
                 new Elem(_name_english_first_cap, _name_cryptic_first_cap, _tn, _t1s));
         }
 
-        public Elem Elem => elems[_name_english_first_cap];
+        internal Elem Elem => elems[_name_english_first_cap];
     }
 
     private static readonly T2
@@ -135,7 +135,7 @@ internal static class Elem_Structs {
     // T3 ~ T3 ~ T3 ~ T3 ~ T3 ~ T3 ~ T3 ~ T3 ~ T3 ~ T3 ~ T3 ~ T3
     // Tier 3 Elements section
 
-    public readonly struct T3 {
+    internal readonly struct T3 {
         private const int _tn = 3;
 
         private readonly string _name_english_first_cap;
@@ -147,7 +147,7 @@ internal static class Elem_Structs {
                 new Elem(_name_english_first_cap, _name_cryptic_first_cap, _tn, _t1s));
         }
 
-        public Elem Elem => elems[_name_english_first_cap];
+        internal Elem Elem => elems[_name_english_first_cap];
     }
 
     private static readonly T3
@@ -156,7 +156,7 @@ internal static class Elem_Structs {
     // T4 ~ T4 ~ T4 ~ T4 ~ T4 ~ T4 ~ T4 ~ T4 ~ T4 ~ T4 ~ T4 ~ T4
     // Tier 4 Elements section
 
-    public readonly struct T4 {
+    internal readonly struct T4 {
         private const int _tn = 4;
 
         private readonly string _name_english_first_cap;
@@ -168,7 +168,7 @@ internal static class Elem_Structs {
                 new Elem(_name_english_first_cap, _name_cryptic_first_cap, _tn, _t1s));
         }
 
-        public Elem Elem => elems[_name_english_first_cap];
+        internal Elem Elem => elems[_name_english_first_cap];
     }
 
     private static readonly T4

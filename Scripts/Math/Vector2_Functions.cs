@@ -40,7 +40,7 @@ internal static class Vector2_Functions {
     // Normalized means <-p_from,p_towards->.Length = 1;
     // Non-normalized means it preserves the default length.
     // Then the scalar operates on the calculated length.
-    public static Vector2 Extrude_Normalized(this Vector2 p_from, float scalar, Vector2 p_towards) {
+    internal static Vector2 Extrude_Normalized(this Vector2 p_from, float scalar, Vector2 p_towards) {
 
         return p_from.Extrude_Normalized(scalar, new Vector2Line(p_from, p_towards));
 

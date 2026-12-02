@@ -16,11 +16,11 @@ internal static class Camera_Handler {
         private readonly GameWindow Game_Window;
 
         // Canonical camera state. Rectangles are derived views of these vectors.
-        public Vector2 Global_Center_V2 { get; private set; }
+        internal Vector2 Global_Center_V2 { get; private set; }
         private Vector2 Viewport_Size { get; set; }
 
-        public Shape_Structs.Rectangle Camera_Rect { get; private set; }
-        public Shape_Structs.Rectangle Global_Rect { get; private set; }
+        internal Shape_Structs.Rectangle Camera_Rect { get; private set; }
+        internal Shape_Structs.Rectangle Global_Rect { get; private set; }
 
         internal Camera(GameWindow _Game_Window) {
 
@@ -67,18 +67,18 @@ internal static class Camera_Handler {
 
     }
 
-    public static void Initialize(this GameWindow Game_Window) {
+    internal static void Initialize(this GameWindow Game_Window) {
         Main_Camera = new(Game_Window);
         Game_Window.ClientSizeChanged += Update_Camera_On_Window_Size_Change;
 
         _Main_Camera.Update_Rects();
     }
 
-    public static void Uninitialize(this GameWindow Game_Window) {
+    internal static void Uninitialize(this GameWindow Game_Window) {
         Game_Window?.ClientSizeChanged -= Update_Camera_On_Window_Size_Change;
     }
 
-    public static void Set_Camera_Global_Center(Vector2 _Global_Center) {
+    internal static void Set_Camera_Global_Center(Vector2 _Global_Center) {
         _Main_Camera.Set_Global_Center(_Global_Center);
     }
 

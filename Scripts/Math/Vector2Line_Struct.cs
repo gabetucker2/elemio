@@ -8,16 +8,16 @@ namespace elemio;
 
 internal static class Vector2Line_Struct {
     internal struct Vector2Line {
-        public Coords2 c1;
-        public Coords2 c2;
-        public readonly Coord_Space_Enums Coord_Space => c1.Coord_Space;
+        internal Coords2 c1;
+        internal Coords2 c2;
+        internal readonly Coord_Space_Enums Coord_Space => c1.Coord_Space;
 
-        public Vector2Line(Vector2 _v1, Vector2 _v2, Coord_Space_Enums _Coord_Space = Coord_Space_Enums.Agnostic_Space) {
+        internal Vector2Line(Vector2 _v1, Vector2 _v2, Coord_Space_Enums _Coord_Space = Coord_Space_Enums.Agnostic_Space) {
             // Dangerous constructor: ensure agnostic Vector2Lines are deconstructed quickly
             c1 = new(_Coord_Space, _v1);
             c2 = new(_Coord_Space, _v2);
         }
-        public Vector2Line(Coords2 _c1, Coords2 _c2) {
+        internal Vector2Line(Coords2 _c1, Coords2 _c2) {
             if (_c1.Coord_Space != _c2.Coord_Space) {
                 throw new Exception("Incongruent _c1 and _c2 Coord_Space types passed into Vector2Line.");
             }
@@ -25,17 +25,17 @@ internal static class Vector2Line_Struct {
             c2 = _c2;
         }
 
-        public readonly Vector2 Delta => new(c2.X.F - c1.X.F, c2.Y.F - c1.Y.F);
+        internal readonly Vector2 Delta => new(c2.X.F - c1.X.F, c2.Y.F - c1.Y.F);
 
-        public readonly float Length => MathF.Sqrt(MathF.Pow(Delta.X, 2f) + MathF.Pow(Delta.Y, 2f)); // a^2 + b^2 = c^2
-        public readonly Coords2 Midpoint => new(Coord_Space, new Vector2(c2.X.F - Delta.X/2f, c2.Y.F - Delta.Y/2f));
-        public readonly Coords2 Center => Midpoint;
-        public readonly float Normalized_Slope => Float_Functions.Get_Normalized_Slope(c1.V2, c2.V2);
-        public readonly float Normalized_Inverse_Slope => Float_Functions.Get_Inverse_Normalized_Slope(c1.V2, c2.V2);
+        internal readonly float Length => MathF.Sqrt(MathF.Pow(Delta.X, 2f) + MathF.Pow(Delta.Y, 2f)); // a^2 + b^2 = c^2
+        internal readonly Coords2 Midpoint => new(Coord_Space, new Vector2(c2.X.F - Delta.X/2f, c2.Y.F - Delta.Y/2f));
+        internal readonly Coords2 Center => Midpoint;
+        internal readonly float Normalized_Slope => Float_Functions.Get_Normalized_Slope(c1.V2, c2.V2);
+        internal readonly float Normalized_Inverse_Slope => Float_Functions.Get_Inverse_Normalized_Slope(c1.V2, c2.V2);
 
-        public readonly Vector2 Direction_Unit_Vector => new(c2.X.F - c1.X.F, c2.Y.F - c1.Y.F);
-        public readonly float Direction_Radians => MathF.Atan2(Direction_Unit_Vector.X, Direction_Unit_Vector.Y);
-        public readonly float Direction_Degrees => MathHelper.ToDegrees(Direction_Radians);
+        internal readonly Vector2 Direction_Unit_Vector => new(c2.X.F - c1.X.F, c2.Y.F - c1.Y.F);
+        internal readonly float Direction_Radians => MathF.Atan2(Direction_Unit_Vector.X, Direction_Unit_Vector.Y);
+        internal readonly float Direction_Degrees => MathHelper.ToDegrees(Direction_Radians);
 
     }
 

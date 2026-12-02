@@ -11,11 +11,11 @@ internal static class Coord_Structs {
 
     internal struct Coords1 {
 
-        public Coord_Space_Enums Coord_Space { get; private set; }
-        public Coord_Dimension_Enums Coord_Dimension { get; private set; }
+        internal Coord_Space_Enums Coord_Space { get; private set; }
+        internal Coord_Dimension_Enums Coord_Dimension { get; private set; }
 
-        public float F;
-        public float F_Camera_Space {
+        internal float F;
+        internal float F_Camera_Space {
             readonly get {
                 if (Coord_Space == Coord_Space_Enums.Agnostic_Space) {
                     throw new Exception("Tried to acces F_Camera_Space with agnostic Coords.");
@@ -24,7 +24,7 @@ internal static class Coord_Structs {
             }
             private set;
         }
-        public float F_Global_Space {
+        internal float F_Global_Space {
             readonly get {
                 if (Coord_Space == Coord_Space_Enums.Agnostic_Space) {
                     throw new Exception("Tried to acces F_Global_Space with agnostic Coords.");
@@ -78,7 +78,7 @@ internal static class Coord_Structs {
             };
         }
 
-        public Coords1(
+        internal Coords1(
             Coord_Space_Enums _Coord_Space,
             Coord_Dimension_Enums _Coord_Dimension,
             float _coords_of_that_type) {
@@ -88,7 +88,7 @@ internal static class Coord_Structs {
 
         }
 
-        public Coords1(
+        internal Coords1(
             Coord_Space_Enums _Coord_Space,
             Coord_Dimension_Enums _Coord_Dimension,
             Coords1 _coords_of_that_type) {
@@ -104,19 +104,19 @@ internal static class Coord_Structs {
 
     internal struct Coords2 {
 
-        public Coord_Space_Enums Coord_Space { get; private set; }
+        internal Coord_Space_Enums Coord_Space { get; private set; }
 
-        public Vector2 V2 { get; private set; }
-        public Coords1 X { get; private set; }
-        public Coords1 Y { get; private set; }
-        public Vector2 V2_Camera_Space {
+        internal Vector2 V2 { get; private set; }
+        internal Coords1 X { get; private set; }
+        internal Coords1 Y { get; private set; }
+        internal Vector2 V2_Camera_Space {
             readonly get {
                 Debug_Functions.Exception_For_Agnostic_Coords(Coord_Space);
                 return field;
             }
             private set;
         }
-        public Vector2 V2_Global_Space {
+        internal Vector2 V2_Global_Space {
             readonly get {
                 Debug_Functions.Exception_For_Agnostic_Coords(Coord_Space);
                 return field;
@@ -158,14 +158,14 @@ internal static class Coord_Structs {
 
         }
 
-        public Coords2(Coords2 _coords_of_that_type) {
+        internal Coords2(Coords2 _coords_of_that_type) {
 
             V2 = _coords_of_that_type.V2;
             Construct_Respective_Coords(_coords_of_that_type.Coord_Space);
 
         }
 
-        public Coords2(
+        internal Coords2(
             Coord_Space_Enums _Coord_Space,
             Vector2 _coords_of_that_type) {
 
@@ -174,7 +174,7 @@ internal static class Coord_Structs {
 
         }
 
-        public Coords2(
+        internal Coords2(
             Coord_Space_Enums _Coord_Space,
             Coords1 _coords_of_that_type_1,
             Coords1 _coords_of_that_type_2) {
@@ -184,7 +184,7 @@ internal static class Coord_Structs {
 
         }
 
-        public Coords2(
+        internal Coords2(
             Coord_Space_Enums _Coord_Space,
             float _coords_of_that_type_1,
             float _coords_of_that_type_2) {
