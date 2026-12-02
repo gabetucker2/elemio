@@ -13,6 +13,7 @@ public static class Vector2Line_Struct {
         public readonly Coord_Space_Enums Coord_Space => c1.Coord_Space;
 
         public Vector2Line(Vector2 _v1, Vector2 _v2, Coord_Space_Enums _Coord_Space = Coord_Space_Enums.Agnostic_Space) {
+            // Dangerous constructor: ensure agnostic Vector2Lines are deconstructed quickly
             c1 = new(_Coord_Space, _v1);
             c2 = new(_Coord_Space, _v2);
         }

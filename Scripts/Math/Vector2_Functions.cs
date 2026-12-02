@@ -9,15 +9,30 @@ public static class Vector2_Functions {
 
     // Linear interpolation between two points
     // Scaling factor 0 => p1, 1 => p2, 2 => p2 + p1_to_p2_delta, etc
-    public static Vector2 LERP_Vector2(float scalar, Vector2 v2a, Vector2 v2b) {
-        return LERP_Vector2(scalar, new Vector2Line(v2a, v2b));
+    internal static Vector2 LERP_Vector2(
+        float scalar,
+        Vector2 v1,
+        Vector2 v2) {
+
+        return new Vector2(
+            Float_Functions.LERP(scalar, v1.X, v2.X),
+            Float_Functions.LERP(scalar, v1.Y, v2.Y)
+        );
     }
 
-    internal static Vector2 LERP_Vector2(float scalar, Vector2Line vl) {
-        return new Vector2(
-            Float_Functions.LERP(scalar, vl.c1.X.F, vl.c2.X.F),
-            Float_Functions.LERP(scalar, vl.c1.Y.F, vl.c2.Y.F)
-        );
+    internal static Vector2 LERP_Vector2(
+        float scalar,
+        Coords2 c1,
+        Coords2 c2) {
+
+        return LERP_Vector2(scalar, c1.V2, c2.V2);
+    }
+
+    internal static Vector2 LERP_Vector2(
+        float scalar,
+        Vector2Line vl) {
+
+        return LERP_Vector2(scalar, vl.c1, vl.c1);
     }
 
     // Linear interpolation from one point towards a direction

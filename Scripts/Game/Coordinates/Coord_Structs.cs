@@ -162,25 +162,20 @@ public static class Coord_Structs {
 
         }
 
-        public Coords2(Coord_Space_Enums _Coord_Space, Coords2 _coords_of_that_type) {
+        public Coords2(
+            Coord_Space_Enums _Coord_Space,
+            Coords2 _coords_of_that_type) {
 
             V2 = _coords_of_that_type.V2;
             Construct_Respective_Coords(_Coord_Space);
 
         }
 
-        public Coords2(Coord_Space_Enums _Coord_Space, Vector2 _coords_of_that_type) {
+        public Coords2(
+            Coord_Space_Enums _Coord_Space,
+            Vector2 _coords_of_that_type) {
 
             V2 = _coords_of_that_type;
-            Construct_Respective_Coords(_Coord_Space);
-
-        }
-
-        public Coords2(Coord_Space_Enums _Coord_Space,
-            float _coords_of_that_type_1,
-            float _coords_of_that_type_2) {
-
-            V2 = new Vector2(_coords_of_that_type_1, _coords_of_that_type_2);
             Construct_Respective_Coords(_Coord_Space);
 
         }
@@ -191,6 +186,16 @@ public static class Coord_Structs {
             Coords1 _coords_of_that_type_2) {
 
             V2 = new Vector2(_coords_of_that_type_1.F, _coords_of_that_type_2.F);
+            Construct_Respective_Coords(_Coord_Space);
+
+        }
+
+        public Coords2(
+            Coord_Space_Enums _Coord_Space,
+            float _coords_of_that_type_1,
+            float _coords_of_that_type_2) {
+
+            V2 = new Vector2(_coords_of_that_type_1, _coords_of_that_type_2);
             Construct_Respective_Coords(_Coord_Space);
 
         }

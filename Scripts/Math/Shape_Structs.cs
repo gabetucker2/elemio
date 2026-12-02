@@ -51,7 +51,7 @@ public static class Shape_Structs {
 
         }
 
-        public Rectangle(Coord_Space_Enums _Coord_Space,
+        internal Rectangle(Coord_Space_Enums _Coord_Space,
             Coords2 _center,
             float _width,
             float _height) {
@@ -60,7 +60,7 @@ public static class Shape_Structs {
             Construct_Coordinates(_center, _width, _height);
         }
 
-        public Rectangle(
+        internal Rectangle(
             Coord_Space_Enums _Coord_Space,
             Microsoft.Xna.Framework.Vector2 _center,
             float _width,
