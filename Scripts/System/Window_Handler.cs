@@ -4,10 +4,8 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace elemio;
 
-public static class Window_Handler
-{
-    public static void Configure(Game game, GraphicsDeviceManager graphics)
-    {
+public static class Window_Handler {
+    public static void Configure(Game game, GraphicsDeviceManager graphics) {
         ArgumentNullException.ThrowIfNull(game);
         ArgumentNullException.ThrowIfNull(graphics);
 
@@ -20,8 +18,7 @@ public static class Window_Handler
 
         Game_Window.IsBorderless = Client_Settings.fullscreen_mode; // Fullscreen bordered
 
-        if (Client_Settings.fullscreen_mode)
-        {
+        if (Client_Settings.fullscreen_mode) {
             DisplayMode display = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode;
             Game_Window.Position = Point.Zero;
             graphics.PreferredBackBufferWidth = display.Width;

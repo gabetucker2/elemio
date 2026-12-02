@@ -40,7 +40,7 @@ public static class Vector2_Functions {
     internal static Vector2 Extrude_Normalized(this Vector2 p_from, float scalar, Vector2Line L_direction) {
 
         Vector2 p_towards = p_from + L_direction.Delta;
-        Vector2 p_to_normalized = LERP_Vector2(1f/L_direction.Length, p_from, p_towards);
+        Vector2 p_to_normalized = LERP_Vector2(1f / L_direction.Length, p_from, p_towards);
         Vector2 p_extruded_normalized = LERP_Vector2(scalar, p_from, p_to_normalized);
 
         return p_extruded_normalized;

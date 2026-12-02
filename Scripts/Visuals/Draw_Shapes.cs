@@ -7,8 +7,7 @@ using static elemio.Coord_Structs;
 
 namespace elemio;
 
-public static class Draw_Shapes
-{
+public static class Draw_Shapes {
     public static void Draw_Plus(
         SpriteBatch sprite_batch,
         Texture2D line_texture,
@@ -16,17 +15,17 @@ public static class Draw_Shapes
         Coord_Space_Enums Coord_Space
     ) {
         Vector2Line L_Horiz = new(
-            new Vector2(grid_pos.X - Server_Settings.plus_lines_lengths/2f, grid_pos.Y),
-            new Vector2(grid_pos.X + Server_Settings.plus_lines_lengths/2f, grid_pos.Y),
+            new Vector2(grid_pos.X - Server_Settings.plus_lines_lengths / 2f, grid_pos.Y),
+            new Vector2(grid_pos.X + Server_Settings.plus_lines_lengths / 2f, grid_pos.Y),
             Coord_Space
         );
         Vector2Line L_Vert = L_Horiz.Perpendicular(0.5f);
 
         Draw_Line(sprite_batch, line_texture, L_Horiz, Coord_Space);
-        Draw_Line(sprite_batch, line_texture, L_Vert,  Coord_Space);
+        Draw_Line(sprite_batch, line_texture, L_Vert, Coord_Space);
 
         Debug_Functions.Print(L_Horiz.To_String("Horizontal line"));
-        Debug_Functions.Print(L_Vert. To_String("Vertical line"  ));
+        Debug_Functions.Print(L_Vert.To_String("Vertical line"));
     }
 
     internal static void Draw_Line(

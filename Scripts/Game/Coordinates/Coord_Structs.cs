@@ -15,8 +15,24 @@ public static class Coord_Structs {
         public Coord_Dimension_Enums Coord_Dimension { get; private set; }
 
         public float F;
-        public float F_Camera_Space { get; private set; }
-        public float F_Global_Space { get; private set; }
+        public float F_Camera_Space {
+            readonly get {
+                if (Coord_Space == Coord_Space_Enums.Agnostic_Space) {
+                    throw new Exception("Tried to acces F_Camera_Space with agnostic Coords.");
+                }
+                return field;
+            }
+            private set;
+        }
+        public float F_Global_Space {
+            readonly get {
+                if (Coord_Space == Coord_Space_Enums.Agnostic_Space) {
+                    throw new Exception("Tried to acces F_Global_Space with agnostic Coords.");
+                }
+                return field;
+            }
+            private set;
+        }
 
         private void Construct_Respective_Coords(
             Coord_Space_Enums _Coord_Space,
@@ -36,15 +52,17 @@ public static class Coord_Structs {
                     F_Camera_Space
                     + Get_Camera_Global_Center_Component(Coord_Dimension);
 
-            } else if (_Coord_Space == Coord_Space_Enums.Global_Space) {
+            }
+            else if (_Coord_Space == Coord_Space_Enums.Global_Space) {
 
                 F_Global_Space = F;
-                
+
                 F_Camera_Space =
                     F_Global_Space
                     - Get_Camera_Global_Center_Component(Coord_Dimension);
 
-            } else {
+            }
+            else {
                 throw new Exception($"_Coord_Space value ({_Coord_Space}) not a valid type.");
             }
 
@@ -91,8 +109,24 @@ public static class Coord_Structs {
         public Vector2 V2 { get; private set; }
         public Coords1 X { get; private set; }
         public Coords1 Y { get; private set; }
-        public Vector2 V2_Camera_Space { get; private set; }
-        public Vector2 V2_Global_Space { get; private set; }
+        public Vector2 V2_Camera_Space {
+            readonly get {
+                if (Coord_Space == Coord_Space_Enums.Agnostic_Space) {
+                    throw new Exception("Tried to acces V2_Camera_Space with agnostic Coords.");
+                }
+                return field;
+            }
+            private set;
+        }
+        public Vector2 V2_Global_Space {
+            readonly get {
+                if (Coord_Space == Coord_Space_Enums.Agnostic_Space) {
+                    throw new Exception("Tried to acces V2_Global_Space with agnostic Coords.");
+                }
+                return field;
+            }
+            private set;
+        }
 
         private void Construct_Respective_Coords(Coord_Space_Enums _Coord_Space) {
 
@@ -111,6 +145,11 @@ public static class Coord_Structs {
             else if (_Coord_Space == Coord_Space_Enums.Global_Space) {
 
                 V2_Global_Space = V2;
+
+                V2_Camera_Space = V2_Global_Space - Main_Camera.Global_Center;
+
+            }
+            else if (_Coord_Space == Coord_Space_Enums.Agnostic_Space) {
 
                 V2_Camera_Space = V2_Global_Space - Main_Camera.Global_Center;
 

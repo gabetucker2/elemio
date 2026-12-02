@@ -6,13 +6,12 @@ using static elemio.Coord_Structs;
 
 namespace elemio;
 
-public static class Vector2Line_Struct
-{
+public static class Vector2Line_Struct {
     internal struct Vector2Line {
         public Coords2 c1;
         public Coords2 c2;
         public readonly Coord_Space_Enums Coord_Space => c1.Coord_Space;
-        
+
         public Vector2Line(Vector2 _v1, Vector2 _v2, Coord_Space_Enums _Coord_Space = Coord_Space_Enums.Agnostic_Space) {
             c1 = new(_Coord_Space, _v1);
             c2 = new(_Coord_Space, _v2);
@@ -27,7 +26,7 @@ public static class Vector2Line_Struct
 
         public readonly Vector2 Delta => new(c2.X.F - c1.X.F, c2.Y.F - c1.Y.F);
 
-        public readonly float Length => MathF.Sqrt(MathF.Pow(Delta.X,2f) + MathF.Pow(Delta.Y, 2f)); // a^2 + b^2 = c^2
+        public readonly float Length => MathF.Sqrt(MathF.Pow(Delta.X, 2f) + MathF.Pow(Delta.Y, 2f)); // a^2 + b^2 = c^2
         public readonly Coords2 Midpoint => new(Coord_Space, new Vector2(c2.X.F - Delta.X, c2.Y.F - Delta.Y));
         public readonly Coords2 Center => Midpoint;
         public readonly float Normalized_Slope => Float_Functions.Get_Normalized_Slope(c1.V2, c2.V2);
@@ -45,17 +44,18 @@ public static class Vector2Line_Struct
         float lateral_X;
         if (_lateral_X is null) {
             lateral_X = vl.Length / 2f;
-        } else {
+        }
+        else {
             lateral_X = (float)_lateral_X;
         }
 
         // Create c3 ("x=0 point"), such that c3 ∩ x=0, and <-c1,c3-> ⊥ <-c1,c2->
         // Two-point form of a line: y - y_1 = m(x - x_1)
-            // y_3 - y_1 = m_inv(0 - x_1)
-            // => y_3 = -m_inv(x_1) + y_1
+        // y_3 - y_1 = m_inv(0 - x_1)
+        // => y_3 = -m_inv(x_1) + y_1
         Vector2 c3 = new(
             0f,
-            -vl.Normalized_Inverse_Slope*vl.c1.X.F + vl.c1.Y.F
+            -vl.Normalized_Inverse_Slope * vl.c1.X.F + vl.c1.Y.F
         );
 
         // Create c4 ("new point on vl"), such that c4 ∩ <-c1,c2->, and is calculated from lateral_X using LERP

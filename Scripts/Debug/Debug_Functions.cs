@@ -3,18 +3,15 @@ using System.Reflection;
 
 namespace elemio;
 
-public static class Debug_Functions
-{
+public static class Debug_Functions {
     private static string[] printed_debug_messages = [];
 
-    public static void Print(string message, bool essential = false)
-    {
+    public static void Print(string message, bool essential = false) {
         if (Client_Settings.print_Essential_Debug_Only && !essential) {
             return; // Ignore non-essential debug log
         }
 
-        if (Client_Settings.limit_Debug_Message_Repeats)
-        {
+        if (Client_Settings.limit_Debug_Message_Repeats) {
             int message_repeat_count = 0;
 
             foreach (string printed_message in printed_debug_messages) {

@@ -67,8 +67,7 @@ public static class Camera_Handler {
 
     }
 
-    public static void Initialize(this GameWindow Game_Window)
-    {
+    public static void Initialize(this GameWindow Game_Window) {
         Main_Camera = new(Game_Window);
         Game_Window.ClientSizeChanged += Update_Camera_On_Window_Size_Change;
 

@@ -25,8 +25,7 @@ var builder = new Builder();
 if (args.Length > 0)
     builder.Run(args);
 
-else
-{
+else {
     // NOTE: You could create your own ContentBuilderParams
     // and configure it and pass it to Run if you don't want
     // to depend on the caller passing the right arguments.
@@ -38,10 +37,8 @@ else
 return builder.FailedToBuild > 0 ? -1 : 0;
 
 
-public class Builder : ContentBuilder
-{
-    public override IContentCollection GetContentCollection()
-    {
+public class Builder : ContentBuilder {
+    public override IContentCollection GetContentCollection() {
         var content = new ContentCollection();
 
         // No content is imported by default.
