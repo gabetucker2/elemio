@@ -27,7 +27,7 @@ public static class Map_Client
 
         _origin_line_texture?.Dispose();
         _origin_line_texture = new Texture2D(_graphics_device, 1, 1);
-        _origin_line_texture.SetData([Client_Settings.map_gridline_color]);
+        _origin_line_texture.SetData([Client_Settings.line_indicator_color]);
     }
 
     public static void Draw(SpriteBatch sprite_batch)
