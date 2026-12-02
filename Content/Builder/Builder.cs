@@ -37,7 +37,7 @@ else {
 return builder.FailedToBuild > 0 ? -1 : 0;
 
 
-public class Builder : ContentBuilder {
+internal class Builder : ContentBuilder {
     public override IContentCollection GetContentCollection() {
         var content = new ContentCollection();
 

@@ -3,7 +3,7 @@ using System;
 
 namespace elemio;
 
-public static class Camera_Handler {
+internal static class Camera_Handler {
 
     private static Camera _Main_Camera;
     internal static Camera Main_Camera {
@@ -16,7 +16,7 @@ public static class Camera_Handler {
         private readonly GameWindow Game_Window;
 
         // Canonical camera state. Rectangles are derived views of these vectors.
-        public Vector2 Global_Center { get; private set; }
+        public Vector2 Global_Center_V2 { get; private set; }
         private Vector2 Viewport_Size { get; set; }
 
         public Shape_Structs.Rectangle Camera_Rect { get; private set; }
@@ -27,7 +27,7 @@ public static class Camera_Handler {
             ArgumentNullException.ThrowIfNull(_Game_Window);
 
             Game_Window = _Game_Window;
-            Global_Center = Vector2.Zero;
+            Global_Center_V2 = Vector2.Zero;
             Viewport_Size = new(
                 Game_Window.ClientBounds.Width,
                 Game_Window.ClientBounds.Height
@@ -54,14 +54,14 @@ public static class Camera_Handler {
 
             Global_Rect = new(
                 Coord_Space_Enums.Global_Space,
-                Global_Center,
+                Global_Center_V2,
                 Viewport_Size.X,
                 Viewport_Size.Y
             );
         }
 
         internal void Set_Global_Center(Vector2 _Global_Center) {
-            Global_Center = _Global_Center;
+            Global_Center_V2 = _Global_Center;
             Update_Rects();
         }
 

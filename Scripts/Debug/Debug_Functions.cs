@@ -3,10 +3,10 @@ using System.Reflection;
 
 namespace elemio;
 
-public static class Debug_Functions {
+internal static class Debug_Functions {
     private static string[] printed_debug_messages = [];
 
-    public static void Print(string message, bool essential = false) {
+    internal static void Print(string message, bool essential = false) {
         if (Client_Settings.print_Essential_Debug_Only && !essential) {
             return; // Ignore non-essential debug log
         }
@@ -29,7 +29,7 @@ public static class Debug_Functions {
         printed_debug_messages[^1] = message;
     }
 
-    public static string Struct_To_String<T>(T struct_value, string procedural_note = "") where T : struct {
+    internal static string Struct_To_String<T>(T struct_value, string procedural_note = "") where T : struct {
 
         string working_string = $"Struct"
             + (procedural_note == "" ? "" : $" '{procedural_note}'")
@@ -51,4 +51,20 @@ public static class Debug_Functions {
 
         return working_string;
     }
+
+    internal static void Exception_For_Agnostic_Coords(Coord_Space_Enums Coord_Space) {
+        if (Coord_Space == Coord_Space_Enums.Agnostic_Space) {
+            throw new Exception("Illegal access for Coords with agnostic Coord_Space_Enums type.");
+        }
+    }
+
+    internal static void Force_Exception_For_Coords(Coord_Space_Enums Coord_Space) {
+        Exception_For_Agnostic_Coords(Coord_Space);
+        throw new Exception("Coords not agnostic, but something else went wrong.");
+
+        // Example:
+        //Debug_Functions.Force_Exception_For_Coords(these_coords.Coord_Space);
+        //throw new Exception(); // Make compiler happy
+    }
+
 }

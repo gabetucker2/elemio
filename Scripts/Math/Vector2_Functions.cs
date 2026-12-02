@@ -5,7 +5,7 @@ using static elemio.Vector2Line_Struct;
 
 namespace elemio;
 
-public static class Vector2_Functions {
+internal static class Vector2_Functions {
 
     // Linear interpolation between two points
     // Scaling factor 0 => p1, 1 => p2, 2 => p2 + p1_to_p2_delta, etc
@@ -71,7 +71,8 @@ public static class Vector2_Functions {
         else if (Coord_Space == Coord_Space_Enums.Global_Space)
             return new(Coord_Space, v2);
 
-        throw new Exception("Something went wrong.");
+        Debug_Functions.Force_Exception_For_Coords(Coord_Space);
+        throw new Exception(); // Make compiler happy
     }
 
 }

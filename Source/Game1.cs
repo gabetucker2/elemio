@@ -6,7 +6,7 @@ namespace elemio;
 
 // !!! Needs additional human review
 
-public class Game1 : Microsoft.Xna.Framework.Game {
+internal class Game1 : Microsoft.Xna.Framework.Game {
     private GraphicsDeviceManager _graphics;
     private SpriteBatch _sprite_batch;
 
@@ -52,7 +52,7 @@ public class Game1 : Microsoft.Xna.Framework.Game {
         GraphicsDevice.Clear(Client_Settings.Background_Color);
 
         _sprite_batch.Begin();
-        Map_Client.Draw(_sprite_batch);
+        Map_Client.Update(_sprite_batch);
         _sprite_batch.End();
 
         // TODO: Add your drawing code here

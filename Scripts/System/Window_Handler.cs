@@ -4,7 +4,7 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace elemio;
 
-public static class Window_Handler {
+internal static class Window_Handler {
     public static void Configure(Game game, GraphicsDeviceManager graphics) {
         ArgumentNullException.ThrowIfNull(game);
         ArgumentNullException.ThrowIfNull(graphics);

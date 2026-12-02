@@ -2,7 +2,7 @@
 
 namespace elemio;
 
-public static class GameObject_Struct {
+internal static class GameObject_Struct {
 
     internal struct GameObject {
 

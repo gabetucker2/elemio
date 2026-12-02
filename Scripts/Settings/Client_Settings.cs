@@ -1,9 +1,8 @@
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Input;
 
 namespace elemio;
 
-public static class Client_Settings {
+internal static class Client_Settings {
     // System
     public static bool fullscreen_mode = false;
 

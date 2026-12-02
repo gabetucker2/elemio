@@ -5,7 +5,7 @@ using static elemio.Camera_Handler;
 
 namespace elemio;
 
-public static class Coord_Structs {
+internal static class Coord_Structs {
 
     // Coords1 ~ Coords1 ~ Coords1 ~ Coords1 ~ Coords1 ~ Coords1 ~ Coords1 ~ Coords1
 
@@ -72,8 +72,8 @@ public static class Coord_Structs {
             Coord_Dimension_Enums _Coord_Dimension) {
 
             return _Coord_Dimension switch {
-                Coord_Dimension_Enums.X => Main_Camera.Global_Center.X,
-                Coord_Dimension_Enums.Y => Main_Camera.Global_Center.Y,
+                Coord_Dimension_Enums.X => Main_Camera.Global_Rect.center.X.F,
+                Coord_Dimension_Enums.Y => Main_Camera.Global_Rect.center.Y.F,
                 _ => throw new ArgumentOutOfRangeException(nameof(_Coord_Dimension))
             };
         }
@@ -111,18 +111,14 @@ public static class Coord_Structs {
         public Coords1 Y { get; private set; }
         public Vector2 V2_Camera_Space {
             readonly get {
-                if (Coord_Space == Coord_Space_Enums.Agnostic_Space) {
-                    throw new Exception("Tried to acces V2_Camera_Space with agnostic Coords.");
-                }
+                Debug_Functions.Exception_For_Agnostic_Coords(Coord_Space);
                 return field;
             }
             private set;
         }
         public Vector2 V2_Global_Space {
             readonly get {
-                if (Coord_Space == Coord_Space_Enums.Agnostic_Space) {
-                    throw new Exception("Tried to acces V2_Global_Space with agnostic Coords.");
-                }
+                Debug_Functions.Exception_For_Agnostic_Coords(Coord_Space);
                 return field;
             }
             private set;
@@ -139,19 +135,19 @@ public static class Coord_Structs {
 
                 V2_Camera_Space = V2;
 
-                V2_Global_Space = V2_Camera_Space + Main_Camera.Global_Center;
+                V2_Global_Space = V2_Camera_Space + Main_Camera.Global_Rect.center.V2;
 
             }
             else if (_Coord_Space == Coord_Space_Enums.Global_Space) {
 
                 V2_Global_Space = V2;
 
-                V2_Camera_Space = V2_Global_Space - Main_Camera.Global_Center;
+                V2_Camera_Space = V2_Global_Space - Main_Camera.Global_Rect.center.V2;
 
             }
             else if (_Coord_Space == Coord_Space_Enums.Agnostic_Space) {
 
-                V2_Camera_Space = V2_Global_Space - Main_Camera.Global_Center;
+                V2_Camera_Space = V2_Global_Space - Main_Camera.Global_Rect.center.V2;
 
             }
             else {
@@ -162,12 +158,10 @@ public static class Coord_Structs {
 
         }
 
-        public Coords2(
-            Coord_Space_Enums _Coord_Space,
-            Coords2 _coords_of_that_type) {
+        public Coords2(Coords2 _coords_of_that_type) {
 
             V2 = _coords_of_that_type.V2;
-            Construct_Respective_Coords(_Coord_Space);
+            Construct_Respective_Coords(_coords_of_that_type.Coord_Space);
 
         }
 
@@ -202,36 +196,32 @@ public static class Coord_Structs {
 
     }
 
-    internal static Coords2 Swap_Type(this Coords2 these_coords) {
+    internal static Coords2 To_Space_As_New(this Coords2 these_coords, Coord_Space_Enums _New_Coord_Space) {
 
-        Coord_Space_Enums New_Coord_Space;
-        Vector2 coords_new;
+        if (these_coords.Coord_Space != _New_Coord_Space) {
 
-        switch (these_coords.Coord_Space) {
-            case Coord_Space_Enums.Camera_Space:
-                New_Coord_Space = Coord_Space_Enums.Global_Space;
-                coords_new = these_coords.V2_Global_Space;
-                break;
-            case Coord_Space_Enums.Global_Space:
-                New_Coord_Space = Coord_Space_Enums.Camera_Space;
-                coords_new = these_coords.V2_Camera_Space;
-                break;
-            default:
-                throw new Exception("Something went wrong.");
+            Coord_Space_Enums New_Coord_Space;
+            Vector2 coords_new;
 
-        }
+            switch (these_coords.Coord_Space) {
+                case Coord_Space_Enums.Camera_Space:
+                    New_Coord_Space = Coord_Space_Enums.Global_Space;
+                    coords_new = these_coords.V2_Global_Space;
+                    break;
+                case Coord_Space_Enums.Global_Space:
+                    New_Coord_Space = Coord_Space_Enums.Camera_Space;
+                    coords_new = these_coords.V2_Camera_Space;
+                    break;
+                default:
+                    Debug_Functions.Force_Exception_For_Coords(these_coords.Coord_Space);
+                    throw new Exception(); // Make compiler happy
 
-        return new(
-            New_Coord_Space,
-            coords_new
-        );
+            }
 
-    }
-
-    internal static Coords2 To_Type(this Coords2 these_coords, Coord_Space_Enums New_Coord_Space) {
-
-        if (these_coords.Coord_Space != New_Coord_Space) {
-            return these_coords.Swap_Type();
+            return new(
+                New_Coord_Space,
+                coords_new
+            );
         }
 
         return these_coords;
@@ -246,7 +236,7 @@ public static class Coord_Structs {
         else if (Coord_Dimension_To_Output == Coord_Dimension_Enums.Y)
             return new Coords1(c2.Coord_Space, Coord_Dimension_Enums.Y, c2.Y);
 
-        throw new Exception("Something went wrong.");
+        throw new Exception("Coord_Dimension_Enums type is invalid.");
 
     }
 
@@ -258,7 +248,9 @@ public static class Coord_Structs {
         else if (these_coords.Coord_Space == Coord_Space_Enums.Global_Space)
             return these_coords.V2_Global_Space;
 
-        throw new Exception("Something went wrong.");
+        Debug_Functions.Force_Exception_For_Coords(these_coords.Coord_Space);
+        throw new Exception(); // Make compiler happy
+
     }
 
 }

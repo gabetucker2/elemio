@@ -1,39 +1,59 @@
+using System;
 using static elemio.Coord_Structs;
 
 namespace elemio;
 
-public static class Shape_Structs {
+internal static class Shape_Structs {
 
     internal struct Rectangle {
 
-        public Coord_Space_Enums Coord_Space;
+        internal Coord_Space_Enums Coord_Space;
 
-        public float
-            width,
-            height;
+        internal float Width {
+            readonly get {
+                if (!coords_constructed) {
+                    throw new Exception("Attempted to fetch width before constructing coordinates.");
+                }
+                return field;
+            }
+            private set;
+        }
 
-        public Coords1
+        internal float Height {
+            readonly get {
+                if (!coords_constructed) {
+                    throw new Exception("Attempted to fetch height before constructing coordinates.");
+                }
+                return field;
+            }
+            private set;
+        }
+
+        internal Coords1
             left,
             right,
             top,
             bottom;
 
-        public Coords2
+        internal Coords2
             center,
             lefttop,
             righttop,
             leftbottom,
             rightbottom;
 
-        private void Construct_Coordinates(Coords2 _center, float _width, float _height) {
+        private void Construct_Size(float _width, float _height) {
+            Width = _width;
+            Height = _height;
+        }
 
-            width = _width;
-            height = _height;
+        private static bool coords_constructed = false;
+        private void Construct_Coordinates(Coords2 _center) {
 
-            float half_width = width / 2f;
-            float half_height = height / 2f;
+            float half_width = Width / 2f;
+            float half_height = Height / 2f;
 
-            Coords2 center_respective = new(Coord_Space, _center);
+            Coords2 center_respective = new(_center);
             center = new(
                 Coord_Space,
                 new Microsoft.Xna.Framework.Vector2(center_respective.X.F, center_respective.Y.F)
@@ -49,15 +69,31 @@ public static class Shape_Structs {
             leftbottom = new(Coord_Space, left, bottom);
             rightbottom = new(Coord_Space, right, bottom);
 
+            coords_constructed = true;
+
         }
 
-        internal Rectangle(Coord_Space_Enums _Coord_Space,
+        private void Construct_All(Coords2 _center, float _width, float _height) {
+
+            Construct_Size(_width, _height); // Must go first
+            Construct_Coordinates(_center);
+
+        }
+
+        internal Rectangle Update_Coords(Coords2 _new_center_coords) {
+
+            Construct_Coordinates(_new_center_coords);
+            return this;
+
+        }
+
+        internal Rectangle(
             Coords2 _center,
             float _width,
             float _height) {
 
-            Coord_Space = _Coord_Space;
-            Construct_Coordinates(_center, _width, _height);
+            Coord_Space = _center.Coord_Space;
+            Construct_All(_center, _width, _height);
         }
 
         internal Rectangle(
@@ -67,17 +103,26 @@ public static class Shape_Structs {
             float _height) {
 
             Coord_Space = _Coord_Space;
-            Construct_Coordinates(new Coords2(Coord_Space, _center), _width, _height);
+            Construct_All(new Coords2(Coord_Space, _center), _width, _height);
+        }
+
+        internal readonly Rectangle To_Space_As_New(Coord_Space_Enums New_Coord_Space) {
+            return new(
+                center.To_Space_As_New(New_Coord_Space),
+                Width,
+                Height
+            );
         }
 
     }
 
     internal static Microsoft.Xna.Framework.Rectangle To_Xna_Rect(this Rectangle R) {
+        Rectangle R_Camera_Space = R.To_Space_As_New(Coord_Space_Enums.Camera_Space);
         return new(
-            (int)R.left.F,
-            (int)R.top.F,
-            (int)R.width,
-            (int)R.height
+            (int)R_Camera_Space.left.F,
+            (int)R_Camera_Space.top.F,
+            (int)R_Camera_Space.Width,
+            (int)R_Camera_Space.Height
         );
     }
 

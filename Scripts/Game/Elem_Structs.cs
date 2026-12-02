@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace elemio;
 
-public static class Elem_Structs {
+internal static class Elem_Structs {
 
     // Elem meta
     private static readonly Dictionary<string, Elem> elems = []; // key: string Name_English ; val: Elem elem

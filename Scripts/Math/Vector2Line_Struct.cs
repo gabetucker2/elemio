@@ -6,7 +6,7 @@ using static elemio.Coord_Structs;
 
 namespace elemio;
 
-public static class Vector2Line_Struct {
+internal static class Vector2Line_Struct {
     internal struct Vector2Line {
         public Coords2 c1;
         public Coords2 c2;
@@ -28,7 +28,7 @@ public static class Vector2Line_Struct {
         public readonly Vector2 Delta => new(c2.X.F - c1.X.F, c2.Y.F - c1.Y.F);
 
         public readonly float Length => MathF.Sqrt(MathF.Pow(Delta.X, 2f) + MathF.Pow(Delta.Y, 2f)); // a^2 + b^2 = c^2
-        public readonly Coords2 Midpoint => new(Coord_Space, new Vector2(c2.X.F - Delta.X, c2.Y.F - Delta.Y));
+        public readonly Coords2 Midpoint => new(Coord_Space, new Vector2(c2.X.F - Delta.X/2f, c2.Y.F - Delta.Y/2f));
         public readonly Coords2 Center => Midpoint;
         public readonly float Normalized_Slope => Float_Functions.Get_Normalized_Slope(c1.V2, c2.V2);
         public readonly float Normalized_Inverse_Slope => Float_Functions.Get_Inverse_Normalized_Slope(c1.V2, c2.V2);

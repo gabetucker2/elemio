@@ -1,10 +1,11 @@
 using System;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+
+using static elemio.Coord_Structs;
 
 namespace elemio;
 
-public static class Map_Client {
+internal static class Map_Client {
 
     private static GraphicsDevice _graphics_device;
     private static Texture2D _origin_line_texture; // !!! needs to be centralized with all textures
@@ -23,12 +24,11 @@ public static class Map_Client {
         ArgumentNullException.ThrowIfNull(sprite_batch);
 
         // Draw grids
-        foreach (Vector2 grid_pos in Map_Client_Data.render_grids_at) {
+        foreach (Coords2 grid_coords2 in Map_Client_Data.render_grids_at) {
             Draw_Shapes.Draw_Plus(
                 sprite_batch,
                 _origin_line_texture,
-                grid_pos,
-                Coord_Space_Enums.Camera_Space
+                grid_coords2
             );
         }
     }

@@ -5,7 +5,7 @@ using static elemio.Coord_Structs;
 
 namespace elemio;
 
-public static class Float_Functions {
+internal static class Float_Functions {
 
     // Make it so when calculating a scalar from two points, it has fallbacks
     //   for when the points share X/Y values which would normally cause issues
@@ -56,6 +56,7 @@ public static class Float_Functions {
         else if (these_coords.Coord_Space == Coord_Space_Enums.Global_Space)
             return these_coords.F_Global_Space;
 
-        throw new Exception("Something went wrong.");
+        Debug_Functions.Force_Exception_For_Coords(these_coords.Coord_Space);
+        throw new Exception(); // Make compiler happy
     }
 }

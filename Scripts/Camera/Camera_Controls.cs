@@ -1,5 +1,5 @@
 ﻿namespace elemio;
 
-public static class Camera_Controls {
-    // !!!!
+internal static class Camera_Controls {
+    // !!!
 }
