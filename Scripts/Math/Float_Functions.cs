@@ -1,6 +1,7 @@
-﻿using System;
+﻿using Microsoft.Xna.Framework;
+using System;
 
-using Microsoft.Xna.Framework;
+using static elemio.Coord_Structs;
 
 namespace elemio;
 
@@ -42,5 +43,17 @@ public static class Float_Functions{
     // 0 == p1, 1 == p2; outside is outside either of the two
     public static float LERP(float scalar, float v1, float v2) {
         return v1 + ((v2 - v1) * scalar);
+    }
+
+    // For handling coords
+    internal static float Get_Respective_Coords1(this Coords1 these_coords) {
+
+        if (these_coords.Coord_Space == Coord_Space_Enums.Camera_Space)
+            return these_coords.F_Camera_Space;
+
+        else if (these_coords.Coord_Space == Coord_Space_Enums.Global_Space)
+            return these_coords.F_Global_Space;
+
+        throw new Exception("Something went wrong.");
     }
 }

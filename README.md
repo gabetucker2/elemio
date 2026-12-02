@@ -15,6 +15,8 @@ Images:
 
 ## TODO
 * Figure out server/client allocation of responsibilities and handling
+* c1 = new(Coord_Space, _v1); - Make it so all structs have functions for setting (and implicit updating), rather than equals sign
+* Add 3rd dimension coordinates, easy conversion into and from 1 and 2, try to keep X/Y separated from Z largely, effectively Z is Z-index in more compact form
 
 ## AI disclosure:
 AI was only used for:

@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace elemio;
 
-public static class Data_Elems
+public static class Elem_Structs
 {
 
     // Elem meta
@@ -17,7 +17,7 @@ public static class Data_Elems
         private readonly string _name_english_first_cap; // raw name input
         private readonly string _name_cryptic_first_cap; // raw name input
 
-        public Elem(string _name_english_first_cap, string _name_cryptic_first_cap, int _tn, T1[] _t1s)
+        internal Elem(string _name_english_first_cap, string _name_cryptic_first_cap, int _tn, T1[] _t1s)
         {
             this._name_english_first_cap = _name_english_first_cap;
             this._name_cryptic_first_cap = _name_cryptic_first_cap;
@@ -76,7 +76,7 @@ public static class Data_Elems
         private readonly string _name_english_first_cap;
         private readonly string _name_cryptic_first_cap;
 
-        public T1(string _name_english_first_cap, string _name_cryptic_first_cap)
+        internal T1(string _name_english_first_cap, string _name_cryptic_first_cap)
         {
             this._name_english_first_cap = _name_english_first_cap;
             this._name_cryptic_first_cap = _name_cryptic_first_cap;
@@ -131,7 +131,7 @@ public static class Data_Elems
 
         private readonly string _name_english_first_cap;
 
-        public T2(string _name_english_first_cap, string _name_cryptic_first_cap, T1[] _t1s)
+        internal T2(string _name_english_first_cap, string _name_cryptic_first_cap, T1[] _t1s)
         {
             this._name_english_first_cap = _name_english_first_cap;
             elems.Add(
@@ -154,7 +154,7 @@ public static class Data_Elems
 
         private readonly string _name_english_first_cap;
 
-        public T3(string _name_english_first_cap, string _name_cryptic_first_cap, T1[] _t1s)
+        internal T3(string _name_english_first_cap, string _name_cryptic_first_cap, T1[] _t1s)
         {
             this._name_english_first_cap = _name_english_first_cap;
             elems.Add(
@@ -177,7 +177,7 @@ public static class Data_Elems
 
         private readonly string _name_english_first_cap;
 
-        public T4(string _name_english_first_cap, string _name_cryptic_first_cap, T1[] _t1s)
+        internal T4(string _name_english_first_cap, string _name_cryptic_first_cap, T1[] _t1s)
         {
             this._name_english_first_cap = _name_english_first_cap;
             elems.Add(

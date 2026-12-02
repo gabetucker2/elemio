@@ -23,7 +23,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="..\..\Source\**\*.cs" />
-    <Compile Include="..\..\Code\**\*.cs" />
+    <Compile Include="..\..\Scripts\**\*.cs" />
   </ItemGroup>
   <ItemGroup>
     <UpToDateCheckInput Include="..\..\Content\Assets\**\*" />

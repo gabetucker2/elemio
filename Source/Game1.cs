@@ -4,6 +4,8 @@ using Microsoft.Xna.Framework.Input;
 
 namespace elemio;
 
+// !!! Needs additional human review
+
 public class Game1 : Microsoft.Xna.Framework.Game
 {
     private GraphicsDeviceManager _graphics;
@@ -12,7 +14,7 @@ public class Game1 : Microsoft.Xna.Framework.Game
     public Game1()
     {
         _graphics = new GraphicsDeviceManager(this);
-        Windows_Handler.Configure(this, _graphics);
+        Window_Handler.Configure(this, _graphics);
         Content.RootDirectory = "Content";
         IsMouseVisible = true;
     }
@@ -26,14 +28,14 @@ public class Game1 : Microsoft.Xna.Framework.Game
     {
         _sprite_batch = new SpriteBatch(GraphicsDevice);
         Map_Client.Initialize(GraphicsDevice);
-        Client_Camera_Handler.Initialize(Window);
+        Window.Initialize();
 
         // TODO: use this.Content to load your game content here
     }
 
     protected override void UnloadContent()
     {
-        Client_Camera_Handler.Dispose();
+        Window.Uninitialize();
         Map_Client.Dispose();
         base.UnloadContent();
     }

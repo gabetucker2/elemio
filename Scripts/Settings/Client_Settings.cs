@@ -1,4 +1,5 @@
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Input;
 
 namespace elemio;
 
@@ -16,4 +17,8 @@ public static class Client_Settings
     public const bool limit_Debug_Message_Repeats = true;
     public const int max_Debug_Message_Repeats = 5;
     public const bool print_Essential_Debug_Only = false;
+
+    // Controls
+    //public const Keys camera_Move = Keys. // !!!
+
 }

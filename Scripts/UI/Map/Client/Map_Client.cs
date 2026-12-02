@@ -16,15 +16,12 @@ public static class Map_Client
         ArgumentNullException.ThrowIfNull(graphics_device);
 
         _graphics_device = graphics_device;
+
+        Update();
     }
 
     public static void Update()
     {
-        ArgumentNullException.ThrowIfNull(
-            _graphics_device,
-            "Map_Client.Initialize must run before Map_Client.Update."
-        );
-
         _origin_line_texture?.Dispose();
         _origin_line_texture = new Texture2D(_graphics_device, 1, 1);
         _origin_line_texture.SetData([Client_Settings.line_indicator_color]);
@@ -44,7 +41,7 @@ public static class Map_Client
                 sprite_batch,
                 _origin_line_texture,
                 grid_pos,
-                Coord_Type.Respect_To_Camera
+                Coord_Space_Enums.Camera_Space
             );
         }
     }
