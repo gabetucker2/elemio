@@ -52,19 +52,19 @@ internal static class Shape_Structs {
 
             // REQUIREMENTS: _width and _height MUST be passed if function called prior to first struct Construct_Size
 
-            float 
+            float
                 half_width,
                 half_height;
 
             if (_width == null)
                 half_width = Width / 2f;
             else
-                half_width = (float)_width;
+                half_width = (float)_width / 2f;
 
             if (_height == null)
                 half_height = Height / 2f;
             else
-                half_height = (float)_height;
+                half_height = (float)_height / 2f;
 
             Coords2 center_respective = new(_center);
             center = new(
@@ -74,8 +74,15 @@ internal static class Shape_Structs {
 
             left = new(Coord_Space, Coord_Dimension_Enums.X, center.X.F - half_width);
             right = new(Coord_Space, Coord_Dimension_Enums.X, center.X.F + half_width);
-            top = new(Coord_Space, Coord_Dimension_Enums.Y, center.Y.F - half_height);
-            bottom = new(Coord_Space, Coord_Dimension_Enums.Y, center.Y.F + half_height);
+
+            float toward_top = Coord_Space switch {
+                Coord_Space_Enums.Global_Space => half_height,
+                Coord_Space_Enums.Camera_Space => -half_height,
+                _ => throw new ArgumentOutOfRangeException(nameof(Coord_Space))
+            };
+
+            top = new(Coord_Space, Coord_Dimension_Enums.Y, center.Y.F + toward_top);
+            bottom = new(Coord_Space, Coord_Dimension_Enums.Y, center.Y.F - toward_top);
 
             lefttop = new(Coord_Space, left, top);
             righttop = new(Coord_Space, right, top);
@@ -131,9 +138,13 @@ internal static class Shape_Structs {
 
     internal static Microsoft.Xna.Framework.Rectangle To_Xna_Rect(this Rectangle R) {
         Rectangle R_Camera_Space = R.To_Space_As_New(Coord_Space_Enums.Camera_Space);
+
+        float viewport_center_x = Camera_Handler.Main_Camera.Camera_Rect.Width / 2f;
+        float viewport_center_y = Camera_Handler.Main_Camera.Camera_Rect.Height / 2f;
+
         return new(
-            (int)R_Camera_Space.left.F,
-            (int)R_Camera_Space.top.F,
+            (int)(R_Camera_Space.left.F + viewport_center_x),
+            (int)(R_Camera_Space.top.F + viewport_center_y),
             (int)R_Camera_Space.Width,
             (int)R_Camera_Space.Height
         );

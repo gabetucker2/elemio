@@ -50,9 +50,16 @@ internal static class Draw_Shapes {
         ArgumentNullException.ThrowIfNull(sprite_batch);
         ArgumentNullException.ThrowIfNull(line_texture);
 
-        Vector2 line_center_camera = L.Center
+        Vector2 c1_camera = L.c1
             .To_Space_As_New(Coord_Space_Enums.Camera_Space)
             .To_Vector2();
+
+        Vector2 c2_camera = L.c2
+            .To_Space_As_New(Coord_Space_Enums.Camera_Space)
+            .To_Vector2();
+
+        Vector2 line_delta_camera = c2_camera - c1_camera;
+        Vector2 line_center_camera = (c1_camera + c2_camera) / 2f;
 
         Vector2 viewport_center = new(
             Camera_Handler.Main_Camera.Camera_Rect.Width / 2f,
@@ -65,8 +72,8 @@ internal static class Draw_Shapes {
         );
 
         Vector2 texture_scale = new(
-            width / (float)line_texture.Width,
-            L.Length / line_texture.Height
+            line_delta_camera.Length() / line_texture.Width,
+            width / (float)line_texture.Height
         );
 
         sprite_batch.Draw(
@@ -74,7 +81,7 @@ internal static class Draw_Shapes {
             line_center_camera + viewport_center,
             sourceRectangle: null,
             color: Color.White,
-            rotation: L.Direction_Radians,
+            rotation: MathF.Atan2(line_delta_camera.Y, line_delta_camera.X),
             origin: texture_origin,
             scale: texture_scale,
             effects: SpriteEffects.None,
