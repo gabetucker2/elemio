@@ -1,0 +1,72 @@
+﻿using System;
+using System.Collections.Generic;
+
+using static elemio.Coord_Structs;
+using static elemio.Direction_Struct;
+using static elemio.Shape_Structs;
+using static elemio.Vector2Line_Struct;
+
+namespace elemio;
+
+internal static partial class Shape_Structs {
+    internal class Shape {
+
+        internal CoordSpace Coord_Space;
+
+        internal Coords2 Center;
+        internal Direction2 Direction;
+
+        private void Construct_Other(
+            Coords2 _Center,
+            Direction2? _Direction = null) {
+
+            Center = new(
+                Coord_Space,
+                new Microsoft.Xna.Framework.Vector2(_Center.X.F, _Center.Y.F)
+            );
+
+            Direction = _Direction ?? New_Default_Direction();
+
+            _Children = [];
+
+        }
+
+        internal Shape(
+            Coords2 _Center,
+            Direction2? _Direction = null) {
+
+            Coord_Space = _Center.Coord_Space;
+
+            Construct_Other(_Center, _Direction);
+        }
+
+        internal Shape(
+            CoordSpace _Coord_Space,
+            Microsoft.Xna.Framework.Vector2 _Center,
+            Direction2? _Direction = null) {
+
+            Coord_Space = _Coord_Space;
+
+            Construct_Other(new Coords2(Coord_Space, _Center), _Direction);
+        }
+
+        internal Shape To_Space_As_New(CoordSpace New_Coord_Space) {
+            return new(
+                Center.To_Space_As_New(New_Coord_Space),
+                Direction
+            );
+        }
+
+        private List<IShape> _Children;
+        private IReadOnlyList<IShape> Children {
+            get {
+                return _Children;
+            }
+        }
+
+        internal void Add_Child<T>(T child) where T : struct, IShape {
+            _Children.Add(child);
+        }
+
+    }
+}

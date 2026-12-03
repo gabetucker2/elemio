@@ -55,13 +55,13 @@ internal static class Debug_Functions {
         return working_string;
     }
 
-    internal static void Exception_For_Agnostic_Coords(Coord_Space_Enums Coord_Space) {
-        if (Coord_Space == Coord_Space_Enums.Agnostic_Space) {
-            throw new Exception("Illegal access for Coords with agnostic Coord_Space_Enums type.");
+    internal static void Exception_For_Agnostic_Coords(CoordSpace Coord_Space) {
+        if (Coord_Space == CoordSpace.AgnosticSpace) {
+            throw new Exception("Illegal access for Coords with agnostic CoordSpace type.");
         }
     }
 
-    internal static void Force_Exception_For_Coords(Coord_Space_Enums Coord_Space) {
+    internal static void Force_Exception_For_Coords(CoordSpace Coord_Space) {
         Exception_For_Agnostic_Coords(Coord_Space);
         throw new Exception("Coords not agnostic, but something else went wrong.");
 

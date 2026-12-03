@@ -1,4 +1,4 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 using System;
 
 using static elemio.Coord_Structs;
@@ -42,17 +42,17 @@ internal static class Float_Functions {
     }
 
     // 0 == p1, 1 == p2; outside is outside either of the two
-    internal static float LERP(float scalar, float v1, float v2) {
-        return v1 + ((v2 - v1) * scalar);
+    internal static float LERP(float scalar, float f1, float f2) {
+        return f1 + ((f2 - f1) * scalar);
     }
 
     // For handling coords
     internal static float Get_Respective_Coords1(this Coords1 these_coords) {
 
-        if (these_coords.Coord_Space == Coord_Space_Enums.Camera_Space)
+        if (these_coords.Coord_Space == CoordSpace.CameraSpace)
             return these_coords.F_Camera_Space;
 
-        else if (these_coords.Coord_Space == Coord_Space_Enums.Global_Space)
+        else if (these_coords.Coord_Space == CoordSpace.GlobalSpace)
             return these_coords.F_Global_Space;
 
         Debug_Functions.Force_Exception_For_Coords(these_coords.Coord_Space);
@@ -64,4 +64,12 @@ internal static class Float_Functions {
 
         return new(f, f);
     }
+
+    internal static Coords2 Project_Alpha_To_Coords2(
+        this float alpha,
+        Vector2Line_Struct.Vector2Line v2l) {
+
+        return Vector2_Functions.LERP_Vector2(alpha, v2l.A.V2, v2l.B.V2).To_Coords2(v2l.Coord_Space);
+    }
+
 }

@@ -46,14 +46,14 @@ internal static class Camera_Handler {
             );
 
             Camera_Rect = new(
-                Coord_Space_Enums.Camera_Space,
+                CoordSpace.CameraSpace,
                 Vector2.Zero,
                 Viewport_Size.X,
                 Viewport_Size.Y
             );
 
             Global_Rect = new(
-                Coord_Space_Enums.Global_Space,
+                CoordSpace.GlobalSpace,
                 Global_Center_V2,
                 Viewport_Size.X,
                 Viewport_Size.Y

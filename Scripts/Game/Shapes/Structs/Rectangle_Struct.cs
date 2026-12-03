@@ -1,0 +1,238 @@
+using Microsoft.Xna.Framework;
+
+using static elemio.Coord_Structs;
+using static elemio.Direction_Struct;
+
+namespace elemio;
+
+internal static partial class Shape_Structs {
+    internal struct Rectangle : IShape {
+
+        private Shape _Shape;
+        internal Shape Shape {
+            get {
+                _Shape ??= new Shape(Coord_Space, Vector2.Zero, Direction);
+                return _Shape;
+            }
+            set {
+                _Shape = value;
+            }
+        }
+
+        internal Vector2 Center_Offset;
+
+        private Coords2 Prev_Center;
+        internal Coords2 Center {
+            get {
+                Coords2 new_center = Shape.Center.Plus(Center_Offset);
+                if (!Prev_Center.Equals(new_center))
+                    Prev_Center = new_center;
+                    Update_Coords(); // Update coords only when the center changed from last access
+                return new_center;
+            }
+        }
+
+        private CoordSpace? _Coord_Space;
+        internal CoordSpace Coord_Space {
+            readonly get => _Coord_Space.Value;
+            set {
+                _Coord_Space = value;
+                Update_Coords();
+            }
+        }
+
+        private float? _Width;
+        internal float Width {
+            readonly get => _Width.Value;
+            set {
+                _Width = value;
+                Update_Coords();
+            }
+        }
+
+        private float? _Height;
+        internal float Height {
+            readonly get => _Height.Value;
+            set {
+                _Height = value;
+                Update_Coords();
+            }
+        }
+
+        private Direction2? _Direction;
+        internal Direction2 Direction {
+            get {
+                _Direction ??= Server_Settings.Default_Direction_V2L.New_Direction2_From_V2L();
+                return _Direction.Value;
+            }
+            set {
+                _Direction = value;
+                Update_Coords();
+            }
+        }
+
+        private float? _Width_Half;
+        internal float Width_Half {
+            get {
+                _Width_Half ??= Width / 2f;
+                return _Width_Half.Value;
+            }
+            set {
+                _Width_Half = value;
+                Update_Coords();
+            }
+        }
+
+        private float? _Height_Half;
+        internal float Height_Half {
+            get {
+                _Height_Half ??= Height / 2f;
+                return _Height_Half.Value;
+            }
+            set {
+                _Height_Half = value;
+                Update_Coords();
+            }
+        }
+
+        private Coords1? _Left_Edge;
+        internal Coords1 Left_Edge {
+            get {
+                _Left_Edge ??= new(
+                    Coord_Space,
+                    CoordDimension.X,
+                    Shape.Center.X.F - Width / 2f
+                );
+                return _Left_Edge.Value;
+            }
+        }
+
+        private Coords1? _Right_Edge;
+        internal Coords1 Right_Edge {
+            get {
+                _Right_Edge ??= new(
+                    Coord_Space,
+                    CoordDimension.X,
+                    Shape.Center.X.F + Width / 2f
+                );
+                return _Right_Edge.Value;
+            }
+        }
+
+        private Coords1? _Top_Edge;
+        internal Coords1 Top_Edge {
+            get {
+                _Top_Edge ??= new(
+                    Coord_Space,
+                    CoordDimension.Y,
+                    Shape.Center.Y.F + Height / 2f
+                );
+                return _Top_Edge.Value;
+            }
+        }
+
+        private Coords1? _Bottom_Edge;
+        internal Coords1 Bottom_Edge {
+            get {
+                _Bottom_Edge ??= new(
+                    Coord_Space,
+                    CoordDimension.Y,
+                    Shape.Center.Y.F - Height / 2f
+                );
+                return _Bottom_Edge.Value;
+            }
+        }
+
+        private Coords2? _Top_Left_Corner;
+        internal Coords2 Top_Left_Corner {
+            get {
+                _Top_Left_Corner ??= new(
+                    Coord_Space,
+                    new(-Width_Half, -Height_Half)
+                );
+                return _Top_Left_Corner.Value;
+            }
+        }
+
+        private Coords2? _Top_Right_Corner;
+        internal Coords2 Top_Right_Corner {
+            get {
+                _Top_Right_Corner ??= new(
+                    Coord_Space,
+                    new(Width_Half, -Height_Half)
+                );
+                return _Top_Right_Corner.Value;
+            }
+        }
+
+        private Coords2? _Bottom_Left_Corner;
+        internal Coords2 Bottom_Left_Corner {
+            get {
+                _Bottom_Left_Corner ??= new(
+                    Coord_Space,
+                    new(-Width_Half, Height_Half)
+                );
+                return _Bottom_Left_Corner.Value;
+            }
+        }
+
+        private Coords2? _Bottom_Right_Corner;
+        internal Coords2 Bottom_Right_Corner {
+            get {
+                _Bottom_Right_Corner ??= new(
+                    Coord_Space,
+                    new(Width_Half, Height_Half)
+                );
+                return _Bottom_Right_Corner.Value;
+            }
+        }
+
+        private void Update_Coords() {
+            _Left_Edge = null;
+            _Right_Edge = null;
+            _Top_Edge = null;
+            _Bottom_Edge = null;
+
+            _Top_Left_Corner = null;
+            _Top_Right_Corner = null;
+            _Bottom_Left_Corner = null;
+            _Bottom_Right_Corner = null;
+        }
+
+        internal Rectangle(
+            Coords2 _Center,
+            float _Width,
+            float _Height,
+            Direction2? _Direction = null) {
+
+            Coord_Space = _Center.Coord_Space;
+            Construct_Other(_Center, _Width, _Height, _Direction);
+        }
+
+        internal Rectangle(
+            CoordSpace _Coord_Space,
+            Vector2 _Center,
+            float _Width,
+            float _Height) {
+
+            Coord_Space = _Coord_Space;
+            Construct_Other(new Coords2(Coord_Space, _Center), _Width, _Height, _Direction);
+        }
+
+        private void Construct_Other(
+            Coords2 _Center,
+            float __Width,
+            float __Height,
+            Direction2? _Direction = null) {
+
+            Center_Offset = Vector2.Zero; // Default; change later
+
+            Shape.Center = _Center;
+
+            _Width = __Width;
+            _Height = __Height;
+
+            Direction = _Direction.Value;
+        }
+    }
+}

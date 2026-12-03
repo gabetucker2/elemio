@@ -6,9 +6,8 @@ namespace elemio;
 
 // !!! Needs additional human review
 
-internal class Game1 : Microsoft.Xna.Framework.Game {
+internal class Game1 : Game {
     private GraphicsDeviceManager _graphics;
-    private SpriteBatch _sprite_batch;
 
     public Game1() {
         _graphics = new GraphicsDeviceManager(this);
@@ -22,8 +21,9 @@ internal class Game1 : Microsoft.Xna.Framework.Game {
     }
 
     protected override void LoadContent() {
-        _sprite_batch = new SpriteBatch(GraphicsDevice);
-        Map_Client.Initialize(GraphicsDevice);
+        Shape_Handler.Initialize(GraphicsDevice);
+        Shape_Initializer.Initialize();
+        Map_Client.Initialize();
         Window.Initialize();
 
         // TODO: use this.Content to load your game content here
@@ -32,6 +32,8 @@ internal class Game1 : Microsoft.Xna.Framework.Game {
     protected override void UnloadContent() {
         Window.Uninitialize();
         Map_Client.Dispose();
+        Shape_Initializer.Dispose();
+        Shape_Handler.Dispose();
         base.UnloadContent();
     }
 
@@ -51,9 +53,9 @@ internal class Game1 : Microsoft.Xna.Framework.Game {
     protected override void Draw(GameTime game_time) {
         GraphicsDevice.Clear(Client_Settings.Background_Color);
 
-        _sprite_batch.Begin();
-        Map_Client.Update(_sprite_batch);
-        _sprite_batch.End();
+        Shape_Handler.Sprite_Batch.Begin();
+        Map_Client.Update();
+        Shape_Handler.Sprite_Batch.End();
 
         // TODO: Add your drawing code here
 
