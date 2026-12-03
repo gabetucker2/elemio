@@ -59,4 +59,10 @@ internal static class Float_Functions {
         Debug_Functions.Force_Exception_For_Coords(these_coords.Coord_Space);
         throw new Exception(); // Make compiler happy
     }
+
+    // For type conversions
+    internal static Vector2 To_Vector2(this float f) {
+
+        return new(f, f);
+    }
 }

@@ -7,9 +7,12 @@ internal static class Debug_Functions {
     private static string[] printed_debug_messages = [];
 
     internal static void Print(string message, bool essential = false) {
-        if (Client_Settings.print_Essential_Debug_Only && !essential) {
+
+        if (Client_Settings.enable_Debug_Messages)
+            return;
+
+        if (Client_Settings.print_Essential_Debug_Only && !essential)
             return; // Ignore non-essential debug log
-        }
 
         if (Client_Settings.limit_Debug_Message_Repeats) {
             int message_repeat_count = 0;

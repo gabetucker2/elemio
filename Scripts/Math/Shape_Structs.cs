@@ -48,10 +48,23 @@ internal static class Shape_Structs {
         }
 
         private static bool coords_constructed = false;
-        private void Construct_Coordinates(Coords2 _center) {
+        private void Construct_Coordinates(Coords2 _center, float? _width = null, float? _height = null) {
 
-            float half_width = Width / 2f;
-            float half_height = Height / 2f;
+            // REQUIREMENTS: _width and _height MUST be passed if function called prior to first struct Construct_Size
+
+            float 
+                half_width,
+                half_height;
+
+            if (_width == null)
+                half_width = Width / 2f;
+            else
+                half_width = (float)_width;
+
+            if (_height == null)
+                half_height = Height / 2f;
+            else
+                half_height = (float)_height;
 
             Coords2 center_respective = new(_center);
             center = new(
@@ -75,8 +88,8 @@ internal static class Shape_Structs {
 
         private void Construct_All(Coords2 _center, float _width, float _height) {
 
-            Construct_Size(_width, _height); // Must go first
-            Construct_Coordinates(_center);
+            Construct_Coordinates(_center, _width, _height); // Must go first
+            Construct_Size(_width, _height);
 
         }
 

@@ -50,21 +50,35 @@ internal static class Draw_Shapes {
         ArgumentNullException.ThrowIfNull(sprite_batch);
         ArgumentNullException.ThrowIfNull(line_texture);
 
-        Shape_Structs.Rectangle rect = new(
-            L.Center,
-            width,
-            (int)L.Length
+        Vector2 line_center_camera = L.Center
+            .To_Space_As_New(Coord_Space_Enums.Camera_Space)
+            .To_Vector2();
+
+        Vector2 viewport_center = new(
+            Camera_Handler.Main_Camera.Camera_Rect.Width / 2f,
+            Camera_Handler.Main_Camera.Camera_Rect.Height / 2f
+        );
+
+        Vector2 texture_origin = new(
+            line_texture.Width / 2f,
+            line_texture.Height / 2f
+        );
+
+        Vector2 texture_scale = new(
+            width / (float)line_texture.Width,
+            L.Length / line_texture.Height
         );
 
         sprite_batch.Draw(
-              line_texture,
-              rect.Update_Coords(new Coords2(rect.center.To_Space_As_New(Coord_Space_Enums.Camera_Space))).To_Xna_Rect(),
-              sourceRectangle: null,
-              color: Color.White,
-              rotation: L.Direction_Radians,
-              origin: L.Center.To_Vector2(),
-              effects: SpriteEffects.None,
-              layerDepth: 0f
+            line_texture,
+            line_center_camera + viewport_center,
+            sourceRectangle: null,
+            color: Color.White,
+            rotation: L.Direction_Radians,
+            origin: texture_origin,
+            scale: texture_scale,
+            effects: SpriteEffects.None,
+            layerDepth: 0f
         );
     }
 }
