@@ -8,72 +8,156 @@ namespace elemio;
 
 internal static class Vector2Line_Struct {
     internal struct Vector2Line {
-        internal Coords2 c1;
-        internal Coords2 c2;
-        internal readonly Coord_Space_Enums Coord_Space => c1.Coord_Space;
 
-        internal Vector2Line(Vector2 _v1, Vector2 _v2, Coord_Space_Enums _Coord_Space = Coord_Space_Enums.Agnostic_Space) {
+        internal Vector2Line(
+            Vector2 _v1,
+            Vector2 _v2,
+            Coord_Space_Enums _Coord_Space = Coord_Space_Enums.Agnostic_Space) : this() {
+
             // Dangerous constructor: ensure agnostic Vector2Lines are deconstructed quickly
-            c1 = new(_Coord_Space, _v1);
-            c2 = new(_Coord_Space, _v2);
+            C1 = new(_Coord_Space, _v1);
+            C2 = new(_Coord_Space, _v2);
         }
-        internal Vector2Line(Coords2 _c1, Coords2 _c2) {
-            if (_c1.Coord_Space != _c2.Coord_Space) {
-                throw new Exception("Incongruent _c1 and _c2 Coord_Space types passed into Vector2Line.");
+        internal Vector2Line(Coords2 _C1, Coords2 _C2) : this() {
+            C1 = _C1;
+            C2 = _C2;
+        }
+
+        internal readonly Coord_Space_Enums Coord_Space {
+            get {
+                if (C1.Coord_Space != C2.Coord_Space)
+                    throw new Exception("Incongruent _C1 and _C2 Coord_Space types passed into Vector2Line.");
+                return C1.Coord_Space;
             }
-            c1 = _c1;
-            c2 = _c2;
         }
 
-        internal readonly Vector2 Delta => new(c2.X.F - c1.X.F, c2.Y.F - c1.Y.F);
+        // Non-unit interval variables
 
-        internal readonly float Length => MathF.Sqrt(MathF.Pow(Delta.X, 2f) + MathF.Pow(Delta.Y, 2f)); // a^2 + b^2 = c^2
-        internal readonly Coords2 Midpoint => new(Coord_Space, new Vector2(c2.X.F - Delta.X/2f, c2.Y.F - Delta.Y/2f));
-        internal readonly Coords2 Center => Midpoint;
-        internal readonly float Normalized_Slope => Float_Functions.Get_Normalized_Slope(c1.V2, c2.V2);
-        internal readonly float Normalized_Inverse_Slope => Float_Functions.Get_Inverse_Normalized_Slope(c1.V2, c2.V2);
+        internal readonly Coords2 C1;
+        internal readonly Coords2 C2;
 
-        internal readonly Vector2 Direction_Unit_Vector => new(c2.X.F - c1.X.F, c2.Y.F - c1.Y.F);
-        internal readonly float Direction_Radians => MathF.Atan2(Direction_Unit_Vector.X, Direction_Unit_Vector.Y);
-        internal readonly float Direction_Degrees => MathHelper.ToDegrees(Direction_Radians);
+        private Coords2? _Midpoint;
+        internal Coords2 Midpoint {
+            get {
+                _Midpoint ??= new(
+                    Coord_Space,
+                    new Vector2(C2.X.F - Delta.X / 2f, C2.Y.F - Delta.Y / 2f)
+                );
+                return _Midpoint.Value;
+            }
+        }
+
+        internal Coords2 Center => Midpoint;
+
+        private Vector2? _Delta;
+        internal Vector2 Delta {
+            get {
+                _Delta ??= new(C2.X.F - C1.X.F, C2.Y.F - C1.Y.F);
+                return _Delta.Value;
+            }
+        }
+
+        private float? _Length;
+        internal float Length {
+            get {
+                _Length ??= MathF.Sqrt(MathF.Pow(Delta.X, 2f) + MathF.Pow(Delta.Y, 2f));
+                return _Length.Value;
+            }
+        }
+
+        private float? _Normalized_Slope;
+        internal float Normalized_Slope {
+            get {
+                _Normalized_Slope ??= Float_Functions.Get_Normalized_Slope(C1.V2, C2.V2);
+                return _Normalized_Slope.Value;
+            }
+        }
+
+        private float? _Normalized_Inverse_Slope;
+        internal float Normalized_Inverse_Slope {
+            get {
+                _Normalized_Inverse_Slope ??= Float_Functions.Get_Inverse_Normalized_Slope(C1.V2, C2.V2);
+                return _Normalized_Inverse_Slope.Value;
+            }
+        }
+
+        private float? _Direction_Radians;
+        internal float Direction_Radians {
+            get {
+                _Direction_Radians ??= MathF.Atan2(Direction_Unit_Vector.X, Direction_Unit_Vector.Y);
+                return _Direction_Radians.Value;
+            }
+        }
+
+        private float? _Direction_Degrees;
+        internal float Direction_Degrees {
+            get {
+                _Direction_Degrees ??= MathHelper.ToDegrees(Direction_Radians);
+                return _Direction_Degrees.Value;
+            }
+        }
+
+        // Unit interval variables
+
+        private Coords2? _C2_Unit;
+        internal Coords2 C2_Unit {
+            get {
+                _C2_Unit ??= new(
+                    Coord_Space,
+                    C1.V2 + Delta_Unit_Vector
+                );
+                return _C2_Unit.Value;
+            }
+        }
+
+        private Coords2? _Midpoint_Unit;
+        internal Coords2 Midpoint_Unit {
+            get {
+                _Midpoint_Unit ??= new(
+                    Coord_Space,
+                    LERP_Vector2(0.5f, C1.V2, C2_Unit.V2)
+                );
+                return _Midpoint_Unit.Value;
+            }
+        }
+        internal Coords2 Center_Unit => Midpoint_Unit;
+
+        private Vector2? _Delta_Unit_Vector;
+        internal Vector2 Delta_Unit_Vector {
+            get {
+                _Delta_Unit_Vector ??= Delta == Vector2.Zero
+                    ? Vector2.Zero
+                    : Vector2.Normalize(Delta);
+                return _Delta_Unit_Vector.Value;
+            }
+        }
+
+        internal Vector2 Direction_Unit_Vector => Delta_Unit_Vector;
+
+        private float? _Length_Unit_Vector;
+        internal float Length_Unit_Vector {
+            get {
+                _Length_Unit_Vector ??= (float?)1f;
+                return (float)_Length_Unit_Vector;
+            }
+        }
 
     }
 
     internal static Vector2Line Perpendicular(this Vector2Line vl, float? _lateral_X = null) {
 
-        // Null _lateral_X defaults to midpoint of vector line
-        float lateral_X;
-        if (_lateral_X is null) {
-            lateral_X = vl.Length / 2f;
-        }
-        else {
-            lateral_X = (float)_lateral_X;
-        }
+        float scalar = _lateral_X ?? 0.5f;
+        Vector2 midpoint = LERP_Vector2(scalar, vl.C1.V2, vl.C2.V2);
+        float slope = vl.Normalized_Inverse_Slope;
+        Vector2 direction =
+            float.IsInfinity(slope) ? Vector2.UnitY : Vector2.Normalize(new Vector2(1f, slope));
+        Vector2 half_delta = direction * (vl.Length / 2f);
 
-        // Create c3 ("x=0 point"), such that c3 ∩ x=0, and <-c1,c3-> ⊥ <-c1,c2->
-        // Two-point form of a line: y - y_1 = m(x - x_1)
-        // y_3 - y_1 = m_inv(0 - x_1)
-        // => y_3 = -m_inv(x_1) + y_1
-        Vector2 c3 = new(
-            0f,
-            -vl.Normalized_Inverse_Slope * vl.c1.X.F + vl.c1.Y.F
+        return new Vector2Line(
+            midpoint - half_delta,
+            midpoint + half_delta,
+            vl.Coord_Space
         );
-
-        // Create c4 ("new point on vl"), such that c4 ∩ <-c1,c2->, and is calculated from lateral_X using LERP
-        Vector2 c4 = LERP_Vector2(lateral_X, vl.c1.V2, vl.c2.V2);
-
-        // Calculate the distance from c1 to c4, which can be applied to offset c3 the same amount
-        //   so the perpendicular line is positioned with respect to lateral_X
-        Vector2 delta_Translation = c4 - vl.c1.V2;
-
-        // Create c5 ("lateral translation of c3"), such that <-c3,c5-> ∥ <-c1,c2->, and <-c4,c5-> ⊥ <-c1,c2->
-        Vector2 c5 = new(
-            c3.X + delta_Translation.X,
-            c3.Y + delta_Translation.Y
-        );
-
-        // Turn into Vector2Line
-        return new Vector2Line(c4, c5, vl.Coord_Space);
     }
 
     internal static string To_String(this Vector2Line vl, string procedural_note = "") {

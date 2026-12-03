@@ -32,7 +32,7 @@ internal static class Vector2_Functions {
         float scalar,
         Vector2Line vl) {
 
-        return LERP_Vector2(scalar, vl.c1, vl.c1);
+        return LERP_Vector2(scalar, vl.C1, vl.C1);
     }
 
     // Linear interpolation from one point towards a direction

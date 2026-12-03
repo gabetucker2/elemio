@@ -13,24 +13,24 @@ internal static class Elem_Structs {
         internal readonly int TN;
         internal readonly T1[] T1s;
 
-        private readonly string _name_english_first_cap; // raw name input
-        private readonly string _name_cryptic_first_cap; // raw name input
+        private readonly string _Name_English_First_Cap; // raw name input
+        private readonly string _Name_Cryptic_First_Cap; // raw name input
 
-        internal Elem(string _name_english_first_cap, string _name_cryptic_first_cap, int _tn, T1[] _t1s) {
-            this._name_english_first_cap = _name_english_first_cap;
-            this._name_cryptic_first_cap = _name_cryptic_first_cap;
+        internal Elem(string _Name_English_First_Cap, string _Name_Cryptic_First_Cap, int _TN, T1[] _T1s) {
+            this._Name_English_First_Cap = _Name_English_First_Cap;
+            this._Name_Cryptic_First_Cap = _Name_Cryptic_First_Cap;
 
-            T1s = _t1s;
+            T1s = _T1s;
             TN = T1s.Length;
 
             // Crash program if incorrect amount of T1s entered into T2/T3/T4
-            if (TN != _tn)
-                throw new Exception($"{_tn} '_t1s' expected; {TN} received.");
+            if (TN != _TN)
+                throw new Exception($"{_TN} '_T1s' expected; {TN} received.");
         }
 
-        internal string Name_English => _name_english_first_cap;
-        internal string Name_Cryptic => _name_cryptic_first_cap;
-        internal string Name_Cryptic_Stylized => _name_cryptic_first_cap.ToUpper().Replace('u', 'v').Replace('U', 'V');
+        internal string Name_English => _Name_English_First_Cap;
+        internal string Name_Cryptic => _Name_Cryptic_First_Cap;
+        internal string Name_Cryptic_Stylized => _Name_Cryptic_First_Cap.ToUpper().Replace('u', 'v').Replace('U', 'V');
 
         internal bool Equals(Elem other) {
             return Name_English == other.Name_English;
@@ -63,27 +63,27 @@ internal static class Elem_Structs {
     // Tier 1 Elements section
 
     internal readonly struct T1 {
-        private const int _tn = 1;
+        private const int _TN = 1;
 
-        private readonly string _name_english_first_cap;
-        private readonly string _name_cryptic_first_cap;
+        private readonly string _Name_English_First_Cap;
+        private readonly string _Name_Cryptic_First_Cap;
 
-        internal T1(string _name_english_first_cap, string _name_cryptic_first_cap) {
-            this._name_english_first_cap = _name_english_first_cap;
-            this._name_cryptic_first_cap = _name_cryptic_first_cap;
+        internal T1(string _Name_English_First_Cap, string _Name_Cryptic_First_Cap) {
+            this._Name_English_First_Cap = _Name_English_First_Cap;
+            this._Name_Cryptic_First_Cap = _Name_Cryptic_First_Cap;
 
-            T1[] _t1s = [this];
+            T1[] _T1s = [this];
             elems.Add(
-                _name_english_first_cap,
-                new Elem(_name_english_first_cap, _name_cryptic_first_cap, _tn, _t1s));
+                _Name_English_First_Cap,
+                new Elem(_Name_English_First_Cap, _Name_Cryptic_First_Cap, _TN, _T1s));
         }
 
-        internal Elem Elem => elems[_name_english_first_cap];
+        internal Elem Elem => elems[_Name_English_First_Cap];
     }
 
-    private struct T1_Counter(T1 _counterer, T1 _countered) {
-        internal readonly T1 Counterer => _counterer;
-        internal readonly T1 Countered => _countered;
+    private struct T1_Counter(T1 _Counterer, T1 _Countered) {
+        internal readonly T1 Counterer => _Counterer;
+        internal readonly T1 Countered => _Countered;
     }
 
     internal static T1[] New_T1s(T1 _t1_1, params T1[] _additional_t1s) {
@@ -115,18 +115,18 @@ internal static class Elem_Structs {
     // Tier 2 Elements section
 
     internal readonly struct T2 {
-        private const int _tn = 2;
+        private const int _TN = 2;
 
-        private readonly string _name_english_first_cap;
+        private readonly string _Name_English_First_Cap;
 
-        internal T2(string _name_english_first_cap, string _name_cryptic_first_cap, T1[] _t1s) {
-            this._name_english_first_cap = _name_english_first_cap;
+        internal T2(string _Name_English_First_Cap, string _Name_Cryptic_First_Cap, T1[] _T1s) {
+            this._Name_English_First_Cap = _Name_English_First_Cap;
             elems.Add(
-                _name_english_first_cap,
-                new Elem(_name_english_first_cap, _name_cryptic_first_cap, _tn, _t1s));
+                _Name_English_First_Cap,
+                new Elem(_Name_English_First_Cap, _Name_Cryptic_First_Cap, _TN, _T1s));
         }
 
-        internal Elem Elem => elems[_name_english_first_cap];
+        internal Elem Elem => elems[_Name_English_First_Cap];
     }
 
     private static readonly T2
@@ -136,18 +136,18 @@ internal static class Elem_Structs {
     // Tier 3 Elements section
 
     internal readonly struct T3 {
-        private const int _tn = 3;
+        private const int _TN = 3;
 
-        private readonly string _name_english_first_cap;
+        private readonly string _Name_English_First_Cap;
 
-        internal T3(string _name_english_first_cap, string _name_cryptic_first_cap, T1[] _t1s) {
-            this._name_english_first_cap = _name_english_first_cap;
+        internal T3(string _Name_English_First_Cap, string _Name_Cryptic_First_Cap, T1[] _T1s) {
+            this._Name_English_First_Cap = _Name_English_First_Cap;
             elems.Add(
-                _name_english_first_cap,
-                new Elem(_name_english_first_cap, _name_cryptic_first_cap, _tn, _t1s));
+                _Name_English_First_Cap,
+                new Elem(_Name_English_First_Cap, _Name_Cryptic_First_Cap, _TN, _T1s));
         }
 
-        internal Elem Elem => elems[_name_english_first_cap];
+        internal Elem Elem => elems[_Name_English_First_Cap];
     }
 
     private static readonly T3
@@ -157,18 +157,18 @@ internal static class Elem_Structs {
     // Tier 4 Elements section
 
     internal readonly struct T4 {
-        private const int _tn = 4;
+        private const int _TN = 4;
 
-        private readonly string _name_english_first_cap;
+        private readonly string _Name_English_First_Cap;
 
-        internal T4(string _name_english_first_cap, string _name_cryptic_first_cap, T1[] _t1s) {
-            this._name_english_first_cap = _name_english_first_cap;
+        internal T4(string _Name_English_First_Cap, string _Name_Cryptic_First_Cap, T1[] _T1s) {
+            this._Name_English_First_Cap = _Name_English_First_Cap;
             elems.Add(
-                _name_english_first_cap,
-                new Elem(_name_english_first_cap, _name_cryptic_first_cap, _tn, _t1s));
+                _Name_English_First_Cap,
+                new Elem(_Name_English_First_Cap, _Name_Cryptic_First_Cap, _TN, _T1s));
         }
 
-        internal Elem Elem => elems[_name_english_first_cap];
+        internal Elem Elem => elems[_Name_English_First_Cap];
     }
 
     private static readonly T4

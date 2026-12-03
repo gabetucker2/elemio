@@ -30,50 +30,50 @@ internal static class Shape_Structs {
         }
 
         internal Coords1
-            left,
-            right,
-            top,
-            bottom;
+            Left,
+            Right,
+            Top,
+            Bottom;
 
         internal Coords2
-            center,
-            lefttop,
-            righttop,
-            leftbottom,
-            rightbottom;
+            Center,
+            Left_Top,
+            Right_Top,
+            Left_Bottom,
+            Right_Bottom;
 
-        private void Construct_Size(float _width, float _height) {
-            Width = _width;
-            Height = _height;
+        private void Construct_Size(float _Width, float _Height) {
+            Width = _Width;
+            Height = _Height;
         }
 
         private static bool coords_constructed = false;
-        private void Construct_Coordinates(Coords2 _center, float? _width = null, float? _height = null) {
+        private void Construct_Coordinates(Coords2 _Center, float? _Width = null, float? _Height = null) {
 
-            // REQUIREMENTS: _width and _height MUST be passed if function called prior to first struct Construct_Size
+            // REQUIREMENTS: _Width and _Height MUST be passed if function called prior to first struct Construct_Size
 
             float
                 half_width,
                 half_height;
 
-            if (_width == null)
+            if (_Width == null)
                 half_width = Width / 2f;
             else
-                half_width = (float)_width / 2f;
+                half_width = (float)_Width / 2f;
 
-            if (_height == null)
+            if (_Height == null)
                 half_height = Height / 2f;
             else
-                half_height = (float)_height / 2f;
+                half_height = (float)_Height / 2f;
 
-            Coords2 center_respective = new(_center);
-            center = new(
+            Coords2 center_respective = new(_Center);
+            Center = new(
                 Coord_Space,
                 new Microsoft.Xna.Framework.Vector2(center_respective.X.F, center_respective.Y.F)
             );
 
-            left = new(Coord_Space, Coord_Dimension_Enums.X, center.X.F - half_width);
-            right = new(Coord_Space, Coord_Dimension_Enums.X, center.X.F + half_width);
+            Left = new(Coord_Space, Coord_Dimension_Enums.X, Center.X.F - half_width);
+            Right = new(Coord_Space, Coord_Dimension_Enums.X, Center.X.F + half_width);
 
             float toward_top = Coord_Space switch {
                 Coord_Space_Enums.Global_Space => half_height,
@@ -81,22 +81,22 @@ internal static class Shape_Structs {
                 _ => throw new ArgumentOutOfRangeException(nameof(Coord_Space))
             };
 
-            top = new(Coord_Space, Coord_Dimension_Enums.Y, center.Y.F + toward_top);
-            bottom = new(Coord_Space, Coord_Dimension_Enums.Y, center.Y.F - toward_top);
+            Top = new(Coord_Space, Coord_Dimension_Enums.Y, Center.Y.F + toward_top);
+            Bottom = new(Coord_Space, Coord_Dimension_Enums.Y, Center.Y.F - toward_top);
 
-            lefttop = new(Coord_Space, left, top);
-            righttop = new(Coord_Space, right, top);
-            leftbottom = new(Coord_Space, left, bottom);
-            rightbottom = new(Coord_Space, right, bottom);
+            Left_Top = new(Coord_Space, Left, Top);
+            Right_Top = new(Coord_Space, Right, Top);
+            Left_Bottom = new(Coord_Space, Left, Bottom);
+            Right_Bottom = new(Coord_Space, Right, Bottom);
 
             coords_constructed = true;
 
         }
 
-        private void Construct_All(Coords2 _center, float _width, float _height) {
+        private void Construct_All(Coords2 _Center, float _Width, float _Height) {
 
-            Construct_Coordinates(_center, _width, _height); // Must go first
-            Construct_Size(_width, _height);
+            Construct_Coordinates(_Center, _Width, _Height); // Must go first
+            Construct_Size(_Width, _Height);
 
         }
 
@@ -108,27 +108,27 @@ internal static class Shape_Structs {
         }
 
         internal Rectangle(
-            Coords2 _center,
-            float _width,
-            float _height) {
+            Coords2 _Center,
+            float _Width,
+            float _Height) {
 
-            Coord_Space = _center.Coord_Space;
-            Construct_All(_center, _width, _height);
+            Coord_Space = _Center.Coord_Space;
+            Construct_All(_Center, _Width, _Height);
         }
 
         internal Rectangle(
             Coord_Space_Enums _Coord_Space,
-            Microsoft.Xna.Framework.Vector2 _center,
-            float _width,
-            float _height) {
+            Microsoft.Xna.Framework.Vector2 _Center,
+            float _Width,
+            float _Height) {
 
             Coord_Space = _Coord_Space;
-            Construct_All(new Coords2(Coord_Space, _center), _width, _height);
+            Construct_All(new Coords2(Coord_Space, _Center), _Width, _Height);
         }
 
         internal readonly Rectangle To_Space_As_New(Coord_Space_Enums New_Coord_Space) {
             return new(
-                center.To_Space_As_New(New_Coord_Space),
+                Center.To_Space_As_New(New_Coord_Space),
                 Width,
                 Height
             );
@@ -143,8 +143,8 @@ internal static class Shape_Structs {
         float viewport_center_y = Camera_Handler.Main_Camera.Camera_Rect.Height / 2f;
 
         return new(
-            (int)(R_Camera_Space.left.F + viewport_center_x),
-            (int)(R_Camera_Space.top.F + viewport_center_y),
+            (int)(R_Camera_Space.Left.F + viewport_center_x),
+            (int)(R_Camera_Space.Top.F + viewport_center_y),
             (int)R_Camera_Space.Width,
             (int)R_Camera_Space.Height
         );

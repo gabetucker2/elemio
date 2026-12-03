@@ -10,12 +10,11 @@ internal static class Float_Functions {
     // Make it so when calculating a scalar from two points, it has fallbacks
     //   for when the points share X/Y values which would normally cause issues
     internal static float Get_Normalized_Slope(Vector2 p1, Vector2 p2) {
-        if ((p1.X == p2.X && p1.Y == p2.Y)
-            || p1.X == p2.X) {
-            return 0f;
+        if (p1.X == p2.X) {
+            return float.PositiveInfinity;
         }
         else if (p1.Y == p2.Y) {
-            return float.PositiveInfinity;
+            return 0f;
         }
         else {
             return (p2.Y - p1.Y) / (p2.X - p1.X);
@@ -29,7 +28,7 @@ internal static class Float_Functions {
         if (normalized_Slope == 0f) {
             return float.PositiveInfinity;
         }
-        else if (normalized_Slope == float.PositiveInfinity) {
+        else if (float.IsInfinity(normalized_Slope)) {
             return 0f;
         }
         else {

@@ -28,7 +28,7 @@ internal static class Draw_Shapes {
         Debug_Functions.Print(L_Vert.To_String("Vertical line"));
     }
 
-    internal static void Draw_Line(
+    internal static void Draw_Line( // !!! round line corners with mini circles
         SpriteBatch sprite_batch,
         Texture2D line_texture,
         Vector2Line L
@@ -50,11 +50,11 @@ internal static class Draw_Shapes {
         ArgumentNullException.ThrowIfNull(sprite_batch);
         ArgumentNullException.ThrowIfNull(line_texture);
 
-        Vector2 c1_camera = L.c1
+        Vector2 c1_camera = L.C1
             .To_Space_As_New(Coord_Space_Enums.Camera_Space)
             .To_Vector2();
 
-        Vector2 c2_camera = L.c2
+        Vector2 c2_camera = L.C2
             .To_Space_As_New(Coord_Space_Enums.Camera_Space)
             .To_Vector2();
 
