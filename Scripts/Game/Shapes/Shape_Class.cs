@@ -14,7 +14,20 @@ internal static partial class Shape_Structs {
         internal CoordSpace Coord_Space;
 
         internal Coords2 Center;
-        internal Direction2 Direction;
+        
+        private Direction2? _Direction;
+        internal Direction2 Direction {
+            get {
+                _Direction ??= Server_Settings.Default_Direction_V2L.New_Direction2_From_V2L();
+                return _Direction.Value;
+            }
+            set {
+                _Direction = value;
+
+                foreach (IShape child in _Children)
+                    child.Invalidate_Coords();
+            }
+        }
 
         private void Construct_Other(
             Coords2 _Center,
@@ -25,9 +38,9 @@ internal static partial class Shape_Structs {
                 new Microsoft.Xna.Framework.Vector2(_Center.X.F, _Center.Y.F)
             );
 
-            Direction = _Direction ?? New_Default_Direction();
-
             _Children = [];
+
+            Direction = _Direction ?? New_Default_Direction();
 
         }
 

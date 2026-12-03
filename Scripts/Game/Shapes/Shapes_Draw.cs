@@ -28,7 +28,7 @@ internal static class Shapes_Draw {
         Debug_Functions.Print(L_Vert.To_String("Vertical line"));
     }
 
-    internal static void Draw_Line( // !!! round line corners with mini circles
+    internal static void Draw_Line( // !!! round line corners with mini circles optional setting
         Texture2D line_texture,
         Vector2Line L
     ) {

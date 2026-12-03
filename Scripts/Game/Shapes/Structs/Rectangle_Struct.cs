@@ -11,23 +11,24 @@ internal static partial class Shape_Structs {
         private Shape _Shape;
         internal Shape Shape {
             get {
-                _Shape ??= new Shape(Coord_Space, Vector2.Zero, Direction);
+                if (_Shape is null) {
+                    _Shape = new Shape(Coord_Space, Vector2.Zero, _Direction);
+                    _Shape.Add_Child(this);
+                }
                 return _Shape;
-            }
-            set {
-                _Shape = value;
             }
         }
 
-        internal Vector2 Center_Offset;
+        private Direction2? _Direction; // Only for passing into new Shape
 
+        internal Vector2 Center_Offset;
         private Coords2 Prev_Center;
         internal Coords2 Center {
             get {
                 Coords2 new_center = Shape.Center.Plus(Center_Offset);
                 if (!Prev_Center.Equals(new_center))
                     Prev_Center = new_center;
-                    Update_Coords(); // Update coords only when the center changed from last access
+                    Invalidate_Coords(); // Update coords only when the center changed from last access
                 return new_center;
             }
         }
@@ -37,7 +38,7 @@ internal static partial class Shape_Structs {
             readonly get => _Coord_Space.Value;
             set {
                 _Coord_Space = value;
-                Update_Coords();
+                Invalidate_Coords();
             }
         }
 
@@ -46,7 +47,7 @@ internal static partial class Shape_Structs {
             readonly get => _Width.Value;
             set {
                 _Width = value;
-                Update_Coords();
+                Invalidate_Coords();
             }
         }
 
@@ -55,19 +56,7 @@ internal static partial class Shape_Structs {
             readonly get => _Height.Value;
             set {
                 _Height = value;
-                Update_Coords();
-            }
-        }
-
-        private Direction2? _Direction;
-        internal Direction2 Direction {
-            get {
-                _Direction ??= Server_Settings.Default_Direction_V2L.New_Direction2_From_V2L();
-                return _Direction.Value;
-            }
-            set {
-                _Direction = value;
-                Update_Coords();
+                Invalidate_Coords();
             }
         }
 
@@ -79,7 +68,7 @@ internal static partial class Shape_Structs {
             }
             set {
                 _Width_Half = value;
-                Update_Coords();
+                Invalidate_Coords();
             }
         }
 
@@ -91,7 +80,7 @@ internal static partial class Shape_Structs {
             }
             set {
                 _Height_Half = value;
-                Update_Coords();
+                Invalidate_Coords();
             }
         }
 
@@ -187,7 +176,7 @@ internal static partial class Shape_Structs {
             }
         }
 
-        private void Update_Coords() {
+        private void Invalidate_Coords() {
             _Left_Edge = null;
             _Right_Edge = null;
             _Top_Edge = null;
@@ -199,40 +188,46 @@ internal static partial class Shape_Structs {
             _Bottom_Right_Corner = null;
         }
 
+        void IShape.Invalidate_Coords() {
+            Invalidate_Coords();
+        }
+
         internal Rectangle(
             Coords2 _Center,
             float _Width,
             float _Height,
-            Direction2? _Direction = null) {
+            Direction2? __Direction = null) {
 
             Coord_Space = _Center.Coord_Space;
-            Construct_Other(_Center, _Width, _Height, _Direction);
+            Construct_Other(_Center, _Width, _Height, __Direction);
         }
 
         internal Rectangle(
             CoordSpace _Coord_Space,
             Vector2 _Center,
             float _Width,
-            float _Height) {
+            float _Height,
+            Direction2? __Direction = null) {
 
             Coord_Space = _Coord_Space;
-            Construct_Other(new Coords2(Coord_Space, _Center), _Width, _Height, _Direction);
+            Construct_Other(new Coords2(Coord_Space, _Center), _Width, _Height, __Direction);
         }
 
         private void Construct_Other(
             Coords2 _Center,
             float __Width,
             float __Height,
-            Direction2? _Direction = null) {
+            Direction2? __Direction = null) {
 
             Center_Offset = Vector2.Zero; // Default; change later
+
+            _Direction = __Direction.Value; // Must be initialized before Shape is accessed/constructed
 
             Shape.Center = _Center;
 
             _Width = __Width;
             _Height = __Height;
 
-            Direction = _Direction.Value;
         }
     }
 }
