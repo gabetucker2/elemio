@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 
 using static elemio.Coord_Structs;
 using static elemio.Direction_Struct;
+using static elemio.Vector2Line_Struct;
 
 namespace elemio;
 
@@ -16,7 +17,7 @@ internal static partial class Shape_Structs {
         internal Shape Shape {
             get {
                 if (_Shape is null) {
-                    _Shape = new Shape(Coord_Space, Vector2.Zero, _Direction);
+                    _Shape = new Shape(Vector2.Zero, _Direction, Coord_Space);
                     _Shape.Add_Child(this);
                 }
                 return _Shape;
@@ -81,9 +82,9 @@ internal static partial class Shape_Structs {
         internal Coords1 Left_Edge {
             get {
                 _Left_Edge ??= new(
-                    Coord_Space,
                     CoordDimension.X,
-                    Shape.Center.X.F - Radius
+                    Shape.Center.X.F - Radius,
+                    Coord_Space
                 );
                 return _Left_Edge.Value;
             }
@@ -93,9 +94,9 @@ internal static partial class Shape_Structs {
         internal Coords1 Right_Edge {
             get {
                 _Right_Edge ??= new(
-                    Coord_Space,
                     CoordDimension.X,
-                    Shape.Center.X.F + Radius
+                    Shape.Center.X.F + Radius,
+                    Coord_Space
                 );
                 return _Right_Edge.Value;
             }
@@ -105,9 +106,9 @@ internal static partial class Shape_Structs {
         internal Coords1 Top_Edge {
             get {
                 _Top_Edge ??= new(
-                    Coord_Space,
                     CoordDimension.Y,
-                    Shape.Center.Y.F + Radius
+                    Shape.Center.Y.F + Radius,
+                    Coord_Space
                 );
                 return _Top_Edge.Value;
             }
@@ -117,9 +118,9 @@ internal static partial class Shape_Structs {
         internal Coords1 Bottom_Edge {
             get {
                 _Bottom_Edge ??= new(
-                    Coord_Space,
                     CoordDimension.Y,
-                    Shape.Center.Y.F - Radius
+                    Shape.Center.Y.F - Radius,
+                    Coord_Space
                 );
                 return _Bottom_Edge.Value;
             }
@@ -129,9 +130,9 @@ internal static partial class Shape_Structs {
         internal Coords2 Left_Point {
             get {
                 _Left_Point ??= new(
-                    Coord_Space,
                     Shape.Center.X.F - Radius,
-                    0f
+                    0f,
+                    Coord_Space
                 );
                 return _Left_Point.Value;
             }
@@ -141,9 +142,9 @@ internal static partial class Shape_Structs {
         internal Coords2 Right_Point {
             get {
                 _Right_Point ??= new(
-                    Coord_Space,
                     Shape.Center.X.F + Radius,
-                    0f
+                    0f,
+                    Coord_Space
                 );
                 return _Right_Point.Value;
             }
@@ -153,9 +154,9 @@ internal static partial class Shape_Structs {
         internal Coords2 Top_Point {
             get {
                 _Top_Point ??= new(
-                    Coord_Space,
                     0f,
-                    Shape.Center.Y.F + Radius
+                    Shape.Center.Y.F + Radius,
+                    Coord_Space
                 );
                 return _Top_Point.Value;
             }
@@ -165,9 +166,9 @@ internal static partial class Shape_Structs {
         internal Coords2 Bottom_Point {
             get {
                 _Bottom_Point ??= new(
-                    Coord_Space,
                     0f,
-                    Shape.Center.Y.F - Radius
+                    Shape.Center.Y.F - Radius,
+                    Coord_Space
                 );
                 return _Bottom_Point.Value;
             }
@@ -193,20 +194,28 @@ internal static partial class Shape_Structs {
             Coords2 _Center,
             float _Radius) {
 
+            Coord_Space = _Center.Coord_Space;
             Shape.Center = _Center;
-            Coord_Space = Shape.Center.Coord_Space;
             Construct_Other(_Radius);
 
         }
 
         internal Circle(
-            CoordSpace _Coord_Space,
             Vector2 _Center,
-            float _Radius) {
+            float _Radius,
+            CoordSpace _Coord_Space) {
 
             Coord_Space = _Coord_Space;
-            Shape.Center = new(Coord_Space, _Center);
+            Shape.Center = new(_Center, Coord_Space);
             Construct_Other(_Radius);
+
+        }
+
+        internal Circle(Vector2Line _V2L) {
+
+            Coord_Space = _V2L.Coord_Space;
+            Shape.Center = _V2L.Center;
+            Construct_Other(_V2L.Length_Half);
 
         }
 

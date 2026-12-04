@@ -47,7 +47,7 @@ internal static class Vector2_Functions {
     }
     internal static Vector2 Extrude(this Vector2 p_from, float scalar, Vector2Line L_direction) {
 
-        return LERP_Vector2(scalar, p_from, p_from + L_direction.Delta);
+        return LERP_Vector2(scalar, p_from, p_from + L_direction.Delta_V2);
 
     }
 
@@ -59,7 +59,7 @@ internal static class Vector2_Functions {
 
     internal static Vector2 Extrude_Normalized(this Vector2 p_from, float scalar, Vector2Line L_direction) {
 
-        Vector2 p_towards = p_from + L_direction.Delta;
+        Vector2 p_towards = p_from + L_direction.Delta_V2;
         Vector2 p_to_normalized = LERP_Vector2(1f / L_direction.Length, p_from, p_towards);
         Vector2 p_extruded_normalized = LERP_Vector2(scalar, p_from, p_to_normalized);
 
@@ -71,10 +71,10 @@ internal static class Vector2_Functions {
     internal static Coords2 To_Coords2(this Vector2 v2, CoordSpace Coord_Space) {
 
         if (Coord_Space == CoordSpace.CameraSpace)
-            return new(Coord_Space, v2);
+            return new(v2, Coord_Space);
 
         else if (Coord_Space == CoordSpace.GlobalSpace)
-            return new(Coord_Space, v2);
+            return new(v2, Coord_Space);
 
         Debug_Functions.Force_Exception_For_Coords(Coord_Space);
         throw new Exception(); // Make compiler happy

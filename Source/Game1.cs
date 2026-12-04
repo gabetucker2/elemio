@@ -23,7 +23,6 @@ internal class Game1 : Game {
     protected override void LoadContent() {
         Shape_Handler.Initialize(GraphicsDevice);
         Shape_Initializer.Initialize();
-        Map_Client.Initialize();
         Window.Initialize();
 
         // TODO: use this.Content to load your game content here
@@ -31,7 +30,6 @@ internal class Game1 : Game {
 
     protected override void UnloadContent() {
         Window.Uninitialize();
-        Map_Client.Dispose();
         Shape_Initializer.Dispose();
         Shape_Handler.Dispose();
         base.UnloadContent();

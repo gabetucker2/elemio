@@ -1,6 +1,8 @@
 using System;
 using System.Reflection;
 
+using static elemio.Coord_Structs;
+
 namespace elemio;
 
 internal static class Debug_Functions {
@@ -57,13 +59,28 @@ internal static class Debug_Functions {
 
     internal static void Exception_For_Agnostic_Coords(CoordSpace Coord_Space) {
         if (Coord_Space == CoordSpace.AgnosticSpace) {
-            throw new Exception("Illegal access for Coords with agnostic CoordSpace type.");
+            throw new Exception("Illegal access for Coords with agnostic CoordSpace type");
         }
+    }
+
+    internal static void Exception_For_Incongruent_CoordSpace(CoordSpace A, CoordSpace B) {
+        if (A != B)
+            throw new Exception($"CoordSpace types don't match ({A} != {B})");
+    }
+
+    internal static void Exception_For_Incongruent_CoordSpace(Coords1 A, Coords1 B) {
+        if (A.Coord_Space != B.Coord_Space)
+            throw new Exception($"CoordSpace types don't match ({A.Coord_Space} != {B.Coord_Space})");
+    }
+
+    internal static void Exception_For_Incongruent_CoordSpace(Coords2 A, Coords2 B) {
+        if (A.Coord_Space != B.Coord_Space)
+            throw new Exception($"CoordSpace types don't match ({A.Coord_Space} != {B.Coord_Space})");
     }
 
     internal static void Force_Exception_For_Coords(CoordSpace Coord_Space) {
         Exception_For_Agnostic_Coords(Coord_Space);
-        throw new Exception("Coords not agnostic, but something else went wrong.");
+        throw new Exception("Coords not agnostic, but something else went wrong");
 
         // Example:
         //Debug_Functions.Force_Exception_For_Coords(these_coords.Coord_Space);

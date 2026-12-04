@@ -5,14 +5,12 @@ using Microsoft.Xna.Framework.Graphics;
 using static elemio.Vector2Line_Struct;
 using static elemio.Coord_Structs;
 using static elemio.Shape_Handler;
+using static elemio.Shape_Structs;
 
 namespace elemio;
 
 internal static class Shapes_Draw {
-    internal static void Draw_Plus(
-        Texture2D line_texture,
-        Coords2 grid_coords2
-    ) {
+    internal static void Draw_Plus(Coords2 grid_coords2) {
         float half_line_len = Server_Settings.plus_lines_lengths / 2f;
         Vector2Line L_Horiz = new(
             new Vector2(grid_coords2.X.F - half_line_len, grid_coords2.Y.F),
@@ -21,76 +19,75 @@ internal static class Shapes_Draw {
         );
         Vector2Line L_Vert = L_Horiz.Perpendicular(Server_Settings.alpha_midpoint);
 
-        Draw_Line(line_texture, L_Horiz);
-        Draw_Line(line_texture, L_Vert);
-
-        Debug_Functions.Print(L_Horiz.To_String("Horizontal line"));
-        Debug_Functions.Print(L_Vert.To_String("Vertical line"));
-    }
-
-    internal static void Draw_Line( // !!! round line corners with mini circles optional setting
-        Texture2D line_texture,
-        Vector2Line L
-    ) {
-        Draw_Rectangle(
-            line_texture,
-            L,
+        Shape_Structs.Rectangle R_Horiz = new(
+            L_Horiz,
             Client_Settings.line_indicator_thickness
         );
+
+        Shape_Structs.Rectangle R_Vert = new(
+            L_Vert,
+            Client_Settings.line_indicator_thickness
+        );
+
+        bool rounded = true; // !!! move to settings
+        Draw_Rectangle(R_Horiz, rounded);
+        Draw_Rectangle(R_Vert, rounded);
     }
 
     internal static void Draw_Rectangle(
-        Texture2D line_texture,
-        Vector2Line L,
-        int width
+        Shape_Structs.Rectangle R,
+        bool rounded_bot_top = false
     ) {
-        ArgumentNullException.ThrowIfNull(line_texture);
+        Texture2D pixel_texture = Shape_Initializer.Pixel_Texture;
 
-        Vector2 c1_screen = L.A.To_Screen_Vector2();
-        Vector2 c2_screen = L.B.To_Screen_Vector2();
-        Vector2 line_delta_screen = c2_screen - c1_screen;
-        Vector2 line_center_screen = (c1_screen + c2_screen) / 2f;
-
-        Vector2 texture_origin = new(
-            line_texture.Width / 2f,
-            line_texture.Height / 2f
-        );
-
-        Vector2 texture_scale = new(
-            line_delta_screen.Length() / line_texture.Width,
-            width / (float)line_texture.Height
-        );
+        Vector2 center_screen = R.Center.To_Screen_Vector2();
+        Vector2 direction = R.Shape.Direction.V2L.Delta_Unit_V2;
+        Vector2 direction_screen = new(direction.X, -direction.Y);
+        float rotation = MathF.Atan2(direction_screen.Y, direction_screen.X);
 
         Sprite_Batch.Draw(
-            line_texture,
-            line_center_screen,
+            pixel_texture,
+            center_screen,
             sourceRectangle: null,
-            color: Color.White,
-            rotation: MathF.Atan2(line_delta_screen.Y, line_delta_screen.X),
-            origin: texture_origin,
-            scale: texture_scale,
+            color: Client_Settings.line_indicator_color,
+            rotation: rotation,
+            origin: new Vector2(0.5f, 0.5f),
+            scale: new Vector2(R.Height, R.Width),
             effects: SpriteEffects.None,
             layerDepth: 0f
         );
+
+        if (rounded_bot_top) {
+            Vector2 edge_offset = direction * R.Height_Half;
+
+            Coords2 first_edge_midpoint = new(
+                R.Center.V2 - edge_offset,
+                R.Coord_Space
+            );
+
+            Coords2 second_edge_midpoint = new(
+                R.Center.V2 + edge_offset,
+                R.Coord_Space
+            );
+
+            Draw_Circle(new Circle(first_edge_midpoint, R.Width_Half));
+            Draw_Circle(new Circle(second_edge_midpoint, R.Width_Half));
+        }
     }
 
-    internal static void Draw_Circle(
-        Coords2 midpoint,
-        float radius
-    ) {
-        if (radius < 0f)
-            throw new ArgumentOutOfRangeException(nameof(radius));
+    internal static void Draw_Circle(Circle circle) {
+        ArgumentOutOfRangeException.ThrowIfLessThan(circle.Radius, 0f);
 
-        Texture2D circle_texture = Shape_Initializer.Circle_Texture;
+        Texture2D circle_texture = Shape_Initializer.Get_Circle_Texture(circle);
 
-        Vector2 midpoint_screen = midpoint.To_Screen_Vector2();
+        Vector2 center_screen = circle.Center.To_Screen_Vector2();
 
         Vector2 texture_origin = new(
             circle_texture.Width / 2f,
             circle_texture.Height / 2f
         );
 
-        float diameter = radius * 2f;
+        float diameter = circle.Diameter;
         Vector2 texture_scale = new(
             diameter / circle_texture.Width,
             diameter / circle_texture.Height
@@ -98,7 +95,7 @@ internal static class Shapes_Draw {
 
         Sprite_Batch.Draw(
             circle_texture,
-            midpoint_screen,
+            center_screen,
             sourceRectangle: null,
             color: Color.White,
             rotation: 0f,

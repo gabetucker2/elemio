@@ -1,7 +1,6 @@
 internal enum CoordSpace {
     CameraSpace,
-    GlobalSpace,
-    AgnosticSpace
+    GlobalSpace
 }
 
 internal enum CoordDimension {

@@ -1,6 +1,10 @@
 using Microsoft.Xna.Framework;
 using System;
 
+using static elemio.Direction_Struct;
+using static elemio.Vector2Line_Struct;
+using static elemio.Debug_Functions;
+
 namespace elemio;
 
 internal static partial class Coord_Structs {
@@ -11,7 +15,7 @@ internal static partial class Coord_Structs {
         private Coords1? _X;
         internal Coords1 X {
             get {
-                _X ??= new(Coord_Space, CoordDimension.X, V2.X);
+                _X ??= new(CoordDimension.X, V2.X, Coord_Space);
                 if (_X.Value.F != V2.X)
                     throw new Exception("X coordinate incongruent with V2.X");
                 return _X.Value;
@@ -21,7 +25,7 @@ internal static partial class Coord_Structs {
         private Coords1? _Y;
         internal Coords1 Y {
             get {
-                _Y ??= new(Coord_Space, CoordDimension.Y, V2.Y);
+                _Y ??= new(CoordDimension.Y, V2.Y, Coord_Space);
                 if (_Y.Value.F != V2.Y)
                     throw new Exception("Y coordinate incongruent with V2.Y");
                 return _Y.Value;
@@ -30,7 +34,7 @@ internal static partial class Coord_Structs {
 
         internal readonly Vector2 Camera_Space {
             get {
-                Debug_Functions.Exception_For_Agnostic_Coords(Coord_Space);
+                Exception_For_Agnostic_Coords(Coord_Space);
 
                 return Coord_Space switch {
                     CoordSpace.CameraSpace => V2,
@@ -45,7 +49,7 @@ internal static partial class Coord_Structs {
 
         internal readonly Vector2 Global_Space {
             get {
-                Debug_Functions.Exception_For_Agnostic_Coords(Coord_Space);
+                Exception_For_Agnostic_Coords(Coord_Space);
 
                 return Coord_Space switch {
                     CoordSpace.CameraSpace => new(
@@ -68,28 +72,29 @@ internal static partial class Coord_Structs {
         }
 
         internal Coords2(
-            CoordSpace _Coord_Space,
-            Vector2 _coords_of_that_type) {
+            Vector2 _coords_of_that_type,
+            CoordSpace _Coord_Space) {
 
             V2 = _coords_of_that_type;
             Construct_Respective_Coords(_Coord_Space);
         }
 
         internal Coords2(
-            CoordSpace _Coord_Space,
-            Coords1 _coords_of_that_type_1,
-            Coords1 _coords_of_that_type_2) {
+            Coords1 A,
+            Coords1 B) {
 
-            V2 = new Vector2(_coords_of_that_type_1.F, _coords_of_that_type_2.F);
-            Construct_Respective_Coords(_Coord_Space);
+            Exception_For_Incongruent_CoordSpace(A, B);
+
+            V2 = new Vector2(A.F, B.F);
+            Construct_Respective_Coords(A.Coord_Space);
         }
 
         internal Coords2(
-            CoordSpace _Coord_Space,
-            float _coords_of_that_type_1,
-            float _coords_of_that_type_2) {
+            float A,
+            float B,
+            CoordSpace _Coord_Space) {
 
-            V2 = new Vector2(_coords_of_that_type_1, _coords_of_that_type_2);
+            V2 = new Vector2(A, B);
             Construct_Respective_Coords(_Coord_Space);
         }
 
@@ -117,7 +122,11 @@ internal static partial class Coord_Structs {
 
         internal Coords2 Plus(Vector2 other_v2) {
 
-            return new Coords2(Coord_Space, new Vector2(X.F + other_v2.X, Y.F + other_v2.Y));
+            return new(X.F + other_v2.X, Y.F + other_v2.Y, Coord_Space);
+        }
+
+        internal Coords2 Times(float mult) {
+            return new(X.F * mult, Y.F * mult, Coord_Space);
         }
     }
 
@@ -136,13 +145,13 @@ internal static partial class Coord_Structs {
                     coords_new = these_coords.Camera_Space;
                     break;
                 default:
-                    Debug_Functions.Force_Exception_For_Coords(these_coords.Coord_Space);
+                    Force_Exception_For_Coords(these_coords.Coord_Space);
                     throw new Exception();
             }
 
             return new(
-                New_Coord_Space,
-                coords_new
+                coords_new,
+                New_Coord_Space
             );
         }
 
@@ -151,10 +160,10 @@ internal static partial class Coord_Structs {
 
     internal static Coords1 To_Coords1(this Coords2 c2, CoordDimension Coord_Dimension_To_Output) {
         if (Coord_Dimension_To_Output == CoordDimension.X)
-            return new Coords1(c2.Coord_Space, CoordDimension.X, c2.X);
+            return new Coords1(CoordDimension.X, c2.X, c2.Coord_Space);
 
         if (Coord_Dimension_To_Output == CoordDimension.Y)
-            return new Coords1(c2.Coord_Space, CoordDimension.Y, c2.Y);
+            return new Coords1(CoordDimension.Y, c2.Y, c2.Coord_Space);
 
         throw new Exception("CoordDimension type is invalid.");
     }
@@ -169,4 +178,28 @@ internal static partial class Coord_Structs {
         Debug_Functions.Force_Exception_For_Coords(these_coords.Coord_Space);
         throw new Exception();
     }
+
+    internal static Coords2 Rotate_By_Direction_Respect_To_Anchor(this Coords2 C1, Coords2 anchor, Direction2 D) {
+
+        Vector2Line anchor_to_C1 = new(anchor, C1);
+
+        anchor_to_C1.Delta_Unit_V2
+
+    }
+
+    internal static Coords2 Rotate_To_Direction_Respect_To_Anchor(this Coords2 C1, Coords2 anchor, Direction2 D) {
+
+        Vector2Line anchor_to_C1 = new(anchor, C1);
+
+        anchor_to_C1.Delta_Unit_V2
+
+    }
+
+    internal static Coords2 Rotate_Rads_Respect_To_Anchor(this Coords2 C1, Coords2 anchor, float rads) {
+
+        Vector2Line anchor_to_C1_line = new(anchor, C1);
+        Direction2 anchor_to_C2_direction = anchor_to_C1_line.To_Direction2().Rotate_By_Rads(rads);
+
+    }
+
 }

@@ -34,8 +34,8 @@ internal static partial class Shape_Structs {
             Direction2? _Direction = null) {
 
             Center = new(
-                Coord_Space,
-                new Microsoft.Xna.Framework.Vector2(_Center.X.F, _Center.Y.F)
+                new Microsoft.Xna.Framework.Vector2(_Center.X.F, _Center.Y.F),
+                Coord_Space
             );
 
             _Children = [];
@@ -54,13 +54,19 @@ internal static partial class Shape_Structs {
         }
 
         internal Shape(
-            CoordSpace _Coord_Space,
             Microsoft.Xna.Framework.Vector2 _Center,
-            Direction2? _Direction = null) {
+            CoordSpace _Coord_Space)
+            : this(_Center, null, _Coord_Space) {
+        }
+
+        internal Shape(
+            Microsoft.Xna.Framework.Vector2 _Center,
+            Direction2? _Direction,
+            CoordSpace _Coord_Space) {
 
             Coord_Space = _Coord_Space;
 
-            Construct_Other(new Coords2(Coord_Space, _Center), _Direction);
+            Construct_Other(new Coords2(_Center, Coord_Space), _Direction);
         }
 
         internal Shape To_Space_As_New(CoordSpace New_Coord_Space) {
