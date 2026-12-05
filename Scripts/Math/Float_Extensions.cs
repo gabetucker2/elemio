@@ -5,11 +5,11 @@ using static elemio.Coord_Structs;
 
 namespace elemio;
 
-internal static class Float_Functions {
+internal static class Float_Extensions {
 
     // Make it so when calculating a scalar from two points, it has fallbacks
     //   for when the points share X/Y values which would normally cause issues
-    internal static float Get_Normalized_Slope(Vector2 p1, Vector2 p2) {
+    internal static float GetNormalizedSlope(Vector2 p1, Vector2 p2) {
         if (p1.X == p2.X) {
             return float.PositiveInfinity;
         }
@@ -24,30 +24,28 @@ internal static class Float_Functions {
     // Make it so when you inverse a slope calculated from two points,
     //   it converts 0 to infinity and vice versa safely before inversing
     //   the slope itself.
-    internal static float Inverse_Normalized_Slope(this float normalized_Slope) {
-        if (normalized_Slope == 0f) {
+    internal static float InverseNormalizedSlope(this float normalized_slope) {
+        if (normalized_slope == 0f) {
             return float.PositiveInfinity;
         }
-        else if (float.IsInfinity(normalized_Slope)) {
+        else if (float.IsInfinity(normalized_slope)) {
             return 0f;
         }
         else {
-            return -1f / normalized_Slope; // Inverse
+            return -1f / normalized_slope; // Inverse
         }
     }
 
     // Do both from two points
-    internal static float Get_Inverse_Normalized_Slope(Vector2 p1, Vector2 p2) {
-        return Get_Normalized_Slope(p1, p2).Inverse_Normalized_Slope();
-    }
+    internal static float GetInverseNormalizedSlope(Vector2 p1, Vector2 p2) =>
+        GetNormalizedSlope(p1, p2).InverseNormalizedSlope();
 
     // 0 == p1, 1 == p2; outside is outside either of the two
-    internal static float LERP(float scalar, float f1, float f2) {
-        return f1 + ((f2 - f1) * scalar);
-    }
+    internal static float Lerp(float scalar, float f1, float f2) =>
+        f1 + ((f2 - f1) * scalar);
 
     // For handling coords
-    internal static float Get_Respective_Coords1(this Coords1 these_coords) {
+    internal static float GetRespectiveCoords1(this Coords1 these_coords) {
 
         if (these_coords.Coord_Space == CoordSpace.CameraSpace)
             return these_coords.F_Camera_Space;
@@ -55,21 +53,16 @@ internal static class Float_Functions {
         else if (these_coords.Coord_Space == CoordSpace.GlobalSpace)
             return these_coords.F_Global_Space;
 
-        Debug_Functions.Force_Exception_For_Coords(these_coords.Coord_Space);
+        Debug_Functions.ForceExceptionForCoords(these_coords.Coord_Space);
         throw new Exception(); // Make compiler happy
     }
 
     // For type conversions
-    internal static Vector2 To_Vector2(this float f) {
+    internal static Vector2 ToVector2(this float f) => new(f, f);
 
-        return new(f, f);
-    }
-
-    internal static Coords2 Project_Alpha_To_Coords2(
+    internal static Coords2 ProjectAlphaToCoords2(
         this float alpha,
-        Vector2Line_Struct.Vector2Line v2l) {
-
-        return Vector2_Functions.LERP_Vector2(alpha, v2l.A.V2, v2l.B.V2).To_Coords2(v2l.Coord_Space);
-    }
+        Vector2Line_Struct.Vector2Line v2l) =>
+        Vector2_Extensions.Lerp(alpha, v2l.A.V2, v2l.B.V2).ToCoords2(v2l.Coord_Space);
 
 }

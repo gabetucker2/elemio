@@ -14,17 +14,7 @@ internal static partial class Shape_Structs {
         // !!! then need to better organize existing type conversion functions
 
         private Shape _Shape;
-        internal Shape Shape {
-            get {
-                if (_Shape is null) {
-                    _Shape = new Shape(Vector2.Zero, _Direction, Coord_Space);
-                    _Shape.Add_Child(this);
-                }
-                return _Shape;
-            }
-        }
-
-        private Direction2? _Direction; // Only for passing into new Shape
+        internal readonly Shape Shape => _Shape;
 
         internal Vector2 Center_Offset;
         private Coords2 Prev_Center;
@@ -33,7 +23,7 @@ internal static partial class Shape_Structs {
                 Coords2 new_center = Shape.Center.Plus(Center_Offset);
                 if (!Prev_Center.Equals(new_center))
                     Prev_Center = new_center;
-                Invalidate_Coords(); // Update coords only when the center changed from last access
+                InvalidateCoords(); // Update coords only when the center changed from last access
                 return new_center;
             }
         }
@@ -43,7 +33,7 @@ internal static partial class Shape_Structs {
             readonly get => _Coord_Space.Value;
             set {
                 _Coord_Space = value;
-                Invalidate_Coords();
+                InvalidateCoords();
             }
         }
 
@@ -53,7 +43,7 @@ internal static partial class Shape_Structs {
             set {
                 _Radius = value;
                 _Diameter = value * 2f;
-                Invalidate_Coords();
+                InvalidateCoords();
             }
         }
 
@@ -66,7 +56,7 @@ internal static partial class Shape_Structs {
             set {
                 _Radius = value / 2f;
                 _Diameter = value;
-                Invalidate_Coords();
+                InvalidateCoords();
             }
         }
 
@@ -82,8 +72,8 @@ internal static partial class Shape_Structs {
         internal Coords1 Left_Edge {
             get {
                 _Left_Edge ??= new(
-                    CoordDimension.X,
                     Shape.Center.X.F - Radius,
+                    CoordDimension.X,
                     Coord_Space
                 );
                 return _Left_Edge.Value;
@@ -94,8 +84,8 @@ internal static partial class Shape_Structs {
         internal Coords1 Right_Edge {
             get {
                 _Right_Edge ??= new(
-                    CoordDimension.X,
                     Shape.Center.X.F + Radius,
+                    CoordDimension.X,
                     Coord_Space
                 );
                 return _Right_Edge.Value;
@@ -106,8 +96,8 @@ internal static partial class Shape_Structs {
         internal Coords1 Top_Edge {
             get {
                 _Top_Edge ??= new(
-                    CoordDimension.Y,
                     Shape.Center.Y.F + Radius,
+                    CoordDimension.Y,
                     Coord_Space
                 );
                 return _Top_Edge.Value;
@@ -118,8 +108,8 @@ internal static partial class Shape_Structs {
         internal Coords1 Bottom_Edge {
             get {
                 _Bottom_Edge ??= new(
-                    CoordDimension.Y,
                     Shape.Center.Y.F - Radius,
+                    CoordDimension.Y,
                     Coord_Space
                 );
                 return _Bottom_Edge.Value;
@@ -174,7 +164,7 @@ internal static partial class Shape_Structs {
             }
         }
 
-        private void Invalidate_Coords() {
+        private void InvalidateCoords() {
             _Left_Edge = null;
             _Right_Edge = null;
             _Top_Edge = null;
@@ -186,42 +176,42 @@ internal static partial class Shape_Structs {
             _Bottom_Point = null;
         }
 
-        void IShape.Invalidate_Coords() {
-            Invalidate_Coords();
+        void IShape.InvalidateCoords() {
+            InvalidateCoords();
         }
 
-        internal Circle(
-            Coords2 _Center,
-            float _Radius) {
+        public Circle(
+            Coords2 __Center,
+            float __Radius) {
 
-            Coord_Space = _Center.Coord_Space;
-            Shape.Center = _Center;
-            Construct_Other(_Radius);
-
-        }
-
-        internal Circle(
-            Vector2 _Center,
-            float _Radius,
-            CoordSpace _Coord_Space) {
-
-            Coord_Space = _Coord_Space;
-            Shape.Center = new(_Center, Coord_Space);
-            Construct_Other(_Radius);
+            Coord_Space = __Center.Coord_Space;
+            Shape.Center = __Center;
+            ConstructOther(__Radius);
 
         }
 
-        internal Circle(Vector2Line _V2L) {
+        public Circle(
+            Vector2 __Center,
+            float __Radius,
+            CoordSpace __Coord_Space) {
 
-            Coord_Space = _V2L.Coord_Space;
-            Shape.Center = _V2L.Center;
-            Construct_Other(_V2L.Length_Half);
+            Coord_Space = __Coord_Space;
+            Shape.Center = new(__Center, Coord_Space);
+            ConstructOther(__Radius);
 
         }
 
-        private void Construct_Other(float _Radius) {
+        public Circle(Vector2Line __V2L) {
 
-            Radius = _Radius;
+            Coord_Space = __V2L.Coord_Space;
+            Shape.Center = __V2L.Center;
+            ConstructOther(__V2L.Length_Half);
+
+        }
+
+        private void ConstructOther(float radius) {
+
+            Radius = radius;
 
         }
     }

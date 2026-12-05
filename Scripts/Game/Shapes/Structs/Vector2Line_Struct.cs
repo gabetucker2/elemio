@@ -1,7 +1,7 @@
 using Microsoft.Xna.Framework;
 using System;
 
-using static elemio.Vector2_Functions;
+using static elemio.Vector2_Extensions;
 using static elemio.Coord_Structs;
 using static elemio.Direction_Struct;
 
@@ -15,17 +15,17 @@ internal static class Vector2Line_Struct {
         internal readonly Coords2 B;
 
         // Constructors
-        internal Vector2Line( // Dangerous constructor: ensure agnostic Vector2Lines are deconstructed quickly
-            Vector2 _v2a,
-            Vector2 _v2b,
-            CoordSpace _Coord_Space = CoordSpace.AgnosticSpace) : this() {
+        public Vector2Line( // Dangerous constructor: ensure agnostic Vector2Lines are deconstructed quickly
+            Vector2 __A,
+            Vector2 __B,
+            CoordSpace __Coord_Space) : this() {
 
-            A = new(_v2a, _Coord_Space);
-            B = new(_v2b, _Coord_Space);
+            A = new(__A, __Coord_Space);
+            B = new(__B, __Coord_Space);
         }
-        internal Vector2Line(Coords2 _A, Coords2 _B) : this() {
-            A = _A;
-            B = _B;
+        public Vector2Line(Coords2 __A, Coords2 __B) : this() {
+            A = __A;
+            B = __B;
         }
 
         internal readonly CoordSpace Coord_Space {
@@ -41,10 +41,7 @@ internal static class Vector2Line_Struct {
         private Coords2? _Midpoint;
         internal Coords2 Midpoint {
             get {
-                _Midpoint ??= new(
-                    new Vector2(B.X.F - Delta_V2.X / 2f, B.Y.F - Delta_V2.Y / 2f),
-                    Coord_Space
-                );
+                _Midpoint ??= Lerp(0.5f, A, B);
                 return _Midpoint.Value;
             }
         }
@@ -70,9 +67,7 @@ internal static class Vector2Line_Struct {
         private Vector2? _Delta_Unit_V2;
         internal Vector2 Delta_Unit_V2 {
             get {
-                _Delta_Unit_V2 ??= Delta_V2 == Vector2.Zero
-                    ? Vector2.Zero
-                    : Vector2.Normalize(Delta_V2);
+                _Delta_Unit_V2 ??= Delta_V2 * Length_Inverse;
                 return _Delta_Unit_V2.Value;
             }
         }
@@ -85,32 +80,10 @@ internal static class Vector2Line_Struct {
             }
         }
 
-        private Vector2Line? _Delta_Unit_V2L;
-        internal Vector2Line Delta_Unit_V2L {
-            get {
-                _Delta_Unit_V2L ??= new(
-                    A,
-                    A.Plus(Delta_Unit_V2.To_Coords2(Coord_Space).Times(Length_Inverse))
-                );
-                return _Delta_Unit_V2L.Value;
-            }
-        }
-
-        private Vector2Line? _Delta_Inverse_Unit_V2L;
-        internal Vector2Line Delta_Inverse_Unit_V2L {
-            get {
-                _Delta_Unit_V2L ??= new(
-                    A,
-                    A.Plus(Delta_Inverse_Unit_V2.To_Coords2(Coord_Space).Times(Length_Inverse))
-                );
-                return _Delta_Inverse_Unit_V2L.Value;
-            }
-        }
-
         private float? _Length;
         internal float Length {
             get {
-                _Length ??= MathF.Sqrt(MathF.Pow(Delta_V2.X, 2f) + MathF.Pow(Delta_V2.Y, 2f));
+                _Length ??= Math_Helper.Hypotenuse(Delta_V2.X, Delta_V2.Y);
                 return _Length.Value;
             }
         }
@@ -118,7 +91,10 @@ internal static class Vector2Line_Struct {
         private float? _Length_Inverse;
         internal float Length_Inverse {
             get {
-                _Length_Inverse ??= 1f/Length;
+                _Length_Inverse ??= Length == 0f
+                    ? 0f
+                    : 1f / Length;
+
                 return _Length_Inverse.Value;
             }
         }
@@ -134,7 +110,7 @@ internal static class Vector2Line_Struct {
         private float? _Normalized_Slope;
         internal float Normalized_Slope {
             get {
-                _Normalized_Slope ??= Float_Functions.Get_Normalized_Slope(A.V2, B.V2);
+                _Normalized_Slope ??= Float_Extensions.GetNormalizedSlope(A.V2, B.V2);
                 return _Normalized_Slope.Value;
             }
         }
@@ -142,19 +118,16 @@ internal static class Vector2Line_Struct {
         private float? _Normalized_Inverse_Slope;
         internal float Normalized_Inverse_Slope {
             get {
-                _Normalized_Inverse_Slope ??= Float_Functions.Get_Inverse_Normalized_Slope(A.V2, B.V2);
+                _Normalized_Inverse_Slope ??= Float_Extensions.GetInverseNormalizedSlope(A.V2, B.V2);
                 return _Normalized_Inverse_Slope.Value;
             }
         }
 
         // Unit interval variables
-        private Coords2? _B_Unit;
+        private Coords2? _B_Unit; // B_Unit such that <-A,B-> has B_Unit 1 unit from A on the line
         internal Coords2 B_Unit {
             get {
-                _B_Unit ??= new(
-                    A.V2 + Delta_Unit_V2,
-                    Coord_Space
-                );
+                _B_Unit ??= this.Extrude(1f);
                 return _B_Unit.Value;
             }
         }
@@ -162,10 +135,7 @@ internal static class Vector2Line_Struct {
         private Coords2? _Midpoint_Unit;
         internal Coords2 Midpoint_Unit {
             get {
-                _Midpoint_Unit ??= new(
-                    LERP_Vector2(0.5f, A.V2, B_Unit.V2),
-                    Coord_Space
-                );
+                _Midpoint_Unit ??= this.Extrude(0.5f);
                 return _Midpoint_Unit.Value;
             }
         }
@@ -176,26 +146,18 @@ internal static class Vector2Line_Struct {
     internal static Vector2Line Perpendicular(this Vector2Line v2l, float? alpha = null) {
 
         // Translate alpha from 1D to a 2D coordinate
-        float alpha_1D = alpha ?? Server_Settings.alpha_perp_line_default;
-        Coords2 alpha_coords = alpha_1D.Project_Alpha_To_Coords2(v2l);
+        float alpha_1d = alpha ?? Server_Settings.alpha_perp_line_default;
+        Coords2 alpha_coords = alpha_1d.ProjectAlphaToCoords2(v2l);
 
         // Create C3 such that <-A,C3-> ⊥ <-A,B-> and <-A,C3-> ∩ alpha_coords
-        Coords2 C3 = new(
+        Coords2 c3 = new(
             alpha_coords.V2 + v2l.Delta_Inverse_V2,
             v2l.Coord_Space
         );
 
         // return <-A,C3->
-        return new(v2l.A, C3);
+        return new(v2l.A, c3);
 
-    }
-
-    internal static string To_String(this Vector2Line v2l, string procedural_note = "") {
-        return Debug_Functions.Struct_To_String(v2l, procedural_note);
-    }
-
-    internal static Direction2 To_Direction2(this Vector2Line V2L) {
-        return new Direction2(V2L, false);
     }
 
 }

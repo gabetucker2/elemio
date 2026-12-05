@@ -42,7 +42,7 @@ internal static class Shape_Initializer {
         Circle_Textures.Clear();
     }
 
-    internal static Texture2D Get_Circle_Texture(Circle circle) {
+    internal static Texture2D GetCircleTexture(Circle circle) {
         ArgumentOutOfRangeException.ThrowIfLessThan(circle.Diameter, 0f);
 
         int texture_diameter = Math.Max(1, (int)MathF.Ceiling(circle.Diameter));
@@ -54,12 +54,12 @@ internal static class Shape_Initializer {
             return circle_texture;
         }
 
-        circle_texture = Create_Circle_Texture(texture_diameter);
+        circle_texture = CreateCircleTexture(texture_diameter);
         Circle_Textures[texture_diameter] = circle_texture;
         return circle_texture;
     }
 
-    private static Texture2D Create_Circle_Texture(int texture_diameter) {
+    private static Texture2D CreateCircleTexture(int texture_diameter) {
         Texture2D circle_texture = new(
             Graphics_Device,
             texture_diameter,

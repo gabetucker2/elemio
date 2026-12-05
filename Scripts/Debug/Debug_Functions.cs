@@ -34,7 +34,7 @@ internal static class Debug_Functions {
         printed_debug_messages[^1] = message;
     }
 
-    internal static string Struct_To_String<T>(T struct_value, string procedural_note = "") where T : struct {
+    internal static string StructToString<T>(T struct_value, string procedural_note = "") where T : struct {
 
         string working_string = $"Struct"
             + (procedural_note == "" ? "" : $" '{procedural_note}'")
@@ -57,34 +57,19 @@ internal static class Debug_Functions {
         return working_string;
     }
 
-    internal static void Exception_For_Agnostic_Coords(CoordSpace Coord_Space) {
-        if (Coord_Space == CoordSpace.AgnosticSpace) {
-            throw new Exception("Illegal access for Coords with agnostic CoordSpace type");
-        }
+    internal static void ExceptionForIncongruentCoordSpace(CoordSpace a, CoordSpace b) {
+        if (a != b)
+            throw new Exception($"CoordSpace types don't match ({a} != {b})");
     }
 
-    internal static void Exception_For_Incongruent_CoordSpace(CoordSpace A, CoordSpace B) {
-        if (A != B)
-            throw new Exception($"CoordSpace types don't match ({A} != {B})");
+    internal static void ExceptionForIncongruentCoordSpace(Coords1 a, Coords1 b) {
+        if (a.Coord_Space != b.Coord_Space)
+            throw new Exception($"CoordSpace types don't match ({a.Coord_Space} != {b.Coord_Space})");
     }
 
-    internal static void Exception_For_Incongruent_CoordSpace(Coords1 A, Coords1 B) {
-        if (A.Coord_Space != B.Coord_Space)
-            throw new Exception($"CoordSpace types don't match ({A.Coord_Space} != {B.Coord_Space})");
-    }
-
-    internal static void Exception_For_Incongruent_CoordSpace(Coords2 A, Coords2 B) {
-        if (A.Coord_Space != B.Coord_Space)
-            throw new Exception($"CoordSpace types don't match ({A.Coord_Space} != {B.Coord_Space})");
-    }
-
-    internal static void Force_Exception_For_Coords(CoordSpace Coord_Space) {
-        Exception_For_Agnostic_Coords(Coord_Space);
-        throw new Exception("Coords not agnostic, but something else went wrong");
-
-        // Example:
-        //Debug_Functions.Force_Exception_For_Coords(these_coords.Coord_Space);
-        //throw new Exception(); // Make compiler happy
+    internal static void ExceptionForIncongruentCoordSpace(Coords2 a, Coords2 b) {
+        if (a.Coord_Space != b.Coord_Space)
+            throw new Exception($"CoordSpace types don't match ({a.Coord_Space} != {b.Coord_Space})");
     }
 
 }

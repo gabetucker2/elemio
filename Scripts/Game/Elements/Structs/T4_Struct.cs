@@ -6,11 +6,11 @@ internal static partial class Element_Structs {
 
         private readonly string _Name_English_First_Cap;
 
-        internal T4(string _Name_English_First_Cap, string _Name_Cryptic_First_Cap, T1[] _T1s) {
-            this._Name_English_First_Cap = _Name_English_First_Cap;
+        public T4(string __Name_English_First_Cap, string __Name_Cryptic_First_Cap, T1[] __T1s) {
+            this._Name_English_First_Cap = __Name_English_First_Cap;
             elems.Add(
-                _Name_English_First_Cap,
-                new Element(_Name_English_First_Cap, _Name_Cryptic_First_Cap, _TN, _T1s));
+                __Name_English_First_Cap,
+                new Element(__Name_English_First_Cap, __Name_Cryptic_First_Cap, _TN, __T1s));
         }
 
         internal Element Element => elems[_Name_English_First_Cap];

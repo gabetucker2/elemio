@@ -1,5 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 
+using static elemio.Direction_Struct;
+
 namespace elemio;
 
 internal static class Server_Settings {
@@ -8,8 +10,6 @@ internal static class Server_Settings {
 
     internal const float alpha_perp_line_default = 0.5f; // Default perp line alpha to midpoint
     internal const float alpha_midpoint = 0.5f;
-    internal static Vector2Line_Struct.Vector2Line Default_Direction_V2L = new(
-        new Vector2(0,0),
-        new Vector2(0,1) // Up one unit interval
-    );
+    internal static Vector2 Default_Direction_V2 = new(0, 1); // Up one unit interval
+    internal static Direction2 Default_Direction = new();
 }

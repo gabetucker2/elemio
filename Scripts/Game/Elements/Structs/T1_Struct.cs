@@ -7,14 +7,14 @@ internal static partial class Element_Structs {
         private readonly string _Name_English_First_Cap;
         private readonly string _Name_Cryptic_First_Cap;
 
-        internal T1(string _Name_English_First_Cap, string _Name_Cryptic_First_Cap) {
-            this._Name_English_First_Cap = _Name_English_First_Cap;
-            this._Name_Cryptic_First_Cap = _Name_Cryptic_First_Cap;
+        public T1(string __Name_English_First_Cap, string __Name_Cryptic_First_Cap) {
+            this._Name_English_First_Cap = __Name_English_First_Cap;
+            this._Name_Cryptic_First_Cap = __Name_Cryptic_First_Cap;
 
-            T1[] _T1s = [this];
+            T1[] t1s = [this];
             elems.Add(
-                _Name_English_First_Cap,
-                new Element(_Name_English_First_Cap, _Name_Cryptic_First_Cap, _TN, _T1s));
+                __Name_English_First_Cap,
+                new Element(__Name_English_First_Cap, __Name_Cryptic_First_Cap, _TN, t1s));
         }
 
         internal Element Element => elems[_Name_English_First_Cap];

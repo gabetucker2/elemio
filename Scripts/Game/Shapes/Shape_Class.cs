@@ -13,68 +13,74 @@ internal static partial class Shape_Structs {
 
         internal CoordSpace Coord_Space;
 
-        internal Coords2 Center;
-        
-        private Direction2? _Direction;
-        internal Direction2 Direction {
-            get {
-                _Direction ??= Server_Settings.Default_Direction_V2L.New_Direction2_From_V2L();
-                return _Direction.Value;
-            }
+        private Coords2? _Center;
+        internal Coords2 Center {
+            get => _Center.Value;
             set {
-                _Direction = value;
-
-                foreach (IShape child in _Children)
-                    child.Invalidate_Coords();
+                _Center = value;
+                UpdateChildren();
             }
         }
 
-        private void Construct_Other(
-            Coords2 _Center,
-            Direction2? _Direction = null) {
+        private Direction2? _Direction;
+        internal Direction2 Direction {
+            get => _Direction.Value;
+            set {
+                _Direction = value;
+                UpdateChildren();
+            }
+        }
 
-            Center = new(
-                new Microsoft.Xna.Framework.Vector2(_Center.X.F, _Center.Y.F),
-                Coord_Space
-            );
+        private void UpdateChildren() {
+            foreach (IShape child in _Children) // Child IShapes have to update positions now
+                child.InvalidateCoords();
+        }
+
+        private void ConstructOther(
+            float __X_Center,
+            float __Y_Center,
+            CoordSpace __Coord_Space,
+            Direction2? __Direction) {
+
+            Coord_Space = __Coord_Space;
+
+            Center = new(__X_Center, __Y_Center, __Coord_Space);
 
             _Children = [];
 
-            Direction = _Direction ?? New_Default_Direction();
+            _Direction = __Direction ?? Server_Settings.Default_Direction;
 
         }
 
         internal Shape(
-            Coords2 _Center,
-            Direction2? _Direction = null) {
-
-            Coord_Space = _Center.Coord_Space;
-
-            Construct_Other(_Center, _Direction);
-        }
+            Coords2 __Center,
+            Direction2? __Direction = null) =>
+            ConstructOther(__Center.V2.X, __Center.V2.Y, __Center.Coord_Space, __Direction);
 
         internal Shape(
-            Microsoft.Xna.Framework.Vector2 _Center,
-            CoordSpace _Coord_Space)
-            : this(_Center, null, _Coord_Space) {
-        }
+            Microsoft.Xna.Framework.Vector2 __Center,
+            CoordSpace __Coord_Space,
+            Direction2? __Direction = null) =>
+            ConstructOther(__Center.X, __Center.Y, __Coord_Space, __Direction);
 
         internal Shape(
-            Microsoft.Xna.Framework.Vector2 _Center,
-            Direction2? _Direction,
-            CoordSpace _Coord_Space) {
+            Coords1 __X_Center,
+            Coords1 __Y_Center,
+            CoordSpace __Coord_Space,
+            Direction2? __Direction = null) =>
+            ConstructOther(__X_Center.F, __X_Center.F, __Coord_Space, __Direction);
 
-            Coord_Space = _Coord_Space;
+        internal Shape(
+            float __X_Center,
+            float __Y_Center,
+            CoordSpace __Coord_Space,
+            Direction2? __Direction = null) =>
+            ConstructOther(__X_Center, __X_Center, __Coord_Space, __Direction);
 
-            Construct_Other(new Coords2(_Center, Coord_Space), _Direction);
-        }
-
-        internal Shape To_Space_As_New(CoordSpace New_Coord_Space) {
-            return new(
-                Center.To_Space_As_New(New_Coord_Space),
-                Direction
-            );
-        }
+        internal Shape ToCoordSpace(CoordSpace new_coord_space) => new(
+            Center,
+            Direction
+        );
 
         private List<IShape> _Children;
         private IReadOnlyList<IShape> Children {
@@ -83,7 +89,7 @@ internal static partial class Shape_Structs {
             }
         }
 
-        internal void Add_Child<T>(T child) where T : struct, IShape {
+        internal void AddChild<T>(T child) where T : struct, IShape {
             _Children.Add(child);
         }
 

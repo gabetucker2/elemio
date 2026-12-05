@@ -7,9 +7,10 @@ internal static class Client_Settings {
     internal static bool fullscreen_mode = false;
 
     // UI/Map
-    internal static Color Background_Color { get; set; } = Color.Black;
+    internal static Color Background_Color = Color.Black;
     internal static Color line_indicator_color = Color.Gray;
     internal const int line_indicator_thickness = 5;
+    internal const bool rounded_gridlines = true;
 
     // Debugging
     internal static bool enable_Debug_Messages = false;

@@ -22,11 +22,11 @@ internal static class Camera_Handler {
         internal Shape_Structs.Rectangle Camera_Rect { get; private set; }
         internal Shape_Structs.Rectangle Global_Rect { get; private set; }
 
-        internal Camera(GameWindow _Game_Window) {
+        public Camera(GameWindow __Game_Window) {
 
-            ArgumentNullException.ThrowIfNull(_Game_Window);
+            ArgumentNullException.ThrowIfNull(__Game_Window);
 
-            Game_Window = _Game_Window;
+            Game_Window = __Game_Window;
             Global_Center_V2 = Vector2.Zero;
             Viewport_Size = new(
                 Game_Window.ClientBounds.Width,
@@ -38,7 +38,7 @@ internal static class Camera_Handler {
             Global_Rect = default;
         }
 
-        internal void Update_Rects() {
+        internal void UpdateRects() {
 
             Viewport_Size = new(
                 Game_Window.ClientBounds.Width,
@@ -60,29 +60,29 @@ internal static class Camera_Handler {
             );
         }
 
-        internal void Set_Global_Center(Vector2 _Global_Center) {
-            Global_Center_V2 = _Global_Center;
-            Update_Rects();
+        internal void SetGlobalCenter(Vector2 global_center) {
+            Global_Center_V2 = global_center;
+            UpdateRects();
         }
 
     }
 
-    internal static void Initialize(this GameWindow Game_Window) {
-        Main_Camera = new(Game_Window);
-        Game_Window.ClientSizeChanged += Update_Camera_On_Window_Size_Change;
+    internal static void Initialize(this GameWindow game_window) {
+        Main_Camera = new(game_window);
+        game_window.ClientSizeChanged += UpdateCameraOnWindowSizeChange;
 
-        _Main_Camera.Update_Rects();
+        _Main_Camera.UpdateRects();
     }
 
-    internal static void Uninitialize(this GameWindow Game_Window) {
-        Game_Window?.ClientSizeChanged -= Update_Camera_On_Window_Size_Change;
+    internal static void Uninitialize(this GameWindow game_window) {
+        game_window?.ClientSizeChanged -= UpdateCameraOnWindowSizeChange;
     }
 
-    internal static void Set_Camera_Global_Center(Vector2 _Global_Center) {
-        _Main_Camera.Set_Global_Center(_Global_Center);
+    internal static void SetCameraGlobalCenter(Vector2 global_center) {
+        _Main_Camera.SetGlobalCenter(global_center);
     }
 
-    private static void Update_Camera_On_Window_Size_Change(object sender, EventArgs event_args) {
-        _Main_Camera.Update_Rects();
+    private static void UpdateCameraOnWindowSizeChange(object sender, EventArgs event_args) {
+        _Main_Camera.UpdateRects();
     }
 }

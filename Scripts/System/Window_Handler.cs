@@ -9,18 +9,18 @@ internal static class Window_Handler {
         ArgumentNullException.ThrowIfNull(game);
         ArgumentNullException.ThrowIfNull(graphics);
 
-        GameWindow Game_Window = game.Window;
+        GameWindow game_window = game.Window;
 
-        Game_Window.AllowUserResizing = true;
+        game_window.AllowUserResizing = true;
 
         graphics.IsFullScreen = false; // Legacy fullscreen
         graphics.HardwareModeSwitch = false; // More seamless transition between borderless and bordered
 
-        Game_Window.IsBorderless = Client_Settings.fullscreen_mode; // Fullscreen bordered
+        game_window.IsBorderless = Client_Settings.fullscreen_mode; // Fullscreen bordered
 
         if (Client_Settings.fullscreen_mode) {
             DisplayMode display = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode;
-            Game_Window.Position = Point.Zero;
+            game_window.Position = Point.Zero;
             graphics.PreferredBackBufferWidth = display.Width;
             graphics.PreferredBackBufferHeight = display.Height;
         }
