@@ -57,65 +57,43 @@ internal static partial class Coord_Structs {
             }
         }
 
-        public Coords2(Coords2 __coords_of_that_type)
+        public Coords2(Coords2 coords_of_that_type)
             : this(
-                __coords_of_that_type.V2.X,
-                __coords_of_that_type.V2.Y,
-                __coords_of_that_type.Coord_Space
+                coords_of_that_type.V2.X,
+                coords_of_that_type.V2.Y,
+                coords_of_that_type.Coord_Space
             ) { }
 
         public Coords2(
-            Vector2 __coords_of_that_type,
+            Vector2 coords_of_that_type,
             CoordSpace __Coord_Space)
             : this(
-                __coords_of_that_type.X,
-                __coords_of_that_type.Y,
+                coords_of_that_type.X,
+                coords_of_that_type.Y,
                 __Coord_Space
             ) { }
 
         public Coords2(
-            Coords1 __a,
-            Coords1 __b)
+            Coords1 a,
+            Coords1 b)
             : this(
-                __a.F,
-                __b.F,
-                __a.Coord_Space
+                a.F,
+                b.F,
+                a.Coord_Space
             ) {
 
-            ExceptionForIncongruentCoordSpace(__a, __b);
+            ExceptionForIncongruentCoordSpace(a, b);
         }
 
         public Coords2(
-            float __a,
-            float __b,
+            float a,
+            float b,
             CoordSpace __Coord_Space) {
 
-            V2 = new Vector2(__a, __b);
+            V2 = new Vector2(a, b);
             Coord_Space = __Coord_Space;
         }
 
-        internal bool Equals(Coords2 c_other) {
-
-            ExceptionForIncongruentCoordSpace(this, c_other);
-
-            return Equals(c_other.V2);
-
-        }
-
-        internal bool Equals(Vector2 v2_other) =>
-            (X.F == v2_other.X) && (Y.F == v2_other.Y);
-
-        internal Coords2 Plus(Coords2 c_other) {
-
-            ExceptionForIncongruentCoordSpace(this, c_other);
-            return Plus(c_other.V2);
-        }
-
-        internal Coords2 Plus(Vector2 v2_other) =>
-            new(X.F + v2_other.X, Y.F + v2_other.Y, Coord_Space);
-
-        internal Coords2 Times(float mult) =>
-            new(X.F * mult, Y.F * mult, Coord_Space);
     }
 
 }

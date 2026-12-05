@@ -10,15 +10,15 @@ internal static partial class Element_Structs {
         private readonly string _Name_English_First_Cap;
         private readonly string _Name_Cryptic_First_Cap;
 
-        public Element(string __Name_English_First_Cap, string __Name_Cryptic_First_Cap, int __TN, T1[] __T1s) {
+        public Element(string __Name_English_First_Cap, string __Name_Cryptic_First_Cap, int tn_expected, T1[] __T1s) {
             this._Name_English_First_Cap = __Name_English_First_Cap;
             this._Name_Cryptic_First_Cap = __Name_Cryptic_First_Cap;
 
             T1s = __T1s;
             TN = T1s.Length;
 
-            if (TN != __TN)
-                throw new Exception($"{__TN} '__T1s' expected; {TN} received.");
+            if (TN != tn_expected)
+                throw new Exception($"{tn_expected} '__T1s' expected; {TN} received.");
         }
 
         internal string Name_English => _Name_English_First_Cap;

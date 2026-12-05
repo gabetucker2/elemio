@@ -44,8 +44,10 @@ internal static class Float_Methods_Extension {
     // rads ∈ [0, 2π)
     internal static float WrapRads(this float rads) => ((rads % PI2) + PI2) % PI2;
 
-    internal static Direction2 RadsToDirection(this float rads) => new(rads, false);
+    internal static Direction2 RadsToDirection(this float rads) =>
+        new(rads, AngleType.Radian);
 
-    internal static Direction2 DegsToDirection(this float degs) => new(degs, true);
+    internal static Direction2 DegsToDirection(this float degs) =>
+        new(degs, AngleType.Degree);
 
 }

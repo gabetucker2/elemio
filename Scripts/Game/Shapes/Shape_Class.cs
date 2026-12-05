@@ -54,24 +54,24 @@ internal abstract class Shape : IShape {
         ) { }
 
     protected Shape(
-        Coords1 __x_center,
-        Coords1 __y_center,
+        Coords1 x_center,
+        Coords1 y_center,
         CoordSpace __Coord_Space,
         Direction2? __Direction = null)
         : this(
-            __x_center.F,
-            __y_center.F,
+            x_center.F,
+            y_center.F,
             __Coord_Space,
             __Direction
         ) { }
 
     protected Shape(
-        float __x_center,
-        float __y_center,
+        float x_center,
+        float y_center,
         CoordSpace __Coord_Space,
         Direction2? __Direction = null) {
 
-        _Center = new(__x_center, __y_center, __Coord_Space);
+        _Center = new(x_center, y_center, __Coord_Space);
         _Direction = __Direction ?? Server_Settings.Default_Direction;
     }
 

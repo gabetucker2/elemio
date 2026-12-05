@@ -170,20 +170,20 @@ internal sealed class Circle : Shape {
             __Coord_Space
         ) { }
 
-    public Circle(Vector2Line __v2l)
+    public Circle(Vector2Line v2l)
         : this(
-            __v2l.Center.V2.X,
-            __v2l.Center.V2.Y,
-            __v2l.Length_Half,
-            __v2l.Coord_Space
+            v2l.Center.V2.X,
+            v2l.Center.V2.Y,
+            v2l.Length_Half,
+            v2l.Coord_Space
         ) { }
 
     public Circle(
-        float __x_center,
-        float __y_center,
+        float x_center,
+        float y_center,
         float __Radius,
         CoordSpace __Coord_Space)
-        : base(__x_center, __y_center, __Coord_Space) {
+        : base(x_center, y_center, __Coord_Space) {
 
         _Radius = __Radius;
     }

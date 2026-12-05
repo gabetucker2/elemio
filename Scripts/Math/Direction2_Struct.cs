@@ -33,11 +33,11 @@ internal static partial class Direction_Struct {
                 Server_Settings.Default_Direction_V2.Y
             ) { }
 
-        public Direction2(Vector2 __v2)
-            : this(__v2.X, __v2.Y) { }
+        public Direction2(Vector2 v2)
+            : this(v2.X, v2.Y) { }
 
-        public Direction2(Vector2Line __v2l)
-            : this(__v2l.Delta_V2.X, __v2l.Delta_V2.Y) { }
+        public Direction2(Vector2Line v2l)
+            : this(v2l.Delta.X, v2l.Delta.Y) { }
 
         // (x,y) on unit circle = (cos(theta), sin(theta))
         //   => sin(theta) / cos(theta) = y/x
@@ -46,15 +46,23 @@ internal static partial class Direction_Struct {
         //   => arctan(y/x) = theta
         // But this fails when x == 0 and when calculating signs for x and y, so instead use:
         //   => arctan2(y/x) = theta
-        public Direction2(float __x, float __y)
-            : this(MathF.Atan2(__y, __x).WrapRads()) { }
+        public Direction2(float x, float y)
+            : this(MathF.Atan2(y, x), AngleType.Radian) { }
 
-        public Direction2(float __rads_or_degs, bool __is_degs = false) {
+        public Direction2(
+            float rads_or_degs,
+            AngleType angle_type = AngleType.Radian) {
 
-            Rads = __is_degs
-                ? __rads_or_degs.DegsToRads()
-                : __rads_or_degs.WrapRads();
-            Degs = Rads.RadsToDegs();
+            Rads = angle_type switch {
+                AngleType.Degree => rads_or_degs.DegsToRads(),
+                AngleType.Radian => rads_or_degs.WrapRads(),
+                _ => throw new ArgumentOutOfRangeException(nameof(angle_type))
+            };
+            Degs = angle_type switch {
+                AngleType.Degree => rads_or_degs.WrapDegs(),
+                AngleType.Radian => Rads.RadsToDegs(),
+                _ => throw new ArgumentOutOfRangeException(nameof(angle_type))
+            };
             B = new(MathF.Cos(Rads), MathF.Sin(Rads));
 
         }

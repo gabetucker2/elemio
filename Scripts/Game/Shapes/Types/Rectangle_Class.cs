@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using static elemio.Coord_Structs;
 using static elemio.Direction_Struct;
 using static elemio.Vector2Line_Struct;
+using static elemio.Edge_Struct;
 
 namespace elemio;
 
@@ -44,50 +45,34 @@ internal sealed class Rectangle : Shape {
         }
     }
 
-    private Coords1? _Left_Edge;
-    internal Coords1 Left_Edge {
+    private Edge? _Left_Edge;
+    internal Edge Left_Edge {
         get {
-            _Left_Edge ??= new(
-                Center.X.F - Width / 2f,
-                CoordDimension.X,
-                Coord_Space
-            );
+            _Left_Edge ??= new(Center.Minus(Width/2f, 0f), Direction);
             return _Left_Edge.Value;
         }
     }
 
-    private Coords1? _Right_Edge;
-    internal Coords1 Right_Edge {
+    private Edge? _Right_Edge;
+    internal Edge Right_Edge {
         get {
-            _Right_Edge ??= new(
-                Center.X.F + Width / 2f,
-                CoordDimension.X,
-                Coord_Space
-            );
+            _Right_Edge ??= new(Center.Plus(Width/2f, 0f), Direction);
             return _Right_Edge.Value;
         }
     }
 
-    private Coords1? _Top_Edge;
-    internal Coords1 Top_Edge {
+    private Edge? _Top_Edge;
+    internal Edge Top_Edge {
         get {
-            _Top_Edge ??= new(
-                Center.Y.F + Height / 2f,
-                CoordDimension.Y,
-                Coord_Space
-            );
+            _Top_Edge ??= new(Center.Plus(0f, Height/2f), Direction);
             return _Top_Edge.Value;
         }
     }
 
-    private Coords1? _Bottom_Edge;
-    internal Coords1 Bottom_Edge {
+    private Edge? _Bottom_Edge;
+    internal Edge Bottom_Edge {
         get {
-            _Bottom_Edge ??= new(
-                Center.Y.F - Height / 2f,
-                CoordDimension.Y,
-                Coord_Space
-            );
+            _Bottom_Edge ??= new(Center.Minus(0f, Height/2f), Direction);
             return _Bottom_Edge.Value;
         }
     }
@@ -201,15 +186,15 @@ internal sealed class Rectangle : Shape {
     }
 
     public Rectangle(
-        Vector2Line __v2l,
+        Vector2Line v2l,
         float __Width)
         : this(
-            __v2l.Center.V2.X,
-            __v2l.Center.V2.Y,
+            v2l.Center.V2.X,
+            v2l.Center.V2.Y,
             __Width,
-            __v2l.Length,
-            __v2l.Direction,
-            __v2l.Coord_Space
+            v2l.Length,
+            v2l.Direction,
+            v2l.Coord_Space
         ) { }
 
     public Rectangle(
@@ -242,15 +227,15 @@ internal sealed class Rectangle : Shape {
         ) { }
 
     public Rectangle(
-        float __x_center,
-        float __y_center,
+        float x_center,
+        float y_center,
         float __Width,
         float __Height,
         Direction2? __Direction,
         CoordSpace __Coord_Space)
         : base(
-            __x_center,
-            __y_center,
+            x_center,
+            y_center,
             __Coord_Space,
             __Direction
         ) {

@@ -85,10 +85,9 @@ internal static class Shape_Draw {
             circle_texture.Height / 2f
         );
 
-        float diameter = circle.Diameter;
         Vector2 texture_scale = new(
-            diameter / circle_texture.Width,
-            diameter / circle_texture.Height
+            circle.Diameter / circle_texture.Width,
+            circle.Diameter / circle_texture.Height
         );
 
         Sprite_Batch.Draw(

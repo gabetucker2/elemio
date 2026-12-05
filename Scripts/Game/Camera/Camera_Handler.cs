@@ -131,6 +131,9 @@ internal static class Camera_Handler {
         _Main_Camera.SetGlobalCenter(global_center);
     }
 
+    internal static void SetCameraGlobalCenter(float x_global_center, float y_global_center) =>
+        SetCameraGlobalCenter(new Vector2(x_global_center, y_global_center));
+
     private static void UpdateCameraOnWindowSizeChange(object sender, EventArgs event_args) {
         if (!_Main_Camera_Initialized)
             throw new InvalidOperationException("Camera received a resize event before initialization.");

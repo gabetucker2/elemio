@@ -41,14 +41,14 @@ internal static partial class Vector2Line_Struct {
             ) { }
 
         public Vector2Line(
-            float __a_x,
-            float __a_y,
-            float __b_x,
-            float __b_y,
+            float a_x,
+            float a_y,
+            float b_x,
+            float b_y,
             CoordSpace __Coord_Space) : this() {
 
-            A = new(__a_x, __a_y, __Coord_Space);
-            B = new(__b_x, __b_y, __Coord_Space);
+            A = new(a_x, a_y, __Coord_Space);
+            B = new(b_x, b_y, __Coord_Space);
         }
 
         internal readonly CoordSpace Coord_Space {
@@ -62,7 +62,7 @@ internal static partial class Vector2Line_Struct {
         private Direction2? _Direction;
         internal Direction2 Direction {
             get {
-                _Direction ??= new(Delta_V2.X, Delta_V2.Y);
+                _Direction ??= new(Delta.X, Delta.Y);
                 return _Direction.Value;
             }
         }
@@ -79,42 +79,42 @@ internal static partial class Vector2Line_Struct {
 
         internal Coords2 Center => Midpoint;
 
-        private Vector2? _Delta_V2;
-        internal Vector2 Delta_V2 {
+        private Vector2? _Delta;
+        internal Vector2 Delta {
             get {
-                _Delta_V2 ??= new(B.X.F - A.X.F, B.Y.F - A.Y.F);
-                return _Delta_V2.Value;
+                _Delta ??= new(B.X.F - A.X.F, B.Y.F - A.Y.F);
+                return _Delta.Value;
             }
         }
 
-        private Vector2? _Delta_Inverse_V2;
-        internal Vector2 Delta_Inverse_V2 { // Perpendicular
+        private Vector2? _Delta_Inverse;
+        internal Vector2 Delta_Inverse { // Perpendicular
             get {
-                _Delta_Inverse_V2 ??= new(-Delta_V2.Y, Delta_V2.X);
-                return _Delta_Inverse_V2.Value;
+                _Delta_Inverse ??= new(-Delta.Y, Delta.X);
+                return _Delta_Inverse.Value;
             }
         }
 
-        private Vector2? _Delta_Unit_V2;
-        internal Vector2 Delta_Unit_V2 {
+        private Vector2? _Delta_Unit;
+        internal Vector2 Delta_Unit {
             get {
-                _Delta_Unit_V2 ??= Delta_V2 * Length_Inverse;
-                return _Delta_Unit_V2.Value;
+                _Delta_Unit ??= Delta * Length_Inverse;
+                return _Delta_Unit.Value;
             }
         }
 
-        private Vector2? _Delta_Inverse_Unit_V2;
-        internal Vector2 Delta_Inverse_Unit_V2 {
+        private Vector2? _Delta_Inverse_Unit;
+        internal Vector2 Delta_Inverse_Unit {
             get {
-                _Delta_Inverse_Unit_V2 ??= new(-Delta_Unit_V2.Y, Delta_Unit_V2.X);
-                return _Delta_Inverse_Unit_V2.Value;
+                _Delta_Inverse_Unit ??= new(-Delta_Unit.Y, Delta_Unit.X);
+                return _Delta_Inverse_Unit.Value;
             }
         }
 
         private float? _Length;
         internal float Length {
             get {
-                _Length ??= Math_Helper.Hypotenuse(Delta_V2.X, Delta_V2.Y);
+                _Length ??= Math_Helper.Hypotenuse(Delta.X, Delta.Y);
                 return _Length.Value;
             }
         }

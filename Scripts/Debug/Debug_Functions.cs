@@ -2,6 +2,7 @@ using System;
 using System.Reflection;
 
 using static elemio.Coord_Structs;
+using static elemio.Vector2Line_Struct;
 
 namespace elemio;
 
@@ -68,6 +69,11 @@ internal static class Debug_Functions {
     }
 
     internal static void ExceptionForIncongruentCoordSpace(Coords2 a, Coords2 b) {
+        if (a.Coord_Space != b.Coord_Space)
+            throw new Exception($"CoordSpace types don't match ({a.Coord_Space} != {b.Coord_Space})");
+    }
+
+    internal static void ExceptionForIncongruentCoordSpace(Vector2Line a, Vector2Line b) {
         if (a.Coord_Space != b.Coord_Space)
             throw new Exception($"CoordSpace types don't match ({a.Coord_Space} != {b.Coord_Space})");
     }
