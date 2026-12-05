@@ -1,5 +1,6 @@
-using Microsoft.Xna.Framework;
 using System;
+
+using static elemio.CoordSpace_Handler;
 
 namespace elemio;
 
@@ -30,41 +31,24 @@ internal static partial class Coord_Structs {
             }
         }
 
-        private void ConstructRespectiveCoords(
-            CoordDimension coord_dimension,
-            CoordSpace coord_space) {
-
-            Coord_Space = coord_space;
-            Coord_Dimension = coord_dimension;
-        }
+        public Coords1(
+            Coords1 __coords_of_that_type,
+            CoordDimension __Coord_Dimension)
+            : this(
+                __coords_of_that_type.F,
+                __Coord_Dimension,
+                __coords_of_that_type.Coord_Space
+            ) { }
 
         public Coords1(
-            float __Coords_Of_That_Type,
+            float __coords_of_that_type,
             CoordDimension __Coord_Dimension,
             CoordSpace __Coord_Space) {
 
-            F = __Coords_Of_That_Type;
-            ConstructRespectiveCoords(__Coord_Dimension, __Coord_Space);
+            F = __coords_of_that_type;
+            Coord_Dimension = __Coord_Dimension;
+            Coord_Space = __Coord_Space;
         }
-
-        public Coords1(
-            Coords1 __Coords_Of_That_Type,
-            CoordDimension __Coord_Dimension,
-            CoordSpace __Coord_Space) {
-
-            F = __Coords_Of_That_Type.F;
-            ConstructRespectiveCoords(__Coord_Dimension, __Coord_Space);
-        }
-    }
-
-    internal static Coords2 ProjectAlphaToCoords2(
-        this Coords1 alpha,
-        Vector2Line_Struct.Vector2Line v2l) {
-
-        if (alpha.Coord_Space != v2l.Coord_Space)
-            throw new Exception("Incongruent Coord_Spaces of arguments passed into function.");
-
-        return alpha.F.ProjectAlphaToCoords2(v2l);
     }
 
 }

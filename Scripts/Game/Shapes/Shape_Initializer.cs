@@ -4,7 +4,6 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 using static elemio.Shape_Handler;
-using static elemio.Shape_Structs;
 
 namespace elemio;
 

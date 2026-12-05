@@ -1,88 +1,140 @@
 using Microsoft.Xna.Framework;
 using System;
 
+using static elemio.Coord_Structs;
+
 namespace elemio;
 
 internal static class Camera_Handler {
 
     private static Camera _Main_Camera;
+    private static bool _Main_Camera_Initialized;
     internal static Camera Main_Camera {
-        get => _Main_Camera;
-        private set => _Main_Camera = value;
+        get {
+            if (!_Main_Camera_Initialized)
+                throw new InvalidOperationException("Camera must be initialized before access.");
+
+            return _Main_Camera;
+        }
     }
 
-    internal struct Camera {
+    internal sealed class Camera {
 
-        private readonly GameWindow Game_Window;
+        private readonly GameWindow _Game_Window;
 
-        // Canonical camera state. Rectangles are derived views of these vectors.
-        internal Vector2 Global_Center_V2 { get; private set; }
-        private Vector2 Viewport_Size { get; set; }
+        private Vector2 _Global_Center_V2;
+        internal Vector2 Global_Center_V2 => _Global_Center_V2;
 
-        internal Shape_Structs.Rectangle Camera_Rect { get; private set; }
-        internal Shape_Structs.Rectangle Global_Rect { get; private set; }
+        private Vector2 _Viewport_Size;
 
-        public Camera(GameWindow __Game_Window) {
+        private Rectangle _Camera_Rect;
+        internal Rectangle Camera_Rect => _Camera_Rect;
+
+        private Rectangle _Global_Rect;
+        internal Rectangle Global_Rect => _Global_Rect;
+
+        internal Camera(GameWindow __Game_Window) {
 
             ArgumentNullException.ThrowIfNull(__Game_Window);
 
-            Game_Window = __Game_Window;
-            Global_Center_V2 = Vector2.Zero;
-            Viewport_Size = new(
-                Game_Window.ClientBounds.Width,
-                Game_Window.ClientBounds.Height
+            _Game_Window = __Game_Window;
+            _Global_Center_V2 = Vector2.Zero;
+            _Viewport_Size = new(
+                _Game_Window.ClientBounds.Width,
+                _Game_Window.ClientBounds.Height
             );
 
-            // Initialize states
-            Camera_Rect = default;
-            Global_Rect = default;
+            _Camera_Rect = new(
+                0f,
+                0f,
+                _Viewport_Size.X,
+                _Viewport_Size.Y,
+                null,
+                CoordSpace.CameraSpace
+            );
+
+            _Global_Rect = new(
+                _Global_Center_V2.X,
+                _Global_Center_V2.Y,
+                _Viewport_Size.X,
+                _Viewport_Size.Y,
+                null,
+                CoordSpace.GlobalSpace
+            );
         }
 
         internal void UpdateRects() {
 
-            Viewport_Size = new(
-                Game_Window.ClientBounds.Width,
-                Game_Window.ClientBounds.Height
+            _Viewport_Size = new(
+                _Game_Window.ClientBounds.Width,
+                _Game_Window.ClientBounds.Height
             );
 
-            Camera_Rect = new(
-                Vector2.Zero,
-                Viewport_Size.X,
-                Viewport_Size.Y,
+            _Camera_Rect = new(
+                0f,
+                0f,
+                _Viewport_Size.X,
+                _Viewport_Size.Y,
+                null,
                 CoordSpace.CameraSpace
             );
 
-            Global_Rect = new(
-                Global_Center_V2,
-                Viewport_Size.X,
-                Viewport_Size.Y,
+            _Global_Rect = new(
+                _Global_Center_V2.X,
+                _Global_Center_V2.Y,
+                _Viewport_Size.X,
+                _Viewport_Size.Y,
+                null,
                 CoordSpace.GlobalSpace
             );
         }
 
         internal void SetGlobalCenter(Vector2 global_center) {
-            Global_Center_V2 = global_center;
+            _Global_Center_V2 = global_center;
             UpdateRects();
         }
 
+        internal bool UsesGameWindow(GameWindow game_window) =>
+            ReferenceEquals(_Game_Window, game_window);
+
     }
 
-    internal static void Initialize(this GameWindow game_window) {
-        Main_Camera = new(game_window);
+    internal static void Initialize(GameWindow game_window) {
+        ArgumentNullException.ThrowIfNull(game_window);
+
+        if (_Main_Camera_Initialized)
+            throw new InvalidOperationException("Camera cannot be initialized more than once.");
+
+        _Main_Camera = new(game_window);
+        _Main_Camera_Initialized = true;
         game_window.ClientSizeChanged += UpdateCameraOnWindowSizeChange;
-
-        _Main_Camera.UpdateRects();
     }
 
-    internal static void Uninitialize(this GameWindow game_window) {
-        game_window?.ClientSizeChanged -= UpdateCameraOnWindowSizeChange;
+    internal static void Uninitialize(GameWindow game_window) {
+        ArgumentNullException.ThrowIfNull(game_window);
+
+        if (!_Main_Camera_Initialized)
+            throw new InvalidOperationException("Camera cannot be uninitialized before initialization.");
+
+        if (!_Main_Camera.UsesGameWindow(game_window))
+            throw new InvalidOperationException("Camera must be uninitialized using its original GameWindow.");
+
+        game_window.ClientSizeChanged -= UpdateCameraOnWindowSizeChange;
+        _Main_Camera = null;
+        _Main_Camera_Initialized = false;
     }
 
     internal static void SetCameraGlobalCenter(Vector2 global_center) {
+        if (!_Main_Camera_Initialized)
+            throw new InvalidOperationException("Camera must be initialized before changing its center.");
+
         _Main_Camera.SetGlobalCenter(global_center);
     }
 
     private static void UpdateCameraOnWindowSizeChange(object sender, EventArgs event_args) {
+        if (!_Main_Camera_Initialized)
+            throw new InvalidOperationException("Camera received a resize event before initialization.");
+
         _Main_Camera.UpdateRects();
     }
 }

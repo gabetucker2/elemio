@@ -1,13 +1,13 @@
 using Microsoft.Xna.Framework;
 using System;
 
-using static elemio.Vector2_Extensions;
+using static elemio.Vector2_Methods_Extension;
 using static elemio.Coord_Structs;
 using static elemio.Direction_Struct;
 
 namespace elemio;
 
-internal static class Vector2Line_Struct {
+internal static partial class Vector2Line_Struct {
     internal struct Vector2Line {
 
         // Base variables
@@ -15,17 +15,40 @@ internal static class Vector2Line_Struct {
         internal readonly Coords2 B;
 
         // Constructors
+        public Vector2Line(Coords2 __A, Coords2 __B)
+            : this(
+                __A.V2.X,
+                __A.V2.Y,
+                __B.V2.X,
+                __B.V2.Y,
+                __A.Coord_Space
+            ) {
+
+            if (__A.Coord_Space != __B.Coord_Space)
+                throw new Exception("Incongruent A and B Coord_Space types passed into Vector2Line.");
+        }
+
         public Vector2Line( // Dangerous constructor: ensure agnostic Vector2Lines are deconstructed quickly
             Vector2 __A,
             Vector2 __B,
+            CoordSpace __Coord_Space)
+            : this(
+                __A.X,
+                __A.Y,
+                __B.X,
+                __B.Y,
+                __Coord_Space
+            ) { }
+
+        public Vector2Line(
+            float __a_x,
+            float __a_y,
+            float __b_x,
+            float __b_y,
             CoordSpace __Coord_Space) : this() {
 
-            A = new(__A, __Coord_Space);
-            B = new(__B, __Coord_Space);
-        }
-        public Vector2Line(Coords2 __A, Coords2 __B) : this() {
-            A = __A;
-            B = __B;
+            A = new(__a_x, __a_y, __Coord_Space);
+            B = new(__b_x, __b_y, __Coord_Space);
         }
 
         internal readonly CoordSpace Coord_Space {
@@ -36,12 +59,20 @@ internal static class Vector2Line_Struct {
             }
         }
 
+        private Direction2? _Direction;
+        internal Direction2 Direction {
+            get {
+                _Direction ??= new(Delta_V2.X, Delta_V2.Y);
+                return _Direction.Value;
+            }
+        }
+
         // Non-unit interval variables
 
         private Coords2? _Midpoint;
         internal Coords2 Midpoint {
             get {
-                _Midpoint ??= Lerp(0.5f, A, B);
+                _Midpoint ??= A.Lerp(0.5f, B);
                 return _Midpoint.Value;
             }
         }
@@ -110,7 +141,7 @@ internal static class Vector2Line_Struct {
         private float? _Normalized_Slope;
         internal float Normalized_Slope {
             get {
-                _Normalized_Slope ??= Float_Extensions.GetNormalizedSlope(A.V2, B.V2);
+                _Normalized_Slope ??= Float_Functions_Extension.GetNormalizedSlope(A.V2, B.V2);
                 return _Normalized_Slope.Value;
             }
         }
@@ -118,7 +149,7 @@ internal static class Vector2Line_Struct {
         private float? _Normalized_Inverse_Slope;
         internal float Normalized_Inverse_Slope {
             get {
-                _Normalized_Inverse_Slope ??= Float_Extensions.GetInverseNormalizedSlope(A.V2, B.V2);
+                _Normalized_Inverse_Slope ??= Float_Functions_Extension.GetInverseNormalizedSlope(A.V2, B.V2);
                 return _Normalized_Inverse_Slope.Value;
             }
         }
@@ -140,23 +171,6 @@ internal static class Vector2Line_Struct {
             }
         }
         internal Coords2 Center_Unit => Midpoint_Unit;
-
-    }
-
-    internal static Vector2Line Perpendicular(this Vector2Line v2l, float? alpha = null) {
-
-        // Translate alpha from 1D to a 2D coordinate
-        float alpha_1d = alpha ?? Server_Settings.alpha_perp_line_default;
-        Coords2 alpha_coords = alpha_1d.ProjectAlphaToCoords2(v2l);
-
-        // Create C3 such that <-A,C3-> ⊥ <-A,B-> and <-A,C3-> ∩ alpha_coords
-        Coords2 c3 = new(
-            alpha_coords.V2 + v2l.Delta_Inverse_V2,
-            v2l.Coord_Space
-        );
-
-        // return <-A,C3->
-        return new(v2l.A, c3);
 
     }
 

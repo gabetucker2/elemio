@@ -5,11 +5,10 @@ using Microsoft.Xna.Framework.Graphics;
 using static elemio.Vector2Line_Struct;
 using static elemio.Coord_Structs;
 using static elemio.Shape_Handler;
-using static elemio.Shape_Structs;
 
 namespace elemio;
 
-internal static class Shapes_Draw {
+internal static class Shape_Draw {
     internal static void DrawPlus(Coords2 grid_coords2) {
         float half_line_len = Server_Settings.plus_lines_lengths / 2f;
         Vector2Line l_horiz = new(
@@ -19,12 +18,12 @@ internal static class Shapes_Draw {
         );
         Vector2Line l_vert = l_horiz.Perpendicular(Server_Settings.alpha_midpoint);
 
-        Shape_Structs.Rectangle r_horiz = new(
+        Rectangle r_horiz = new(
             l_horiz,
             Client_Settings.line_indicator_thickness
         );
 
-        Shape_Structs.Rectangle r_vert = new(
+        Rectangle r_vert = new(
             l_vert,
             Client_Settings.line_indicator_thickness
         );
@@ -34,13 +33,13 @@ internal static class Shapes_Draw {
     }
 
     internal static void DrawRectangle(
-        Shape_Structs.Rectangle rectangle,
+        Rectangle rectangle,
         bool rounded_bot_top = false
     ) {
         Texture2D pixel_texture = Shape_Initializer.Pixel_Texture;
 
         Vector2 center_screen = rectangle.Center.ToScreenVector2();
-        Vector2 direction = rectangle.Shape.Direction.Delta;
+        Vector2 direction = rectangle.Direction.Delta;
         Vector2 direction_screen = new(direction.X, -direction.Y);
         float rotation = MathF.Atan2(direction_screen.Y, direction_screen.X);
 

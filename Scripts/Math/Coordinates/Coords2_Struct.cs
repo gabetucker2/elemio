@@ -1,9 +1,8 @@
 using Microsoft.Xna.Framework;
 using System;
 
-using static elemio.Direction_Struct;
-using static elemio.Vector2Line_Struct;
 using static elemio.Debug_Functions;
+using static elemio.CoordSpace_Handler;
 
 namespace elemio;
 
@@ -58,40 +57,41 @@ internal static partial class Coord_Structs {
             }
         }
 
-        private void ConstructRespectiveCoords(CoordSpace coord_space) {
-            Coord_Space = coord_space;
-        }
+        public Coords2(Coords2 __coords_of_that_type)
+            : this(
+                __coords_of_that_type.V2.X,
+                __coords_of_that_type.V2.Y,
+                __coords_of_that_type.Coord_Space
+            ) { }
 
-        public Coords2(Coords2 __Coords_Of_That_Type) {
-            V2 = __Coords_Of_That_Type.V2;
-            ConstructRespectiveCoords(__Coords_Of_That_Type.Coord_Space);
+        public Coords2(
+            Vector2 __coords_of_that_type,
+            CoordSpace __Coord_Space)
+            : this(
+                __coords_of_that_type.X,
+                __coords_of_that_type.Y,
+                __Coord_Space
+            ) { }
+
+        public Coords2(
+            Coords1 __a,
+            Coords1 __b)
+            : this(
+                __a.F,
+                __b.F,
+                __a.Coord_Space
+            ) {
+
+            ExceptionForIncongruentCoordSpace(__a, __b);
         }
 
         public Coords2(
-            Vector2 __Coords_Of_That_Type,
+            float __a,
+            float __b,
             CoordSpace __Coord_Space) {
 
-            V2 = __Coords_Of_That_Type;
-            ConstructRespectiveCoords(__Coord_Space);
-        }
-
-        public Coords2(
-            Coords1 __A,
-            Coords1 __B) {
-
-            ExceptionForIncongruentCoordSpace(__A, __B);
-
-            V2 = new Vector2(__A.F, __B.F);
-            ConstructRespectiveCoords(__A.Coord_Space);
-        }
-
-        public Coords2(
-            float __A,
-            float __B,
-            CoordSpace __Coord_Space) {
-
-            V2 = new Vector2(__A, __B);
-            ConstructRespectiveCoords(__Coord_Space);
+            V2 = new Vector2(__a, __b);
+            Coord_Space = __Coord_Space;
         }
 
         internal bool Equals(Coords2 c_other) {
@@ -116,53 +116,6 @@ internal static partial class Coord_Structs {
 
         internal Coords2 Times(float mult) =>
             new(X.F * mult, Y.F * mult, Coord_Space);
-    }
-
-    internal static Coords2 NewWithCoordSpace(this Coords2 these_coords, CoordSpace new_coord_space) {
-        if (these_coords.Coord_Space != new_coord_space) {
-            CoordSpace converted_coord_space;
-            Vector2 coords_new;
-
-            switch (these_coords.Coord_Space) {
-                case CoordSpace.CameraSpace:
-                    converted_coord_space = CoordSpace.GlobalSpace;
-                    coords_new = these_coords.Global_Space;
-                    break;
-                case CoordSpace.GlobalSpace:
-                    converted_coord_space = CoordSpace.CameraSpace;
-                    coords_new = these_coords.Camera_Space;
-                    break;
-                default:
-                    throw new Exception();
-            }
-
-            return new(
-                coords_new,
-                converted_coord_space
-            );
-        }
-
-        return these_coords;
-    }
-
-    internal static Coords1 ToCoords1(this Coords2 c2, CoordDimension coord_dimension_to_output) {
-        if (coord_dimension_to_output == CoordDimension.X)
-            return new Coords1(c2.X, CoordDimension.X, c2.Coord_Space);
-
-        if (coord_dimension_to_output == CoordDimension.Y)
-            return new Coords1(c2.Y, CoordDimension.Y, c2.Coord_Space);
-
-        throw new Exception("CoordDimension type is invalid.");
-    }
-
-    internal static Vector2 ToVector2(this Coords2 these_coords) {
-        if (these_coords.Coord_Space == CoordSpace.CameraSpace)
-            return these_coords.Camera_Space;
-
-        if (these_coords.Coord_Space == CoordSpace.GlobalSpace)
-            return these_coords.Global_Space;
-
-        throw new Exception();
     }
 
 }

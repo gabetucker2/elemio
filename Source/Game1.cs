@@ -11,9 +11,25 @@ internal class Game1 : Game {
 
     public Game1() {
         _graphics = new GraphicsDeviceManager(this);
-        Window_Handler.Configure(this, _graphics);
+        ConfigureWindow();
         Content.RootDirectory = "Content";
         IsMouseVisible = true;
+    }
+
+    private void ConfigureWindow() {
+        Window.AllowUserResizing = true;
+
+        _graphics.IsFullScreen = false; // Legacy fullscreen
+        _graphics.HardwareModeSwitch = false; // More seamless transition between borderless and bordered
+
+        Window.IsBorderless = Client_Settings.fullscreen_mode; // Fullscreen bordered
+
+        if (Client_Settings.fullscreen_mode) {
+            DisplayMode display = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode;
+            Window.Position = Point.Zero;
+            _graphics.PreferredBackBufferWidth = display.Width;
+            _graphics.PreferredBackBufferHeight = display.Height;
+        }
     }
 
     protected override void Initialize() {
@@ -23,13 +39,13 @@ internal class Game1 : Game {
     protected override void LoadContent() {
         Shape_Handler.Initialize(GraphicsDevice);
         Shape_Initializer.Initialize();
-        Window.Initialize();
+        Camera_Handler.Initialize(Window);
 
         // TODO: use this.Content to load your game content here
     }
 
     protected override void UnloadContent() {
-        Window.Uninitialize();
+        Camera_Handler.Uninitialize(Window);
         Shape_Initializer.Dispose();
         Shape_Handler.Dispose();
         base.UnloadContent();
