@@ -59,26 +59,65 @@ internal static class Vector2_Methods_Extension {
     internal static Coords2 ToCoords2(this Vector2 v2, CoordSpace coord_space)
         => new(v2, coord_space);
 
+    internal static Vector2 ProjectAlphaToVector2(this Vector2 v2, float alpha) =>
+        Vector2.Zero.Lerp(alpha, v2);
+
+    internal static Vector2 RotateToD2(
+        this Vector2 v2,
+        Direction2 direction_new,
+        float alpha = Server_Settings.line_default_alpha_anchor) =>
+        v2.RotateToD2(v2.ProjectAlphaToVector2(alpha), direction_new);
+
     internal static Vector2 RotateToD2(this Vector2 v2, Vector2 anchor, Direction2 direction_new) {
 
         float delta_len = (v2 - anchor).Length();
         return new(
-            v2.X + direction_new.Delta.X * delta_len,
-            v2.Y + direction_new.Delta.Y * delta_len
+            anchor.X + direction_new.Delta.X * delta_len,
+            anchor.Y + direction_new.Delta.Y * delta_len
         );
     }
+
+    internal static Vector2 RotateToRads(
+        this Vector2 v2,
+        float theta_new,
+        float alpha = Server_Settings.line_default_alpha_anchor) =>
+        v2.RotateToD2(new Direction2(theta_new, AngleType.Radian), alpha);
 
     internal static Vector2 RotateToRads(this Vector2 v2, Vector2 anchor, float theta_new)
         => v2.RotateToD2(anchor, new Direction2(theta_new, AngleType.Radian));
 
+    internal static Vector2 RotateToDegs(
+        this Vector2 v2,
+        float degs_new,
+        float alpha = Server_Settings.line_default_alpha_anchor) =>
+        v2.RotateToD2(new Direction2(degs_new, AngleType.Degree), alpha);
+
     internal static Vector2 RotateToDegs(this Vector2 v2, Vector2 anchor, float degs_new)
         => v2.RotateToD2(anchor, new Direction2(degs_new, AngleType.Degree));
+
+    internal static Vector2 RotateByD2(
+        this Vector2 v2,
+        Direction2 direction_offset,
+        float alpha = Server_Settings.line_default_alpha_anchor) =>
+        v2.RotateByD2(v2.ProjectAlphaToVector2(alpha), direction_offset);
 
     internal static Vector2 RotateByD2(this Vector2 v2, Vector2 anchor, Direction2 direction_offset)
         => v2.RotateToD2(anchor, new Direction2(v2 - anchor).RotateByD2(direction_offset));
 
+    internal static Vector2 RotateByRads(
+        this Vector2 v2,
+        float rads_offset,
+        float alpha = Server_Settings.line_default_alpha_anchor) =>
+        v2.RotateByD2(new Direction2(rads_offset, AngleType.Radian), alpha);
+
     internal static Vector2 RotateByRads(this Vector2 v2, Vector2 anchor, float rads_offset)
         => v2.RotateByD2(anchor, new Direction2(rads_offset, AngleType.Radian));
+
+    internal static Vector2 RotateByDegs(
+        this Vector2 v2,
+        float degs_offset,
+        float alpha = Server_Settings.line_default_alpha_anchor) =>
+        v2.RotateByD2(new Direction2(degs_offset, AngleType.Degree), alpha);
 
     internal static Vector2 RotateByDegs(this Vector2 v2, Vector2 anchor, float degs_offset)
         => v2.RotateByD2(anchor, new Direction2(degs_offset, AngleType.Degree));

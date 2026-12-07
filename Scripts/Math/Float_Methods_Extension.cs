@@ -1,9 +1,8 @@
 using Microsoft.Xna.Framework;
 using System;
 
-using static elemio.Coord_Structs;
 using static elemio.Direction_Struct;
-using static Math_Helper;
+using static elemio.Math_Helper;
 
 namespace elemio;
 
@@ -26,11 +25,6 @@ internal static class Float_Methods_Extension {
 
     // For type conversions
     internal static Vector2 ToVector2(this float f) => new(f, f);
-
-    internal static Coords2 ProjectAlphaToCoords2(
-        this float alpha,
-        Vector2Line_Struct.Vector2Line v2l) =>
-        v2l.A.V2.Lerp(alpha, v2l.B.V2).ToCoords2(v2l.Coord_Space);
 
     // rads = degs * π/180
     internal static float DegsToRads(this float degs) => degs * PI_Over_180;

@@ -5,12 +5,13 @@ using Microsoft.Xna.Framework.Graphics;
 using static elemio.Vector2Line_Struct;
 using static elemio.Coord_Structs;
 using static elemio.Shape_Handler;
+using static elemio.Math_Helper;
 
 namespace elemio;
 
 internal static class Shape_Draw {
-    internal static void DrawPlus(Coords2 grid_coords2) {
-        float half_line_len = Server_Settings.plus_lines_lengths / 2f;
+    internal static void DrawPlus(Coords2 grid_coords2, Color color) {
+        float half_line_len = Client_Settings.plus_lines_lengths / 2f;
         Vector2Line l_horiz = new(
             new Vector2(grid_coords2.X.F - half_line_len, grid_coords2.Y.F),
             new Vector2(grid_coords2.X.F + half_line_len, grid_coords2.Y.F),
@@ -28,12 +29,37 @@ internal static class Shape_Draw {
             Client_Settings.line_indicator_thickness
         );
 
-        DrawRectangle(r_horiz, Client_Settings.rounded_gridlines);
-        DrawRectangle(r_vert, Client_Settings.rounded_gridlines);
+        DrawRectangle(r_horiz, color, Client_Settings.rounded_gridlines);
+        DrawRectangle(r_vert, color, Client_Settings.rounded_gridlines);
+    }
+
+    internal static void DrawX(Coords2 grid_coords2, Color color) {
+        float half_line_len = Client_Settings.plus_lines_lengths / 2f;
+        Vector2Line l_horiz = new(
+            new Vector2(grid_coords2.X.F - half_line_len, grid_coords2.Y.F),
+            new Vector2(grid_coords2.X.F + half_line_len, grid_coords2.Y.F),
+            grid_coords2.Coord_Space
+        );
+        Vector2Line l_diag_1 = l_horiz.RotateToRads(PI_Over_4);
+        Vector2Line l_diag_2 = l_diag_1.Perpendicular(0.5f);
+
+        Rectangle r_diag_1 = new(
+            l_diag_1,
+            Client_Settings.line_indicator_thickness
+        );
+
+        Rectangle r_diag_2 = new(
+            l_diag_2,
+            Client_Settings.line_indicator_thickness
+        );
+
+        DrawRectangle(r_diag_1, color, Client_Settings.rounded_gridlines);
+        DrawRectangle(r_diag_2, color, Client_Settings.rounded_gridlines);
     }
 
     internal static void DrawRectangle(
         Rectangle rectangle,
+        Color color,
         bool rounded_bot_top = false
     ) {
         Texture2D pixel_texture = Shape_Initializer.Pixel_Texture;
@@ -47,7 +73,7 @@ internal static class Shape_Draw {
             pixel_texture,
             center_screen,
             sourceRectangle: null,
-            color: Client_Settings.line_indicator_color,
+            color: color,
             rotation: rotation,
             origin: new Vector2(0.5f, 0.5f),
             scale: new Vector2(rectangle.Height, rectangle.Width),
@@ -68,12 +94,12 @@ internal static class Shape_Draw {
                 rectangle.Coord_Space
             );
 
-            DrawCircle(new Circle(first_edge_midpoint, rectangle.Width_Half));
-            DrawCircle(new Circle(second_edge_midpoint, rectangle.Width_Half));
+            DrawCircle(new Circle(first_edge_midpoint, rectangle.Width_Half), color);
+            DrawCircle(new Circle(second_edge_midpoint, rectangle.Width_Half), color);
         }
     }
 
-    internal static void DrawCircle(Circle circle) {
+    internal static void DrawCircle(Circle circle, Color color) {
         ArgumentOutOfRangeException.ThrowIfLessThan(circle.Radius, 0f);
 
         Texture2D circle_texture = Shape_Initializer.GetCircleTexture(circle);
@@ -94,7 +120,7 @@ internal static class Shape_Draw {
             circle_texture,
             center_screen,
             sourceRectangle: null,
-            color: Color.White,
+            color: color,
             rotation: 0f,
             origin: texture_origin,
             scale: texture_scale,

@@ -6,7 +6,6 @@ namespace elemio;
 
 internal static class Server_Settings {
     internal const float counter_mult_offset_per_t1 = 0.1f;
-    internal const float plus_lines_lengths = 100f;
 
     internal const float line_default_alpha_perpendicular = 0.5f; // Default perp line alpha to midpoint
     internal const float line_default_alpha_anchor = 0.5f;

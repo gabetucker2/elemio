@@ -1,5 +1,7 @@
 ﻿using System;
 
+namespace elemio;
+
 internal static partial class Math_Helper {
     private static float? _PI_Over_180;
     internal static float PI_Over_180 {
@@ -27,6 +29,13 @@ internal static partial class Math_Helper {
         get {
             _PI_Over_2 ??= MathF.PI / 2f;
             return _PI_Over_2.Value;
+        }
+    }
+    private static float? _PI_Over_4;
+    internal static float PI_Over_4 {
+        get {
+            _PI_Over_4 ??= MathF.PI / 4f;
+            return _PI_Over_4.Value;
         }
     }
 }

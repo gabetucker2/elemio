@@ -1,31 +1,29 @@
 using Microsoft.Xna.Framework;
 
 using static elemio.Coord_Structs;
+using static elemio.Debug_Functions;
 using static elemio.Direction_Struct;
 using static elemio.Edge_Struct;
 
 namespace elemio;
 
 internal static partial class Vector2Line_Struct {
+    internal static Coords2 ProjectAlphaToCoords2(this Vector2Line v2l, float alpha) =>
+        new(v2l.A.V2.Lerp(alpha, v2l.B.V2), v2l.Coord_Space);
+
+    internal static Coords2 ProjectAlphaToCoords2(this Vector2Line v2l, Coords1 alpha) {
+
+        ExceptionForIncongruentCoordSpace(v2l.Coord_Space, alpha.Coord_Space);
+        return v2l.ProjectAlphaToCoords2(alpha.F);
+    }
+
     internal static Coords2 Lerp(this Vector2Line v2ll, float alpha) =>
-        v2ll.A.Lerp(alpha, v2ll.A);
+        v2ll.ProjectAlphaToCoords2(alpha);
 
     internal static Vector2Line Perpendicular(
         this Vector2Line v2l,
-        float alpha = Server_Settings.line_default_alpha_perpendicular) {
-
-        // Translate alpha from 1D to a 2D coordinate
-        Coords2 alpha_coords = alpha.ProjectAlphaToCoords2(v2l);
-
-        // Create C3 such that <-A,C3-> ⊥ <-A,B-> and <-A,C3-> ∩ alpha_coords
-        Coords2 c3 = new(
-            alpha_coords.V2 + v2l.Delta_Inverse,
-            v2l.Coord_Space
-        );
-
-        // return <-A,C3->
-        return new(v2l.A, c3);
-    }
+        float alpha = Server_Settings.line_default_alpha_perpendicular) =>
+        v2l.RotateByRads(Math_Helper.PI_Over_2, alpha);
 
     internal static Coords2 Extrude(this Vector2Line line, float units) {
         float norm_factor = line.Length_Inverse;
@@ -40,29 +38,81 @@ internal static partial class Vector2Line_Struct {
         this Vector2Line v2l,
         Direction2 direction_new,
         float alpha = Server_Settings.line_default_alpha_anchor) =>
-        
-        new(
-            v2l.A,
-            new(
-                v2l.A.V2 + v2l.B.V2.RotateToD2(v2l.A.V2, direction_new),
-                v2l.Coord_Space
-            )
+        v2l.RotateToD2(direction_new, v2l.ProjectAlphaToCoords2(alpha));
+
+    internal static Vector2Line RotateToD2(
+        this Vector2Line v2l,
+        Direction2 direction_new,
+        Coords2 anchor) =>
+        v2l.RotateByD2(
+            new Direction2(direction_new.Theta - v2l.Direction.Theta),
+            anchor
         );
 
-    internal static Vector2Line RotateToRads(this Vector2Line v2l, float theta_new)
-        => v2l.RotateToD2(new Direction2(theta_new, AngleType.Radian));
+    internal static Vector2Line RotateToRads(
+        this Vector2Line v2l,
+        float theta_new,
+        float alpha = Server_Settings.line_default_alpha_anchor) =>
+        v2l.RotateToD2(new Direction2(theta_new, AngleType.Radian), alpha);
 
-    internal static Vector2Line RotateToDegs(this Vector2Line v2l, float degs_new)
-        => v2l.RotateToD2(new Direction2(degs_new, AngleType.Degree));
+    internal static Vector2Line RotateToRads(
+        this Vector2Line v2l,
+        float theta_new,
+        Coords2 anchor) =>
+        v2l.RotateToD2(new Direction2(theta_new, AngleType.Radian), anchor);
 
-    internal static Vector2Line RotateByD2(this Vector2Line v2l, Direction2 direction_offset)
-        => v2l.RotateToD2(v2l.Direction.RotateByD2(direction_offset));
+    internal static Vector2Line RotateToDegs(
+        this Vector2Line v2l,
+        float degs_new,
+        float alpha = Server_Settings.line_default_alpha_anchor) =>
+        v2l.RotateToD2(new Direction2(degs_new, AngleType.Degree), alpha);
 
-    internal static Vector2Line RotateByRads(this Vector2Line v2l, float rads_offset)
-        => v2l.RotateByD2(new Direction2(rads_offset, AngleType.Radian));
+    internal static Vector2Line RotateToDegs(
+        this Vector2Line v2l,
+        float degs_new,
+        Coords2 anchor) =>
+        v2l.RotateToD2(new Direction2(degs_new, AngleType.Degree), anchor);
 
-    internal static Vector2Line RotateByDegs(this Vector2Line v2l, float degs_offset)
-        => v2l.RotateByD2(new Direction2(degs_offset, AngleType.Degree));
+    internal static Vector2Line RotateByD2(
+        this Vector2Line v2l,
+        Direction2 direction_offset,
+        float alpha = Server_Settings.line_default_alpha_anchor) =>
+        v2l.RotateByD2(direction_offset, v2l.ProjectAlphaToCoords2(alpha));
 
-    // anchor Coord2 and float alpha methods for rotating about an anchor, and have anchor default midpoint - fix
+    internal static Vector2Line RotateByD2(
+        this Vector2Line v2l,
+        Direction2 direction_offset,
+        Coords2 anchor) {
+
+        ExceptionForIncongruentCoordSpace(v2l.Coord_Space, anchor.Coord_Space);
+        return new(
+            v2l.A.V2.RotateByD2(anchor.V2, direction_offset),
+            v2l.B.V2.RotateByD2(anchor.V2, direction_offset),
+            v2l.Coord_Space
+        );
+    }
+
+    internal static Vector2Line RotateByRads(
+        this Vector2Line v2l,
+        float rads_offset,
+        float alpha = Server_Settings.line_default_alpha_anchor) =>
+        v2l.RotateByD2(new Direction2(rads_offset, AngleType.Radian), alpha);
+
+    internal static Vector2Line RotateByRads(
+        this Vector2Line v2l,
+        float rads_offset,
+        Coords2 anchor) =>
+        v2l.RotateByD2(new Direction2(rads_offset, AngleType.Radian), anchor);
+
+    internal static Vector2Line RotateByDegs(
+        this Vector2Line v2l,
+        float degs_offset,
+        float alpha = Server_Settings.line_default_alpha_anchor) =>
+        v2l.RotateByD2(new Direction2(degs_offset, AngleType.Degree), alpha);
+
+    internal static Vector2Line RotateByDegs(
+        this Vector2Line v2l,
+        float degs_offset,
+        Coords2 anchor) =>
+        v2l.RotateByD2(new Direction2(degs_offset, AngleType.Degree), anchor);
 }
