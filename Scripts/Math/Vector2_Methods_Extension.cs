@@ -1,10 +1,7 @@
 using Microsoft.Xna.Framework;
-using System;
 
 using static elemio.Coord_Structs;
-using static elemio.Vector2Line_Struct;
 using static elemio.Direction_Struct;
-using static elemio.Debug_Functions;
 
 namespace elemio;
 
@@ -78,7 +75,7 @@ internal static class Vector2_Methods_Extension {
         => v2.RotateToD2(anchor, new Direction2(degs_new, AngleType.Degree));
 
     internal static Vector2 RotateByD2(this Vector2 v2, Vector2 anchor, Direction2 direction_offset)
-        => v2.RotateToD2(anchor, new Direction2(v2 - anchor).RotateBy(direction_offset));
+        => v2.RotateToD2(anchor, new Direction2(v2 - anchor).RotateByD2(direction_offset));
 
     internal static Vector2 RotateByRads(this Vector2 v2, Vector2 anchor, float rads_offset)
         => v2.RotateByD2(anchor, new Direction2(rads_offset, AngleType.Radian));

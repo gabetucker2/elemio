@@ -8,8 +8,8 @@ internal static class Server_Settings {
     internal const float counter_mult_offset_per_t1 = 0.1f;
     internal const float plus_lines_lengths = 100f;
 
-    internal const float perp_line_default_alpha = 0.5f; // Default perp line alpha to midpoint
-    internal const float alpha_midpoint = 0.5f;
+    internal const float line_default_alpha_perpendicular = 0.5f; // Default perp line alpha to midpoint
+    internal const float line_default_alpha_anchor = 0.5f;
     internal static Vector2 Default_Direction_V2 = new(0, 1); // Up one unit interval
     internal static Direction2 Default_Direction = new();
 }

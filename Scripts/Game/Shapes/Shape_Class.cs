@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 
 using static elemio.Coord_Structs;
+using static elemio.Edge_Struct;
 using static elemio.Direction_Struct;
 
 namespace elemio;
@@ -25,6 +26,22 @@ internal abstract class Shape : IShape {
         set {
             _Direction = value;
             InvalidateHierarchy();
+        }
+    }
+
+    private Edge? _Center_Vert;
+    internal Edge Center_Vert {
+        get {
+            _Center_Vert ??= new(Center, Direction);
+            return _Center_Vert.Value;
+        }
+    }
+
+    private Edge? _Center_Horiz;
+    internal Edge Center_Horiz {
+        get {
+            _Center_Horiz ??= new(Center, Direction.Perpendicular());
+            return _Center_Horiz.Value;
         }
     }
 
@@ -83,7 +100,7 @@ internal abstract class Shape : IShape {
 
         for (Shape ancestor = this; ancestor is not null; ancestor = ancestor.Parent) {
             if (ReferenceEquals(ancestor, child))
-                throw new InvalidOperationException("Adding this child would be recursive");
+                throw new InvalidOperationException("Adding this child would cause recursivity");
         }
 
         if (ReferenceEquals(child.Parent, this))

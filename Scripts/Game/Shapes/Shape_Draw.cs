@@ -16,7 +16,7 @@ internal static class Shape_Draw {
             new Vector2(grid_coords2.X.F + half_line_len, grid_coords2.Y.F),
             grid_coords2.Coord_Space
         );
-        Vector2Line l_vert = l_horiz.Perpendicular(Server_Settings.alpha_midpoint);
+        Vector2Line l_vert = l_horiz.Perpendicular(0.5f);
 
         Rectangle r_horiz = new(
             l_horiz,

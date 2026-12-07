@@ -12,11 +12,10 @@ internal static partial class Vector2Line_Struct {
 
     internal static Vector2Line Perpendicular(
         this Vector2Line v2l,
-        float? alpha = null) {
+        float alpha = Server_Settings.line_default_alpha_perpendicular) {
 
         // Translate alpha from 1D to a 2D coordinate
-        float alpha_1d = alpha ?? Server_Settings.perp_line_default_alpha;
-        Coords2 alpha_coords = alpha_1d.ProjectAlphaToCoords2(v2l);
+        Coords2 alpha_coords = alpha.ProjectAlphaToCoords2(v2l);
 
         // Create C3 such that <-A,C3-> ⊥ <-A,B-> and <-A,C3-> ∩ alpha_coords
         Coords2 c3 = new(
@@ -37,7 +36,11 @@ internal static partial class Vector2Line_Struct {
         );
     }
 
-    internal static Vector2Line RotateToD2(this Vector2Line v2l, Direction2 direction_new) =>
+    internal static Vector2Line RotateToD2(
+        this Vector2Line v2l,
+        Direction2 direction_new,
+        float alpha = Server_Settings.line_default_alpha_anchor) =>
+        
         new(
             v2l.A,
             new(
@@ -53,11 +56,13 @@ internal static partial class Vector2Line_Struct {
         => v2l.RotateToD2(new Direction2(degs_new, AngleType.Degree));
 
     internal static Vector2Line RotateByD2(this Vector2Line v2l, Direction2 direction_offset)
-        => v2l.RotateToD2(v2l.Direction.RotateBy(direction_offset));
+        => v2l.RotateToD2(v2l.Direction.RotateByD2(direction_offset));
 
     internal static Vector2Line RotateByRads(this Vector2Line v2l, float rads_offset)
         => v2l.RotateByD2(new Direction2(rads_offset, AngleType.Radian));
 
     internal static Vector2Line RotateByDegs(this Vector2Line v2l, float degs_offset)
         => v2l.RotateByD2(new Direction2(degs_offset, AngleType.Degree));
+
+    // anchor Coord2 and float alpha methods for rotating about an anchor, and have anchor default midpoint - fix
 }

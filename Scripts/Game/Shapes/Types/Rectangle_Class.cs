@@ -48,7 +48,7 @@ internal sealed class Rectangle : Shape {
     private Edge? _Left_Edge;
     internal Edge Left_Edge {
         get {
-            _Left_Edge ??= new(Center.Minus(Width/2f, 0f), Direction);
+            _Left_Edge ??= new(Center.Minus(Width_Half, 0f), Direction);
             return _Left_Edge.Value;
         }
     }
@@ -56,7 +56,7 @@ internal sealed class Rectangle : Shape {
     private Edge? _Right_Edge;
     internal Edge Right_Edge {
         get {
-            _Right_Edge ??= new(Center.Plus(Width/2f, 0f), Direction);
+            _Right_Edge ??= new(Center.Plus(Width_Half, 0f), Direction);
             return _Right_Edge.Value;
         }
     }
@@ -64,7 +64,7 @@ internal sealed class Rectangle : Shape {
     private Edge? _Top_Edge;
     internal Edge Top_Edge {
         get {
-            _Top_Edge ??= new(Center.Plus(0f, Height/2f), Direction);
+            _Top_Edge ??= new(Center.Plus(0f, Height_Half), Direction);
             return _Top_Edge.Value;
         }
     }
@@ -72,7 +72,7 @@ internal sealed class Rectangle : Shape {
     private Edge? _Bottom_Edge;
     internal Edge Bottom_Edge {
         get {
-            _Bottom_Edge ??= new(Center.Minus(0f, Height/2f), Direction);
+            _Bottom_Edge ??= new(Center.Minus(0f, Height_Half), Direction);
             return _Bottom_Edge.Value;
         }
     }

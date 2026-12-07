@@ -142,7 +142,7 @@ internal static partial class Coord_Structs {
     internal static Coords2 RotateByD2(this Coords2 these_coords, Coords2 anchor, Direction2 direction_offset)
         => these_coords.RotateToD2(
             anchor,
-            new Direction2(these_coords.V2 - anchor.V2).Plus(direction_offset)
+            new Direction2(these_coords.V2 - anchor.V2).RotateByD2(direction_offset)
         );
 
     internal static Coords2 RotateByRads(this Coords2 these_coords, Coords2 anchor, float rads_offset)
