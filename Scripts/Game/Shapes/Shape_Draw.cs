@@ -65,6 +65,9 @@ internal static class Shape_Draw {
         Texture2D pixel_texture = Shape_Initializer.Pixel_Texture;
 
         Vector2 center_screen = rectangle.Center.ToScreenVector2();
+        float camera_scale = rectangle.Coord_Space == CoordSpace.GlobalSpace
+            ? 1f / Camera_Handler.Main_Camera.Distance
+            : 1f;
         Vector2 direction = rectangle.Direction.Delta;
         Vector2 direction_screen = new(direction.X, -direction.Y);
         float rotation = MathF.Atan2(direction_screen.Y, direction_screen.X);
@@ -76,7 +79,10 @@ internal static class Shape_Draw {
             color: color,
             rotation: rotation,
             origin: new Vector2(0.5f, 0.5f),
-            scale: new Vector2(rectangle.Height, rectangle.Width),
+            scale: new Vector2(
+                rectangle.Height * camera_scale,
+                rectangle.Width * camera_scale
+            ),
             effects: SpriteEffects.None,
             layerDepth: 0f
         );
@@ -105,6 +111,9 @@ internal static class Shape_Draw {
         Texture2D circle_texture = Shape_Initializer.GetCircleTexture(circle);
 
         Vector2 center_screen = circle.Center.ToScreenVector2();
+        float camera_scale = circle.Coord_Space == CoordSpace.GlobalSpace
+            ? 1f / Camera_Handler.Main_Camera.Distance
+            : 1f;
 
         Vector2 texture_origin = new(
             circle_texture.Width / 2f,
@@ -112,8 +121,8 @@ internal static class Shape_Draw {
         );
 
         Vector2 texture_scale = new(
-            circle.Diameter / circle_texture.Width,
-            circle.Diameter / circle_texture.Height
+            circle.Diameter * camera_scale / circle_texture.Width,
+            circle.Diameter * camera_scale / circle_texture.Height
         );
 
         Sprite_Batch.Draw(

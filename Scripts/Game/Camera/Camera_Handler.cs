@@ -12,7 +12,7 @@ internal static class Camera_Handler {
     internal static Camera Main_Camera {
         get {
             if (!_Main_Camera_Initialized)
-                throw new InvalidOperationException("Camera must be initialized before access.");
+                throw new InvalidOperationException("Camera must be initialized before access");
 
             return _Main_Camera;
         }
@@ -24,6 +24,9 @@ internal static class Camera_Handler {
 
         private Vector2 _Global_Center_V2;
         internal Vector2 Global_Center_V2 => _Global_Center_V2;
+
+        private float _Distance;
+        internal float Distance => _Distance;
 
         private Vector2 _Viewport_Size;
 
@@ -39,6 +42,7 @@ internal static class Camera_Handler {
 
             _Game_Window = __Game_Window;
             _Global_Center_V2 = Vector2.Zero;
+            _Distance = Client_Settings.camera_distance_default;
             _Viewport_Size = new(
                 _Game_Window.ClientBounds.Width,
                 _Game_Window.ClientBounds.Height
@@ -56,8 +60,8 @@ internal static class Camera_Handler {
             _Global_Rect = new(
                 _Global_Center_V2.X,
                 _Global_Center_V2.Y,
-                _Viewport_Size.X,
-                _Viewport_Size.Y,
+                _Viewport_Size.X * _Distance,
+                _Viewport_Size.Y * _Distance,
                 null,
                 CoordSpace.GlobalSpace
             );
@@ -82,8 +86,8 @@ internal static class Camera_Handler {
             _Global_Rect = new(
                 _Global_Center_V2.X,
                 _Global_Center_V2.Y,
-                _Viewport_Size.X,
-                _Viewport_Size.Y,
+                _Viewport_Size.X * _Distance,
+                _Viewport_Size.Y * _Distance,
                 null,
                 CoordSpace.GlobalSpace
             );
@@ -91,6 +95,13 @@ internal static class Camera_Handler {
 
         internal void SetGlobalCenter(Vector2 global_center) {
             _Global_Center_V2 = global_center;
+            UpdateRects();
+        }
+
+        internal void SetDistance(float distance) {
+            ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(distance, 0f);
+
+            _Distance = distance;
             UpdateRects();
         }
 
@@ -133,6 +144,13 @@ internal static class Camera_Handler {
 
     internal static void SetCameraGlobalCenter(float x_global_center, float y_global_center) =>
         SetCameraGlobalCenter(new Vector2(x_global_center, y_global_center));
+
+    internal static void SetCameraDistance(float distance) {
+        if (!_Main_Camera_Initialized)
+            throw new InvalidOperationException("Camera must be initialized before changing its distance.");
+
+        _Main_Camera.SetDistance(distance);
+    }
 
     private static void UpdateCameraOnWindowSizeChange(object sender, EventArgs event_args) {
         if (!_Main_Camera_Initialized)

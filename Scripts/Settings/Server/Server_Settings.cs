@@ -11,4 +11,6 @@ internal static class Server_Settings {
     internal const float line_default_alpha_anchor = 0.5f;
     internal static Vector2 Default_Direction_V2 = new(0, 1); // Up one unit interval
     internal static Direction2 Default_Direction = new();
+
+    internal const float gridline_point_spacing = 40f;
 }

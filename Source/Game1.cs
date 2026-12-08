@@ -59,7 +59,8 @@ internal class Game1 : Game {
             Exit();
 #endif
 
-        // TODO: Add your update logic here
+        Camera_Zoom.Update();
+        Mouse_Pan_Camera.Update();
 
         base.Update(game_time);
     }

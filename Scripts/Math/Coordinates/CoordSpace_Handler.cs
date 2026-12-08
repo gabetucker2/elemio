@@ -18,7 +18,7 @@ internal static class CoordSpace_Handler {
         CoordDimension coord_dimension) {
 
         float camera_global_center = GetCameraGlobalCenterComponent(coord_dimension);
-        return camera_value + camera_global_center;
+        return camera_value * Main_Camera.Distance + camera_global_center;
     }
 
     internal static float GlobalToCamera(
@@ -26,6 +26,6 @@ internal static class CoordSpace_Handler {
         CoordDimension coord_dimension) {
 
         float camera_global_center = GetCameraGlobalCenterComponent(coord_dimension);
-        return global_value - camera_global_center;
+        return (global_value - camera_global_center) / Main_Camera.Distance;
     }
 }
