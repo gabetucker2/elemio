@@ -40,6 +40,7 @@ internal class Game1 : Game {
 
     protected override void LoadContent() {
         Content_Handler.Initialize(Content);
+        Element_Initializer.Initialize();
         IconPack_Initializer.Initialize();
         Teams_Initializer.Initialize();
         Building_Initializer.Initialize();
@@ -57,6 +58,7 @@ internal class Game1 : Game {
         Building_Initializer.Uninitialize();
         Teams_Initializer.Uninitialize();
         IconPack_Initializer.Uninitialize();
+        Element_Initializer.Uninitialize();
         Content_Handler.Uninitialize(Content);
         base.UnloadContent();
     }

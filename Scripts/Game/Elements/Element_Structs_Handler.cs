@@ -6,6 +6,29 @@ namespace elemio;
 
 internal static partial class Element_Structs {
     private static readonly Dictionary<string, Element> elems = [];
+    private static T1[] t1_order = [];
+    private static T1Counter[] T1Counters = [];
+
+    internal static void Initialize(
+        T1[] ordered_t1s,
+        (T1 Counterer, T1 Countered)[] t1_counters) {
+
+        ArgumentNullException.ThrowIfNull(ordered_t1s);
+        ArgumentNullException.ThrowIfNull(t1_counters);
+
+        t1_order = [.. ordered_t1s];
+        T1Counters = [
+            .. t1_counters.Select(counter =>
+                new T1Counter(counter.Counterer, counter.Countered)
+            )
+        ];
+    }
+
+    internal static void Uninitialize() {
+        elems.Clear();
+        t1_order = [];
+        T1Counters = [];
+    }
 
     internal static T1[] NewT1s(T1 t1_1, params T1[] additional_t1s) {
         ArgumentNullException.ThrowIfNull(additional_t1s);
@@ -17,27 +40,4 @@ internal static partial class Element_Structs {
 
         return [.. working_t1s.OrderBy(v => Array.IndexOf(t1_order, v))];
     }
-
-    private static readonly T1
-        fire = new("Fire", "Ignis"),
-        earth = new("Earth", "Terra"),
-        air = new("Air", "Aer"),
-        water = new("Water", "Aqua");
-
-    private static readonly T1[] t1_order = [fire, earth, air, water];
-    private static readonly T1Counter[] T1Counters = [
-        new(fire, earth),
-        new(earth, air),
-        new(air, water),
-        new(water, fire)
-    ];
-
-    private static readonly T2
-        oil = new("Oil", "Oleum", NewT1s(earth, water));
-
-    private static readonly T3
-        stone = new("Stone", "Lapis", NewT1s(earth, earth, earth));
-
-    private static readonly T4
-        vvoid = new("Void", "Aether", NewT1s(fire, earth, water, air));
 }
