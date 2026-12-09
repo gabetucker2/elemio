@@ -1,3 +1,5 @@
+using Microsoft.Xna.Framework;
+
 using static elemio.Element_Structs;
 
 namespace elemio;
@@ -8,10 +10,30 @@ internal static class Element_Initializer {
 
         // Manually add below ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-        T1 fire = new("Fire", "Ignis");
-        T1 earth = new("Earth", "Terra");
-        T1 air = new("Air", "Aer");
-        T1 water = new("Water", "Aqua");
+        T1 fire = new(
+            ElementType.Fire,
+            new Color(255, 90, 35),
+            "Fire",
+            "Ignis"
+        );
+        T1 earth = new(
+            ElementType.Earth,
+            new Color(110, 80, 45),
+            "Earth",
+            "Terra"
+        );
+        T1 air = new(
+            ElementType.Air,
+            new Color(190, 230, 255),
+            "Air",
+            "Aer"
+        );
+        T1 water = new(
+            ElementType.Water,
+            new Color(35, 120, 255),
+            "Water",
+            "Aqua"
+        );
 
         Element_Structs.Initialize(
             [fire, earth, air, water],

@@ -1,3 +1,5 @@
+using Microsoft.Xna.Framework;
+
 namespace elemio;
 
 internal static partial class Element_Structs {
@@ -5,11 +7,18 @@ internal static partial class Element_Structs {
         private const int _TN = 1;
 
         private readonly string _Name_English_First_Cap;
-        private readonly string _Name_Cryptic_First_Cap;
+        internal ElementType Element_Type { get; }
+        internal Color Color { get; }
 
-        public T1(string __Name_English_First_Cap, string __Name_Cryptic_First_Cap) {
-            this._Name_English_First_Cap = __Name_English_First_Cap;
-            this._Name_Cryptic_First_Cap = __Name_Cryptic_First_Cap;
+        public T1(
+            ElementType __Element_Type,
+            Color __Color,
+            string __Name_English_First_Cap,
+            string __Name_Cryptic_First_Cap) {
+
+            Element_Type = __Element_Type;
+            Color = __Color;
+            _Name_English_First_Cap = __Name_English_First_Cap;
 
             T1[] t1s = [this];
             elems.Add(
