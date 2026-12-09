@@ -45,7 +45,7 @@ internal class Game1 : Game {
         Teams_Initializer.Initialize();
         Building_Initializer.Initialize();
         Shape_Handler.Initialize(GraphicsDevice);
-        Shape_Initializer.Initialize();
+        Prebake_Handler.Initialize();
         Camera_Handler.Initialize(Window);
 
         // TODO: use this.Content to load your game content here
@@ -53,8 +53,9 @@ internal class Game1 : Game {
 
     protected override void UnloadContent() {
         Camera_Handler.Uninitialize(Window);
-        Shape_Initializer.Dispose();
+        Prebake_Handler.Dispose();
         Shape_Handler.Dispose();
+        Map_Focus.Reset();
         Building_Initializer.Uninitialize();
         Teams_Initializer.Uninitialize();
         IconPack_Initializer.Uninitialize();
@@ -73,6 +74,8 @@ internal class Game1 : Game {
 
         Camera_Zoom.Update();
         Mouse_Pan_Camera.Update();
+        Map_Focus.Update();
+        Icon_Draw.Update((float)game_time.ElapsedGameTime.TotalSeconds);
 
         base.Update(game_time);
     }

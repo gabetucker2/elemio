@@ -14,4 +14,7 @@ internal static partial class Server_Settings {
     internal static Direction2 Default_Direction = new();
 
     internal const float gridline_point_spacing = 40f;
+    internal const float building_variance_radius = 0.2f;
+
+    internal const float resource_radius = 0.3f;
 }

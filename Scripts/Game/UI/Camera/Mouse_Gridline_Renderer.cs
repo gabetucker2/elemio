@@ -21,17 +21,26 @@ internal static class Mouse_Gridline_Renderer {
         float render_radius = Client_Settings.mouse_gridline_render_radius;
         float render_radius_squared = render_radius * render_radius;
         float grid_spacing = Server_Settings.gridline_point_spacing;
+        float variance_radius = Server_Settings.building_variance_radius;
 
-        int minimum_grid_y = (int)MathF.Ceiling((mouse_position.Y.F - render_radius) / grid_spacing);
-        int maximum_grid_y = (int)MathF.Floor((mouse_position.Y.F + render_radius) / grid_spacing);
+        int minimum_grid_y = (int)MathF.Ceiling(
+            (mouse_position.Y.F - render_radius) / grid_spacing - variance_radius
+        );
+        int maximum_grid_y = (int)MathF.Floor(
+            (mouse_position.Y.F + render_radius) / grid_spacing + variance_radius
+        );
 
         for (int grid_y = minimum_grid_y; grid_y <= maximum_grid_y; grid_y++) {
             float row_x_offset = CoordsTile.GetRowXOffset(grid_y);
             int minimum_grid_x = (int)MathF.Ceiling(
-                (mouse_position.X.F - render_radius) / grid_spacing - row_x_offset
+                (mouse_position.X.F - render_radius) / grid_spacing
+                - row_x_offset
+                - variance_radius
             );
             int maximum_grid_x = (int)MathF.Floor(
-                (mouse_position.X.F + render_radius) / grid_spacing - row_x_offset
+                (mouse_position.X.F + render_radius) / grid_spacing
+                - row_x_offset
+                + variance_radius
             );
 
             for (int grid_x = minimum_grid_x; grid_x <= maximum_grid_x; grid_x++) {

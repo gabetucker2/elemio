@@ -2,10 +2,8 @@ using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
-using static elemio.Vector2Line_Struct;
 using static elemio.Coord_Structs;
 using static elemio.Shape_Handler;
-using static elemio.Math_Helper;
 using static elemio.Float_Functions_Extension;
 
 namespace elemio;
@@ -24,32 +22,31 @@ internal static class Shape_Draw {
             Lerp(alpha, background_color.Z, line_indicator_color.Z)
         );
 
-        float line_thickness = Lerp(
-            alpha,
-            0f,
-            Client_Settings.line_indicator_thickness
-        );
-        float half_line_len = Lerp(alpha, 0f, Client_Settings.plus_lines_lengths / 2f);
-        Vector2Line l_horiz = new(
-            new Vector2(grid_coords2.X.F - half_line_len, grid_coords2.Y.F),
-            new Vector2(grid_coords2.X.F + half_line_len, grid_coords2.Y.F),
+        if (alpha == 0f)
+            return;
+
+        float camera_scale = Texture_Downscale_Handler.GetCameraScale(
             grid_coords2.Coord_Space
         );
-        Vector2Line l_diag_1 = l_horiz.RotateToRads(PI_Over_4);
-        Vector2Line l_diag_2 = l_diag_1.Perpendicular(0.5f);
-
-        Rectangle r_diag_1 = new(
-            l_diag_1,
-            line_thickness
+        float camera_pixel_diameter =
+            Gridline_X_Prebake.World_Diameter * camera_scale;
+        Texture2D texture = Gridline_X_Prebake.GetTexture(
+            camera_pixel_diameter / 2f
         );
+        float texture_scale =
+            camera_pixel_diameter / texture.Width * alpha;
 
-        Rectangle r_diag_2 = new(
-            l_diag_2,
-            line_thickness
+        Sprite_Batch.Draw(
+            texture,
+            grid_coords2.ToScreenVector2(),
+            sourceRectangle: null,
+            color: color,
+            rotation: 0f,
+            origin: new Vector2(texture.Width / 2f, texture.Height / 2f),
+            scale: texture_scale,
+            effects: SpriteEffects.None,
+            layerDepth: 0f
         );
-
-        DrawRectangle(r_diag_1, color, Client_Settings.rounded_gridlines);
-        DrawRectangle(r_diag_2, color, Client_Settings.rounded_gridlines);
     }
 
     internal static void DrawRectangle(
@@ -57,7 +54,7 @@ internal static class Shape_Draw {
         Color color,
         bool rounded_bot_top = false
     ) {
-        Texture2D pixel_texture = Shape_Initializer.Pixel_Texture;
+        Texture2D pixel_texture = Pixel_Prebake.Texture;
 
         Vector2 center_screen = rectangle.Center.ToScreenVector2();
         float camera_scale = Texture_Downscale_Handler.GetCameraScale(rectangle.Coord_Space);
@@ -105,7 +102,7 @@ internal static class Shape_Draw {
             circle.Radius,
             circle.Coord_Space
         );
-        Texture2D circle_texture = Shape_Initializer.GetCircleTexture(camera_pixel_radius);
+        Texture2D circle_texture = Circle_Prebake.GetTexture(camera_pixel_radius);
 
         Vector2 center_screen = circle.Center.ToScreenVector2();
 
