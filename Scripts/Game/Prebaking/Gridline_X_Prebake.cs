@@ -49,7 +49,7 @@ internal static class Gridline_X_Prebake {
 
     private static Texture2D CreateTexture(int texture_diameter) {
         Texture2D texture = new(
-            Shape_Handler.Graphics_Device,
+            ShapeObject_Handler.Graphics_Device,
             texture_diameter,
             texture_diameter
         );
@@ -75,33 +75,18 @@ internal static class Gridline_X_Prebake {
                     (x + 0.5f - source_center) * world_units_per_pixel,
                     (y + 0.5f - source_center) * world_units_per_pixel
                 );
-                float signed_distance = Client_Settings.rounded_gridlines
-                    ? MathF.Min(
-                        GetDistanceToLineSegment(
-                            point,
-                            first_direction,
-                            half_line_length
-                        ) - line_radius,
-                        GetDistanceToLineSegment(
-                            point,
-                            second_direction,
-                            half_line_length
-                        ) - line_radius
-                    )
-                    : MathF.Min(
-                        GetDistanceToRectangle(
-                            point,
-                            first_direction,
-                            half_line_length,
-                            line_radius
-                        ),
-                        GetDistanceToRectangle(
-                            point,
-                            second_direction,
-                            half_line_length,
-                            line_radius
-                        )
-                    );
+                float signed_distance = MathF.Min(
+                    GetDistanceToLineSegment(
+                        point,
+                        first_direction,
+                        half_line_length
+                    ) - line_radius,
+                    GetDistanceToLineSegment(
+                        point,
+                        second_direction,
+                        half_line_length
+                    ) - line_radius
+                );
                 float coverage = MathHelper.Clamp(
                     (
                         world_units_per_pixel / 2f
@@ -138,34 +123,4 @@ internal static class Gridline_X_Prebake {
         );
     }
 
-    private static float GetDistanceToRectangle(
-        Vector2 point,
-        Vector2 direction,
-        float half_line_length,
-        float line_radius) {
-
-        Vector2 perpendicular = new(-direction.Y, direction.X);
-        float along_distance =
-            MathF.Abs(Vector2.Dot(point, direction))
-            - half_line_length;
-        float across_distance =
-            MathF.Abs(Vector2.Dot(point, perpendicular))
-            - line_radius;
-        float outside_along = along_distance > 0f
-            ? along_distance
-            : 0f;
-        float outside_across = across_distance > 0f
-            ? across_distance
-            : 0f;
-        float outside_distance = MathF.Sqrt(
-            outside_along * outside_along
-            + outside_across * outside_across
-        );
-        float inside_distance = MathF.Min(
-            MathF.Max(along_distance, across_distance),
-            0f
-        );
-
-        return outside_distance + inside_distance;
-    }
 }

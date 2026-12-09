@@ -2,5 +2,6 @@ namespace elemio;
 
 internal enum AnimationType {
     Lerp,
-    Tanh
+    Tanh,
+    Rotate
 }

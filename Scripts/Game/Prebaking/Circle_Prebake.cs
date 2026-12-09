@@ -34,7 +34,7 @@ internal static class Circle_Prebake {
 
     private static Texture2D CreateTexture(int texture_diameter) {
         Texture2D texture = new(
-            Shape_Handler.Graphics_Device,
+            ShapeObject_Handler.Graphics_Device,
             texture_diameter,
             texture_diameter
         );

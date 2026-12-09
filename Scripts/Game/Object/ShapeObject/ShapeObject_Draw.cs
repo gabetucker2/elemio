@@ -3,19 +3,91 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 using static elemio.Coord_Structs;
-using static elemio.Shape_Handler;
+using static elemio.ShapeObject_Handler;
 using static elemio.Float_Functions_Extension;
+using static elemio.Vector2Line_Struct;
 
 namespace elemio;
 
-internal static class Shape_Draw {
+internal static class ShapeObject_Draw {
+
+    internal static void DrawDashedLine(
+        Vector2Line line,
+        float thickness,
+        float dash_length,
+        float space_length,
+        Color color) {
+
+        if (!float.IsFinite(thickness) || thickness < 0f)
+            throw new ArgumentOutOfRangeException(nameof(thickness));
+
+        if (!float.IsFinite(dash_length) || dash_length < 0f)
+            throw new ArgumentOutOfRangeException(nameof(dash_length));
+
+        if (!float.IsFinite(space_length) || space_length < 0f)
+            throw new ArgumentOutOfRangeException(nameof(space_length));
+
+        if (dash_length == 0f && space_length == 0f)
+            throw new ArgumentException(
+                "Dash length and space length cannot both be zero."
+            );
+
+        if (line.Length == 0f || thickness == 0f)
+            return;
+
+        float pattern_length = dash_length + space_length;
+        int dash_count = (int)MathF.Floor(
+            (line.Length + space_length) / pattern_length
+        );
+
+        if (dash_count == 0)
+            return;
+
+        float dashed_length =
+            dash_count * dash_length
+            + (dash_count - 1) * space_length;
+        float centered_start = (line.Length - dashed_length) / 2f;
+
+        for (int i = 0; i < dash_count; i++) {
+            float dash_start_distance =
+                centered_start + i * pattern_length;
+            Coords2 dash_start = line.Extrude(dash_start_distance);
+            Coords2 dash_end = line.Extrude(
+                dash_start_distance + dash_length
+            );
+
+            DrawRectangle(
+                new Rectangle(
+                    new Vector2Line(dash_start, dash_end),
+                    thickness
+                ),
+                color,
+                rounded_bot_top: true
+            );
+        }
+    }
+
+    internal static void DrawDottedLine(
+        Vector2Line line,
+        float thickness,
+        float space_length,
+        Color color) =>
+        DrawDashedLine(
+            line,
+            thickness,
+            dash_length: 0f,
+            space_length,
+            color
+        );
 
     internal static void DrawX(Coords2 grid_coords2, float alpha) {
         ArgumentOutOfRangeException.ThrowIfLessThan(alpha, 0f);
         ArgumentOutOfRangeException.ThrowIfGreaterThan(alpha, 1f);
 
-        Vector3 background_color = Client_Settings.Color_Background.ToVector3();
-        Vector3 line_indicator_color = Client_Settings.Color_Line_Indicator.ToVector3();
+        Vector3 background_color =
+            Scene_Handler.Active_Scene.Color_Background.ToVector3();
+        Vector3 line_indicator_color =
+            Scene_Handler.Active_Scene.Color_Neutral_Dull.ToVector3();
         Color color = new(
             Lerp(alpha, background_color.X, line_indicator_color.X),
             Lerp(alpha, background_color.Y, line_indicator_color.Y),
@@ -54,6 +126,20 @@ internal static class Shape_Draw {
         Color color,
         bool rounded_bot_top = false
     ) {
+        if (rectangle.Height == 0f) {
+            if (!rounded_bot_top)
+                throw new ArgumentException(
+                    "A zero-length rectangle must be rounded.",
+                    nameof(rectangle)
+                );
+
+            DrawCircle(
+                new Circle(rectangle.Center, rectangle.Width_Half),
+                color
+            );
+            return;
+        }
+
         Texture2D pixel_texture = Pixel_Prebake.Texture;
 
         Vector2 center_screen = rectangle.Center.ToScreenVector2();

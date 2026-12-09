@@ -8,53 +8,74 @@ using static elemio.Icon_Structs;
 
 namespace elemio;
 
-// !!! review
 internal static class Icon_Draw {
-
     internal static void Update(float elapsed_seconds) {
-        Coords2 mouse_position = Mouse_Handler.GetPosition(CoordSpace.GlobalSpace);
+        foreach (Building building in Building_Handler.Buildings)
+            Update(building, elapsed_seconds);
 
-        foreach (Building building in Building_Handler.Buildings) {
-            building.SetIconFocused(Map_Focus.IsFocused(building));
-            building.SetIconHovered(
-                Map_Focus.IsHovered(building, mouse_position)
-            );
-
-            bool is_focus_animation_active =
-                building.Icon_Is_Focused || building.Icon_Is_Hovered;
-            bool is_peripheral_animation_active =
-                building.Icon_Is_Hovered && !building.Icon_Is_Focused;
-
-            if (is_focus_animation_active)
-                building.Icon_Focus_Animation.WindUp();
-            else
-                building.Icon_Focus_Animation.WindDown();
-
-            if (is_peripheral_animation_active)
-                building.Peripheral_Offset_Animation.WindUp();
-            else
-                building.Peripheral_Offset_Animation.WindDown();
-
-            building.Icon_Focus_Animation.Update(elapsed_seconds);
-            building.Peripheral_Offset_Animation.Update(elapsed_seconds);
-
-            if (is_peripheral_animation_active)
-                building.UpdatePeripheralAnimations(elapsed_seconds);
-        }
+        foreach (Caravan caravan in Caravan_Handler.Caravans)
+            Update(caravan, elapsed_seconds);
     }
 
     internal static void Draw() {
         foreach (Building building in Building_Handler.Buildings)
-            Draw(
-                building.Icon,
-                building.GetAnimationPosition(),
-                building.Icon_Focus_Animation.Alpha
-            );
+            Draw(building);
+
+        foreach (Caravan caravan in Caravan_Handler.Caravans)
+            Draw(caravan);
     }
 
-    internal static void Draw(
+    private static void Update(
+        IconObject icon_object,
+        float elapsed_seconds) {
+
+        icon_object.SetIconFocused(Map_Focus.IsFocused(icon_object));
+        icon_object.SetIconHovered(Map_Focus.IsHovered(icon_object));
+        icon_object.Update(elapsed_seconds);
+    }
+
+    private static void Draw(IconObject icon_object) {
+        float focus_alpha = icon_object.Icon_Focus_Animation.Alpha;
+        float texture_scale = GetTextureScale(icon_object);
+
+        DrawTexture(
+            icon_object.Icon,
+            icon_object.GetAnimationPosition(),
+            texture_scale,
+            icon_object.GetSpriteRotationRads(),
+            focus_alpha
+        );
+
+        foreach (AnimationIcon animation_icon in icon_object.Animation_Icons) {
+            DrawTexture(
+                animation_icon.Icon,
+                animation_icon.Center,
+                texture_scale,
+                icon_object.GetSpriteRotationRads()
+                    + animation_icon.Rotation_Rads,
+                focus_alpha
+            );
+        }
+    }
+
+    private static float GetTextureScale(IconObject icon_object) {
+        Texture2D texture = icon_object.Icon.Icon_Data.Texture;
+        float camera_scale = Texture_Downscale_Handler.GetCameraScale(
+            CoordSpace.GlobalSpace
+        );
+
+        return Server_Settings.gridline_point_spacing
+            * camera_scale
+            * Client_Settings.icon_default_scale_factor
+            / Math.Max(texture.Width, texture.Height)
+            * icon_object.GetFocusScale();
+    }
+
+    private static void DrawTexture(
         Icon icon,
-        Coords2 animation_position,
+        Coords2 position,
+        float texture_scale,
+        float global_rotation,
         float focus_alpha) {
 
         ArgumentNullException.ThrowIfNull(icon.Icon_Data.Texture);
@@ -62,20 +83,6 @@ internal static class Icon_Draw {
         ArgumentOutOfRangeException.ThrowIfGreaterThan(focus_alpha, 1f);
 
         Texture2D texture = icon.Icon_Data.Texture;
-        float camera_scale = Texture_Downscale_Handler.GetCameraScale(
-            CoordSpace.GlobalSpace
-        );
-        float texture_scale = Server_Settings.gridline_point_spacing
-            * camera_scale
-            * Client_Settings.icon_default_scale_factor
-            / Math.Max(texture.Width, texture.Height);
-
-        texture_scale *= Lerp(
-            focus_alpha,
-            1f,
-            Client_Settings.icon_focus_upscale_factor
-        );
-
         Vector3 color_dull = icon.Team.Color_Dull.ToVector3();
         Vector3 color_bright = icon.Team.Color_Bright.ToVector3();
         Color color = new(
@@ -84,23 +91,16 @@ internal static class Icon_Draw {
             Lerp(focus_alpha, color_dull.Z, color_bright.Z)
         );
 
-        Vector2 position = animation_position.ToScreenVector2();
-        Vector2 resource_offset_screen = new(
-            icon.Icon_Data.Resource_Offset.X * camera_scale,
-            -icon.Icon_Data.Resource_Offset.Y * camera_scale
-        );
-
-        Shape_Handler.Sprite_Batch.Draw(
+        ShapeObject_Handler.Sprite_Batch.Draw(
             texture,
-            position + resource_offset_screen,
+            position.ToScreenVector2(),
             sourceRectangle: null,
             color: color,
-            rotation: 0f,
+            rotation: -global_rotation,
             origin: new Vector2(texture.Width / 2f, texture.Height / 2f),
             scale: texture_scale,
             effects: SpriteEffects.None,
             layerDepth: 0f
         );
     }
-
 }

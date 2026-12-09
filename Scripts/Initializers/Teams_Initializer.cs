@@ -43,8 +43,8 @@ internal static class Teams_Initializer {
 
         _Green_Team = new(
             "Green",
-            new Color(0f, 0.2f, 0.2f),
-            new Color(0f, 0.4f, 0.4f),
+            new Color(0f, 0.3f, 0.3f),
+            new Color(0f, 0.6f, 0.6f),
             icon_pack
         );
 

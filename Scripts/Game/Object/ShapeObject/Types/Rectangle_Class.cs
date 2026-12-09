@@ -4,12 +4,11 @@ using static elemio.Coord_Structs;
 using static elemio.Direction_Struct;
 using static elemio.Vector2Line_Struct;
 using static elemio.Edge_Struct;
+using static elemio.Corner_Struct;
 
 namespace elemio;
 
-internal sealed class Rectangle : Shape {
-    // !!! Rotate points with respect to center - implement new functions,
-    // do here and for circle, then update Shape_Draw to depend more on these points
+internal sealed class Rectangle : ShapeObject {
 
     private float _Width;
     internal float Width {
@@ -48,7 +47,12 @@ internal sealed class Rectangle : Shape {
     private Edge? _Left_Edge;
     internal Edge Left_Edge {
         get {
-            _Left_Edge ??= new(Center.Minus(Width_Half, 0f), Direction);
+            _Left_Edge ??= new(
+                Center,
+                new Vector2(0f, Width_Half),
+                new Direction2(1f, 0f),
+                Direction
+            );
             return _Left_Edge.Value;
         }
     }
@@ -56,7 +60,12 @@ internal sealed class Rectangle : Shape {
     private Edge? _Right_Edge;
     internal Edge Right_Edge {
         get {
-            _Right_Edge ??= new(Center.Plus(Width_Half, 0f), Direction);
+            _Right_Edge ??= new(
+                Center,
+                new Vector2(0f, -Width_Half),
+                new Direction2(1f, 0f),
+                Direction
+            );
             return _Right_Edge.Value;
         }
     }
@@ -64,7 +73,12 @@ internal sealed class Rectangle : Shape {
     private Edge? _Top_Edge;
     internal Edge Top_Edge {
         get {
-            _Top_Edge ??= new(Center.Plus(0f, Height_Half), Direction);
+            _Top_Edge ??= new(
+                Center,
+                new Vector2(Height_Half, 0f),
+                new Direction2(0f, 1f),
+                Direction
+            );
             return _Top_Edge.Value;
         }
     }
@@ -72,50 +86,59 @@ internal sealed class Rectangle : Shape {
     private Edge? _Bottom_Edge;
     internal Edge Bottom_Edge {
         get {
-            _Bottom_Edge ??= new(Center.Minus(0f, Height_Half), Direction);
+            _Bottom_Edge ??= new(
+                Center,
+                new Vector2(-Height_Half, 0f),
+                new Direction2(0f, 1f),
+                Direction
+            );
             return _Bottom_Edge.Value;
         }
     }
 
-    private Coords2? _Top_Left_Corner;
-    internal Coords2 Top_Left_Corner {
+    private Corner? _Top_Left_Corner;
+    internal Corner Top_Left_Corner {
         get {
             _Top_Left_Corner ??= new(
-                new(-Width_Half, -Height_Half),
-                Coord_Space
+                Center,
+                new Vector2(Height_Half, Width_Half),
+                Direction
             );
             return _Top_Left_Corner.Value;
         }
     }
 
-    private Coords2? _Top_Right_Corner;
-    internal Coords2 Top_Right_Corner {
+    private Corner? _Top_Right_Corner;
+    internal Corner Top_Right_Corner {
         get {
             _Top_Right_Corner ??= new(
-                new(Width_Half, -Height_Half),
-                Coord_Space
+                Center,
+                new Vector2(Height_Half, -Width_Half),
+                Direction
             );
             return _Top_Right_Corner.Value;
         }
     }
 
-    private Coords2? _Bottom_Left_Corner;
-    internal Coords2 Bottom_Left_Corner {
+    private Corner? _Bottom_Left_Corner;
+    internal Corner Bottom_Left_Corner {
         get {
             _Bottom_Left_Corner ??= new(
-                new(-Width_Half, Height_Half),
-                Coord_Space
+                Center,
+                new Vector2(-Height_Half, Width_Half),
+                Direction
             );
             return _Bottom_Left_Corner.Value;
         }
     }
 
-    private Coords2? _Bottom_Right_Corner;
-    internal Coords2 Bottom_Right_Corner {
+    private Corner? _Bottom_Right_Corner;
+    internal Corner Bottom_Right_Corner {
         get {
             _Bottom_Right_Corner ??= new(
-                new(Width_Half, Height_Half),
-                Coord_Space
+                Center,
+                new Vector2(-Height_Half, -Width_Half),
+                Direction
             );
             return _Bottom_Right_Corner.Value;
         }
@@ -124,10 +147,7 @@ internal sealed class Rectangle : Shape {
     private Coords2? _Left_Edge_Midpoint;
     internal Coords2 Left_Edge_Midpoint {
         get {
-            _Left_Edge_Midpoint ??= new(
-                new(-Width_Half, 0f),
-                Coord_Space
-            );
+            _Left_Edge_Midpoint ??= Left_Edge.Intercept;
             return _Left_Edge_Midpoint.Value;
         }
     }
@@ -135,10 +155,7 @@ internal sealed class Rectangle : Shape {
     private Coords2? _Right_Edge_Midpoint;
     internal Coords2 Right_Edge_Midpoint {
         get {
-            _Right_Edge_Midpoint ??= new(
-                new(Width_Half, 0f),
-                Coord_Space
-            );
+            _Right_Edge_Midpoint ??= Right_Edge.Intercept;
             return _Right_Edge_Midpoint.Value;
         }
     }
@@ -146,10 +163,7 @@ internal sealed class Rectangle : Shape {
     private Coords2? _Top_Edge_Midpoint;
     internal Coords2 Top_Edge_Midpoint {
         get {
-            _Top_Edge_Midpoint ??= new(
-                new(0f, -Height_Half),
-                Coord_Space
-            );
+            _Top_Edge_Midpoint ??= Top_Edge.Intercept;
             return _Top_Edge_Midpoint.Value;
         }
     }
@@ -157,10 +171,7 @@ internal sealed class Rectangle : Shape {
     private Coords2? _Bottom_Edge_Midpoint;
     internal Coords2 Bottom_Edge_Midpoint {
         get {
-            _Bottom_Edge_Midpoint ??= new(
-                new(0f, Height_Half),
-                Coord_Space
-            );
+            _Bottom_Edge_Midpoint ??= Bottom_Edge.Intercept;
             return _Bottom_Edge_Midpoint.Value;
         }
     }

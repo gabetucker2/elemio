@@ -1,4 +1,8 @@
 <Project>
+  <PropertyGroup>
+    <!-- Content must run on every game build, including Visual Studio builds. -->
+    <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
+  </PropertyGroup>
   <Target Name="BuildContent" AfterTargets="BeforeBuild" Condition="'$(DesignTimeBuild)' != 'true'">
     <MSBuild Projects="$(MSBuildThisFileDirectory)Content.csproj" Targets="Build" Properties="Configuration=Debug" RemoveProperties="TargetFramework;RuntimeIdentifier;RuntimeIdentifiers;SelfContained">
       <Output TaskParameter="TargetOutputs" ItemName="_ContentBuilderAssembly" />
@@ -7,7 +11,7 @@
       <ContentOutput>$([MSBuild]::NormalizePath('$(ProjectDir)', '$(OutputPath)').TrimEnd('\/'))</ContentOutput>
       <ContentTemp>$([MSBuild]::NormalizePath('$(ProjectDir)', '$(IntermediateOutputPath)').TrimEnd('\/'))</ContentTemp>
       <ContentSource>$([MSBuild]::NormalizePath('$(MSBuildThisFileDirectory)').TrimEnd('\/'))</ContentSource>
-      <ContentArgs>build -p $(MonoGamePlatform) -s "$(ContentSource)" -o "$(ContentOutput)" -i "$(ContentTemp)"</ContentArgs>
+      <ContentArgs>build --rebuild -p $(MonoGamePlatform) -s "$(ContentSource)" -o "$(ContentOutput)" -i "$(ContentTemp)"</ContentArgs>
       <ContentCommand>@(_ContentBuilderAssembly->'%(RootDir)%(Directory)%(Filename)')</ContentCommand>
     </PropertyGroup>
     <Exec Command="&quot;$(ContentCommand)&quot; $(ContentArgs)" WorkingDirectory="$(MSBuildThisFileDirectory)..\" CustomErrorRegularExpression="\[E\] .+" CustomWarningRegularExpression="\[W\] .+" />

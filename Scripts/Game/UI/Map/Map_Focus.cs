@@ -5,74 +5,107 @@ using static elemio.Coord_Structs;
 namespace elemio;
 
 internal static class Map_Focus {
+    private static IconObject _Focused_Icon_Object;
+    private static IconObject _Hovered_Icon_Object;
 
-    private static Building _Focused_Building;
-    private static bool _Focus_Button_Was_Down;
-
-    internal static Building Focused_Building => _Focused_Building;
+    internal static IconObject Focused_Icon_Object => _Focused_Icon_Object;
+    internal static IconObject Hovered_Icon_Object => _Hovered_Icon_Object;
+    internal static Building Focused_Building =>
+        _Focused_Icon_Object as Building;
 
     internal static void Update() {
-        bool focus_button_is_down = Mouse_Handler.IsButtonDown(
-            Client_Settings.focus
+        Coords2 mouse_position = Mouse_Handler.GetPosition(
+            CoordSpace.GlobalSpace
         );
-        bool focus_button_was_released =
-            !focus_button_is_down
-            && _Focus_Button_Was_Down;
+        UpdateHoveredIconObject(mouse_position);
 
-        _Focus_Button_Was_Down = focus_button_is_down;
-
-        if (!focus_button_was_released)
+        if (!Controls_Handler.ClickCompleted(Client_Settings.focus))
             return;
 
-        Coords2 mouse_position = Mouse_Handler.GetPosition(CoordSpace.GlobalSpace);
-        Building clicked_building = GetHoveredBuilding(mouse_position);
-
-        _Focused_Building = ReferenceEquals(clicked_building, _Focused_Building)
+        _Focused_Icon_Object = ReferenceEquals(
+            _Hovered_Icon_Object,
+            _Focused_Icon_Object
+        )
             ? null
-            : clicked_building;
+            : _Hovered_Icon_Object;
     }
 
-    internal static bool IsFocused(Building building) =>
-        ReferenceEquals(building, _Focused_Building);
+    internal static bool IsFocused(IconObject icon_object) =>
+        ReferenceEquals(icon_object, _Focused_Icon_Object);
 
-    internal static bool IsHovered(
-        Building building,
+    internal static bool IsHovered(IconObject icon_object) =>
+        ReferenceEquals(icon_object, _Hovered_Icon_Object);
+
+    private static bool IsWithinHoverRadius(
+        IconObject icon_object,
         Coords2 mouse_position) {
 
+        float mouse_hover_radius = GetHoverRadius(icon_object);
         float mouse_hover_radius_squared =
-            Client_Settings.mouse_hover_radius
-            * Client_Settings.mouse_hover_radius;
+            mouse_hover_radius * mouse_hover_radius;
 
         return Vector2.DistanceSquared(
-            building.Tile.Coords2.V2,
+            icon_object.Center.V2,
             mouse_position.V2
         ) <= mouse_hover_radius_squared;
     }
 
     internal static void Reset() {
-        _Focused_Building = null;
-        _Focus_Button_Was_Down = false;
+        _Focused_Icon_Object = null;
+        _Hovered_Icon_Object = null;
     }
 
-    private static Building GetHoveredBuilding(Coords2 mouse_position) {
-        Building hovered_building = null;
-        float nearest_distance_squared =
-            Client_Settings.mouse_hover_radius
-            * Client_Settings.mouse_hover_radius;
+    private static void UpdateHoveredIconObject(Coords2 mouse_position) {
+        if (
+            _Hovered_Icon_Object is not null
+            && IsWithinHoverRadius(_Hovered_Icon_Object, mouse_position)
+        )
+            return;
 
-        foreach (Building building in Building_Handler.Buildings) {
-            float distance_squared = Vector2.DistanceSquared(
-                building.Tile.Coords2.V2,
-                mouse_position.V2
-            );
+        _Hovered_Icon_Object = GetHoveredIconObject(mouse_position);
+    }
 
-            if (distance_squared <= nearest_distance_squared) {
-                nearest_distance_squared = distance_squared;
-                hovered_building = building;
-            }
+    private static IconObject GetHoveredIconObject(Coords2 mouse_position) {
+        IconObject hovered_icon = null;
+        float nearest_distance_squared = float.PositiveInfinity;
+
+        foreach (Building building in Building_Handler.Buildings)
+            SelectIfNearer(building, mouse_position, ref hovered_icon, ref nearest_distance_squared);
+
+        foreach (Caravan caravan in Caravan_Handler.Caravans)
+            SelectIfNearer(caravan, mouse_position, ref hovered_icon, ref nearest_distance_squared);
+
+        return hovered_icon;
+    }
+
+    private static void SelectIfNearer(
+        IconObject candidate,
+        Coords2 mouse_position,
+        ref IconObject hovered_icon,
+        ref float nearest_distance_squared) {
+
+        float distance_squared = Vector2.DistanceSquared(
+            candidate.Center.V2,
+            mouse_position.V2
+        );
+        float hover_radius = GetHoverRadius(candidate);
+        float hover_radius_squared = hover_radius * hover_radius;
+
+        if (
+            distance_squared <= hover_radius_squared
+            && distance_squared <= nearest_distance_squared
+        ) {
+            nearest_distance_squared = distance_squared;
+            hovered_icon = candidate;
         }
-
-        return hovered_building;
     }
 
+    private static float GetHoverRadius(IconObject icon_object) =>
+        icon_object switch {
+            Building => Client_Settings.mouse_hover_building_radius,
+            Caravan => Client_Settings.mouse_hover_caravan_radius,
+            _ => throw new System.ArgumentOutOfRangeException(
+                nameof(icon_object)
+            )
+        };
 }

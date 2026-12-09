@@ -35,16 +35,20 @@ internal class Game1 : Game {
     }
 
     protected override void Initialize() {
+        Scene_Initializer.Initialize();
+        Scene_Handler.SelectScene(Client_Settings.Client_Scene_Name);
         base.Initialize();
     }
 
     protected override void LoadContent() {
+        Controls_Handler.Reset();
         Content_Handler.Initialize(Content);
         Element_Initializer.Initialize();
         IconPack_Initializer.Initialize();
         Teams_Initializer.Initialize();
         Building_Initializer.Initialize();
-        Shape_Handler.Initialize(GraphicsDevice);
+        Route_Initializer.Initialize();
+        ShapeObject_Handler.Initialize(GraphicsDevice);
         Prebake_Handler.Initialize();
         Camera_Handler.Initialize(Window);
 
@@ -54,13 +58,16 @@ internal class Game1 : Game {
     protected override void UnloadContent() {
         Camera_Handler.Uninitialize(Window);
         Prebake_Handler.Dispose();
-        Shape_Handler.Dispose();
+        ShapeObject_Handler.Dispose();
         Map_Focus.Reset();
+        Controls_Handler.Reset();
+        Route_Initializer.Uninitialize();
         Building_Initializer.Uninitialize();
         Teams_Initializer.Uninitialize();
         IconPack_Initializer.Uninitialize();
         Element_Initializer.Uninitialize();
         Content_Handler.Uninitialize(Content);
+        Scene_Handler.Uninitialize();
         base.UnloadContent();
     }
 
@@ -72,6 +79,7 @@ internal class Game1 : Game {
             Exit();
 #endif
 
+        Controls_Handler.Update();
         Camera_Zoom.Update();
         Mouse_Pan_Camera.Update();
         Map_Focus.Update();
@@ -81,11 +89,13 @@ internal class Game1 : Game {
     }
 
     protected override void Draw(GameTime game_time) {
-        GraphicsDevice.Clear(Client_Settings.Color_Background);
+        GraphicsDevice.Clear(
+            Scene_Handler.Active_Scene.Color_Background
+        );
 
-        Shape_Handler.Sprite_Batch.Begin();
+        ShapeObject_Handler.Sprite_Batch.Begin();
         Map_Client.Update();
-        Shape_Handler.Sprite_Batch.End();
+        ShapeObject_Handler.Sprite_Batch.End();
 
         // TODO: Add your drawing code here
 

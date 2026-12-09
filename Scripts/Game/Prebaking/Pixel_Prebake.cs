@@ -23,7 +23,7 @@ internal static class Pixel_Prebake {
         Dispose();
 
         _Texture = new Texture2D(
-            Shape_Handler.Graphics_Device,
+            ShapeObject_Handler.Graphics_Device,
             1,
             1
         );

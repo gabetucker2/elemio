@@ -22,7 +22,7 @@
     <Compile Include="..\..\Scripts\**\*.cs" />
   </ItemGroup>
   <ItemGroup>
-    <UpToDateCheckInput Include="..\..\Content\Assets\**\*" />
+    <UpToDateCheckInput Include="..\..\Content\Images\**\*" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="MonoGame.Framework.Native" Version="3.8.6.1" />

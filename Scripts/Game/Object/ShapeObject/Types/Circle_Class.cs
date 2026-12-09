@@ -7,7 +7,7 @@ using static elemio.Vector2Line_Struct;
 
 namespace elemio;
 
-internal sealed class Circle : Shape {
+internal sealed class Circle : ShapeObject {
     private float _Radius;
     internal float Radius {
         get => _Radius;

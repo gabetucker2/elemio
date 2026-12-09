@@ -59,7 +59,7 @@ internal static class Mouse_Gridline_Renderer {
                 if (!Building_Handler.HasBuildingAt(grid_tile)) {
                     float alpha = 1f - MathF.Sqrt(distance_squared) / render_radius;
 
-                    Shape_Draw.DrawX(
+                    ShapeObject_Draw.DrawX(
                         grid_position,
                         alpha
                     );

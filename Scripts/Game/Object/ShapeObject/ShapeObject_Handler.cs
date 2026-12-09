@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace elemio;
 
-internal static class Shape_Handler {
+internal static class ShapeObject_Handler {
     private static GraphicsDevice _Graphics_Device;
     internal static GraphicsDevice Graphics_Device {
         get {
@@ -17,7 +17,7 @@ internal static class Shape_Handler {
         get {
             if (_Sprite_Batch is null || _Sprite_Batch.IsDisposed) {
                 throw new InvalidOperationException(
-                    "Shape_Handler.Initialize must run before drawing shapes."
+                    "ShapeObject_Handler.Initialize must run before drawing shape objects."
                 );
             }
 

@@ -8,6 +8,54 @@ using static elemio.Edge_Struct;
 namespace elemio;
 
 internal static partial class Vector2Line_Struct {
+    internal static void DrawDashedLine(
+        this Vector2Line line,
+        float thickness,
+        float dash_length,
+        float dash_spacing,
+        Color color) {
+
+        if (dash_length == 0f) {
+            line.DrawDottedLine(thickness, dash_spacing, color);
+            return;
+        }
+
+        if (dash_spacing == 0f) {
+            line.DrawSolidLine(thickness, color);
+            return;
+        }
+
+        ShapeObject_Draw.DrawDashedLine(
+            line,
+            thickness,
+            dash_length,
+            dash_spacing,
+            color
+        );
+    }
+
+    internal static void DrawDottedLine(
+        this Vector2Line line,
+        float thickness,
+        float dot_spacing,
+        Color color) =>
+        ShapeObject_Draw.DrawDottedLine(
+            line,
+            thickness,
+            dot_spacing,
+            color
+        );
+
+    internal static void DrawSolidLine(
+        this Vector2Line line,
+        float thickness,
+        Color color) =>
+        ShapeObject_Draw.DrawRectangle(
+            new Rectangle(line, thickness),
+            color,
+            rounded_bot_top: true
+        );
+
     internal static Coords2 ProjectAlphaToCoords2(this Vector2Line v2l, float alpha) =>
         new(v2l.A.V2.Lerp(alpha, v2l.B.V2), v2l.Coord_Space);
 

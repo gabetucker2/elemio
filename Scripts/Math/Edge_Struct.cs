@@ -1,5 +1,7 @@
 ﻿using System;
 
+using Microsoft.Xna.Framework;
+
 using static elemio.Coord_Structs;
 using static elemio.Direction_Struct;
 using static elemio.Vector2Line_Struct;
@@ -43,6 +45,17 @@ internal static partial class Edge_Struct {
 
             Intercept = coords;
             Direction = __Direction;
+        }
+        public Edge(
+            Coords2 origin,
+            Vector2 local_offset,
+            Direction2 local_direction,
+            Direction2 object_direction) {
+
+            Intercept = origin.Plus(
+                local_offset.RotateByD2(Vector2.Zero, object_direction)
+            );
+            Direction = local_direction.RotateByD2(object_direction);
         }
         public Edge(Vector2Line v2l) : this(v2l.A, v2l.Direction) { }
 

@@ -8,8 +8,8 @@ using static elemio.Direction_Struct;
 
 namespace elemio;
 
-internal abstract class Shape : IShape {
-    private readonly List<Shape> _Children = [];
+internal class ShapeObject : IShapeObject {
+    private readonly List<ShapeObject> _Children = [];
 
     private Coords2 _Center;
     internal Coords2 Center {
@@ -46,10 +46,10 @@ internal abstract class Shape : IShape {
     }
 
     internal CoordSpace Coord_Space => Center.Coord_Space;
-    internal Shape Parent { get; private set; }
-    internal IReadOnlyList<Shape> Children => _Children;
+    internal ShapeObject Parent { get; private set; }
+    internal IReadOnlyList<ShapeObject> Children => _Children;
 
-    protected Shape(
+    protected ShapeObject(
         Coords2 __Center,
         Direction2? __Direction = null)
         : this(
@@ -59,7 +59,7 @@ internal abstract class Shape : IShape {
             __Direction
         ) { }
 
-    protected Shape(
+    protected ShapeObject(
         Vector2 __Center,
         CoordSpace __Coord_Space,
         Direction2? __Direction = null)
@@ -70,7 +70,7 @@ internal abstract class Shape : IShape {
             __Direction
         ) { }
 
-    protected Shape(
+    protected ShapeObject(
         Coords1 x_center,
         Coords1 y_center,
         CoordSpace __Coord_Space,
@@ -82,7 +82,7 @@ internal abstract class Shape : IShape {
             __Direction
         ) { }
 
-    protected Shape(
+    protected ShapeObject(
         float x_center,
         float y_center,
         CoordSpace __Coord_Space,
@@ -92,13 +92,13 @@ internal abstract class Shape : IShape {
         _Direction = __Direction ?? Server_Settings.Default_Direction;
     }
 
-    internal void AddChild(Shape child) {
+    internal void AddChild(ShapeObject child) {
         ArgumentNullException.ThrowIfNull(child);
 
         if (ReferenceEquals(this, child))
-            throw new InvalidOperationException("A Shape cannot be its own child");
+            throw new InvalidOperationException("A ShapeObject cannot be its own child");
 
-        for (Shape ancestor = this; ancestor is not null; ancestor = ancestor.Parent) {
+        for (ShapeObject ancestor = this; ancestor is not null; ancestor = ancestor.Parent) {
             if (ReferenceEquals(ancestor, child))
                 throw new InvalidOperationException("Adding this child would cause recursivity");
         }
@@ -112,7 +112,7 @@ internal abstract class Shape : IShape {
         child.InvalidateHierarchy();
     }
 
-    internal bool RemoveChild(Shape child) {
+    internal bool RemoveChild(ShapeObject child) {
         ArgumentNullException.ThrowIfNull(child);
 
         if (!_Children.Remove(child))
@@ -126,13 +126,13 @@ internal abstract class Shape : IShape {
     private void InvalidateHierarchy() {
         InvalidateCoords();
 
-        foreach (Shape child in _Children)
+        foreach (ShapeObject child in _Children)
             child.InvalidateHierarchy();
     }
 
-    protected abstract void InvalidateCoords();
+    protected virtual void InvalidateCoords() { }
 
-    Coords2 IShape.Center => Center;
-    Direction2 IShape.Direction => Direction;
-    CoordSpace IShape.Coord_Space => Coord_Space;
+    Coords2 IShapeObject.Center => Center;
+    Direction2 IShapeObject.Direction => Direction;
+    CoordSpace IShapeObject.Coord_Space => Coord_Space;
 }

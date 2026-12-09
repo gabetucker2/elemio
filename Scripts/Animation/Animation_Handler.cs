@@ -109,6 +109,7 @@ internal sealed class Animation_Handler {
     private float GetAnimationProgress() {
         switch (_Animation_Type) {
             case AnimationType.Lerp:
+            case AnimationType.Rotate:
                 return _Progress;
 
             case AnimationType.Tanh:
