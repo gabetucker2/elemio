@@ -11,6 +11,8 @@ internal class Game1 : Game {
 
     public Game1() {
         _graphics = new GraphicsDeviceManager(this);
+        IsFixedTimeStep = false;
+        _graphics.SynchronizeWithVerticalRetrace = true;
         ConfigureWindow();
         Content.RootDirectory = "Content";
         IsMouseVisible = true;
