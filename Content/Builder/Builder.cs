@@ -41,6 +41,8 @@ internal class Builder : ContentBuilder {
     public override IContentCollection GetContentCollection() {
         var content = new ContentCollection();
 
+        content.Include<WildcardRule>("Images/Icons/Packs/*.png");
+
         // No content is imported by default.
         // Define your content collection rules here.
         //

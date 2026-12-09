@@ -37,6 +37,10 @@ internal class Game1 : Game {
     }
 
     protected override void LoadContent() {
+        Content_Handler.Initialize(Content);
+        IconPack_Initializer.Initialize();
+        Teams_Initializer.Initialize();
+        Building_Initializer.Initialize();
         Shape_Handler.Initialize(GraphicsDevice);
         Shape_Initializer.Initialize();
         Camera_Handler.Initialize(Window);
@@ -48,6 +52,10 @@ internal class Game1 : Game {
         Camera_Handler.Uninitialize(Window);
         Shape_Initializer.Dispose();
         Shape_Handler.Dispose();
+        Building_Initializer.Uninitialize();
+        Teams_Initializer.Uninitialize();
+        IconPack_Initializer.Uninitialize();
+        Content_Handler.Uninitialize(Content);
         base.UnloadContent();
     }
 

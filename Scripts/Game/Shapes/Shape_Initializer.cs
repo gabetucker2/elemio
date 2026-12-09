@@ -41,10 +41,10 @@ internal static class Shape_Initializer {
         Circle_Textures.Clear();
     }
 
-    internal static Texture2D GetCircleTexture(Circle circle) {
-        ArgumentOutOfRangeException.ThrowIfLessThan(circle.Diameter, 0f);
-
-        int texture_diameter = Math.Max(1, (int)MathF.Ceiling(circle.Diameter));
+    internal static Texture2D GetCircleTexture(float camera_pixel_radius) {
+        int texture_diameter = Texture_Downscale_Handler.GetSourceTextureDiameter(
+            camera_pixel_radius
+        );
 
         if (
             Circle_Textures.TryGetValue(texture_diameter, out Texture2D circle_texture)

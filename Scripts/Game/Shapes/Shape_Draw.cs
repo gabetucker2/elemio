@@ -65,9 +65,7 @@ internal static class Shape_Draw {
         Texture2D pixel_texture = Shape_Initializer.Pixel_Texture;
 
         Vector2 center_screen = rectangle.Center.ToScreenVector2();
-        float camera_scale = rectangle.Coord_Space == CoordSpace.GlobalSpace
-            ? 1f / Camera_Handler.Main_Camera.Distance
-            : 1f;
+        float camera_scale = Texture_Downscale_Handler.GetCameraScale(rectangle.Coord_Space);
         Vector2 direction = rectangle.Direction.Delta;
         Vector2 direction_screen = new(direction.X, -direction.Y);
         float rotation = MathF.Atan2(direction_screen.Y, direction_screen.X);
@@ -108,22 +106,24 @@ internal static class Shape_Draw {
     internal static void DrawCircle(Circle circle, Color color) {
         ArgumentOutOfRangeException.ThrowIfLessThan(circle.Radius, 0f);
 
-        Texture2D circle_texture = Shape_Initializer.GetCircleTexture(circle);
+        float camera_pixel_radius = Texture_Downscale_Handler.GetCameraPixelRadius(
+            circle.Radius,
+            circle.Coord_Space
+        );
+        Texture2D circle_texture = Shape_Initializer.GetCircleTexture(camera_pixel_radius);
 
         Vector2 center_screen = circle.Center.ToScreenVector2();
-        float camera_scale = circle.Coord_Space == CoordSpace.GlobalSpace
-            ? 1f / Camera_Handler.Main_Camera.Distance
-            : 1f;
 
         Vector2 texture_origin = new(
             circle_texture.Width / 2f,
             circle_texture.Height / 2f
         );
 
-        Vector2 texture_scale = new(
-            circle.Diameter * camera_scale / circle_texture.Width,
-            circle.Diameter * camera_scale / circle_texture.Height
+        float texture_downscale = Texture_Downscale_Handler.GetTextureScale(
+            camera_pixel_radius,
+            circle_texture.Width
         );
+        Vector2 texture_scale = new(texture_downscale);
 
         Sprite_Batch.Draw(
             circle_texture,

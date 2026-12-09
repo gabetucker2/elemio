@@ -21,6 +21,11 @@ internal static class Mouse_Gridline_Renderer {
 
         for (int grid_y = minimum_grid_y; grid_y <= maximum_grid_y; grid_y++) {
             for (int grid_x = minimum_grid_x; grid_x <= maximum_grid_x; grid_x++) {
+                CoordsTile grid_tile = new(grid_x, grid_y);
+
+                if (Building_Handler.HasBuildingAt(grid_tile))
+                    continue;
+
                 Coords2 grid_position = new(
                     grid_x * grid_spacing,
                     grid_y * grid_spacing,

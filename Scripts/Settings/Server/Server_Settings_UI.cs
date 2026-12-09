@@ -1,10 +1,11 @@
 ﻿using Microsoft.Xna.Framework;
 
 using static elemio.Direction_Struct;
+using static elemio.Team_Structs;
 
 namespace elemio;
 
-internal static class Server_Settings {
+internal static partial class Server_Settings {
     internal const float counter_mult_offset_per_t1 = 0.1f;
 
     internal const float line_default_alpha_perpendicular = 0.5f; // Default perp line alpha to midpoint
