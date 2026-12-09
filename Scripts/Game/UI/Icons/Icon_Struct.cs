@@ -1,16 +1,13 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+using static elemio.Team_Structs;
 
 namespace elemio;
 
 internal static partial class Icon_Structs {
     internal readonly struct Icon(
-        Texture2D __Texture,
-        Vector2 __Resource_Offset,
-        Color __Color) {
+        IconData __Icon_Data,
+        Team __Team) {
 
-        internal readonly Texture2D Texture = __Texture;
-        internal readonly Vector2 Resource_Offset = __Resource_Offset;
-        internal readonly Color Color = __Color;
+        internal readonly IconData Icon_Data = __Icon_Data;
+        internal readonly Team Team = __Team;
     }
 }

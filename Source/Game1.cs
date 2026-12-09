@@ -74,7 +74,7 @@ internal class Game1 : Game {
     }
 
     protected override void Draw(GameTime game_time) {
-        GraphicsDevice.Clear(Client_Settings.Background_Color);
+        GraphicsDevice.Clear(Client_Settings.Color_Background);
 
         Shape_Handler.Sprite_Batch.Begin();
         Map_Client.Update();

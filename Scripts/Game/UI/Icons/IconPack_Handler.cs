@@ -8,10 +8,10 @@ namespace elemio;
 // !!! review
 internal static class IconPack_Handler {
 
-    internal static Dictionary<string, IconPack> _Icon_Packs;
+    internal static Dictionary<string, IconPackData> _Icon_Packs;
     private static bool _Initialized;
 
-    public static Dictionary<string, IconPack> Icon_Packs {
+    public static Dictionary<string, IconPackData> Icon_Packs {
         get {
             if (!_Initialized)
                 throw new InvalidOperationException(
@@ -22,7 +22,7 @@ internal static class IconPack_Handler {
         }
     }
 
-    internal static void Initialize(IEnumerable<IconPack> icon_packs) {
+    internal static void Initialize(IEnumerable<IconPackData> icon_packs) {
         ArgumentNullException.ThrowIfNull(icon_packs);
 
         if (_Initialized)
@@ -30,11 +30,11 @@ internal static class IconPack_Handler {
                 "IconPack_Handler cannot be initialized more than once."
             );
 
-        Dictionary<string, IconPack> icon_packs_by_name = new(
+        Dictionary<string, IconPackData> icon_packs_by_name = new(
             StringComparer.Ordinal
         );
 
-        foreach (IconPack icon_pack in icon_packs) {
+        foreach (IconPackData icon_pack in icon_packs) {
             if (string.IsNullOrWhiteSpace(icon_pack.Name))
                 throw new InvalidOperationException(
                     "Icon packs must have a non-empty name."

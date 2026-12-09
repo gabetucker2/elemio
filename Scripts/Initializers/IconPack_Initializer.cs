@@ -9,8 +9,8 @@ internal static class IconPack_Initializer {
     // Manually add below ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
     internal static void Initialize() {
-        IconPack[] icon_packs = [
-            new IconPack(
+        IconPackData[] icon_packs = [
+            new IconPackData(
                 "Adobe",
                 "Images/Icons/Packs/Adobe",
                 Vector2.Zero,

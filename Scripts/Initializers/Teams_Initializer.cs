@@ -32,22 +32,20 @@ internal static class Teams_Initializer {
                 "Teams_Initializer cannot be initialized more than once."
             );
 
-        IconPack icon_pack = IconPack_Handler.Icon_Packs["Adobe"];
+        IconPackData icon_pack = IconPack_Handler.Icon_Packs["Adobe"];
 
         _Agnostic_Team = new(
             "Agnostic",
             new(0.1f, 0.1f, 0.2f),
-            icon_pack.Village,
-            icon_pack.Checkpoint,
-            icon_pack.City
+            new(0.2f, 0.2f, 0.4f),
+            icon_pack
         );
 
         _Green_Team = new(
             "Green",
             new Color(0f, 0.2f, 0.2f),
-            icon_pack.Village,
-            icon_pack.Checkpoint,
-            icon_pack.City
+            new Color(0f, 0.4f, 0.4f),
+            icon_pack
         );
 
         _Initialized = true;

@@ -6,17 +6,14 @@ namespace elemio;
 internal static class Team_Structs {
     internal struct Team(
         string __Name,
-        Color __Color,
-        Icon __Icon_Village,
-        Icon __Icon_Checkpoint,
-        Icon __Icon_City) {
+        Color __Color_Dull,
+        Color __Color_Bright,
+        IconPackData __Icon_Pack_Data) {
 
         // !!! improve later
         internal string Name = __Name;
-        internal Color Color = __Color; // !!! should outsource to custom color struct
-        internal Icon
-            Icon_Village = __Icon_Village,
-            Icon_Checkpoint = __Icon_Checkpoint,
-            Icon_City = __Icon_City;
+        internal Color Color_Dull = __Color_Dull;// !!! should outsource to custom color struct
+        internal Color Color_Bright = __Color_Bright;
+        internal IconPackData Icon_Pack_Data = __Icon_Pack_Data;
     }
 }

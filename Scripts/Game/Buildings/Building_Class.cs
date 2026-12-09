@@ -20,12 +20,14 @@ internal abstract class Building : IBuilding {
         Tile = __Tile;
         Building_Type = __Building_Type;
 
-        Icon = Building_Type switch {
-            BuildingType.Village => __Team.Icon_Village,
-            BuildingType.Checkpoint => __Team.Icon_Checkpoint,
-            BuildingType.City => __Team.Icon_City,
+        IconData icon_data = Building_Type switch {
+            BuildingType.Village => __Team.Icon_Pack_Data.Village,
+            BuildingType.Checkpoint => __Team.Icon_Pack_Data.Checkpoint,
+            BuildingType.City => __Team.Icon_Pack_Data.City,
             _ => throw new Exception(),
         };
+
+        Icon = new(icon_data, __Team);
     }
 
     BuildingType IBuilding.Building_Type => Building_Type;

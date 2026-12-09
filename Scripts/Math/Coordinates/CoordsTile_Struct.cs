@@ -5,13 +5,18 @@ internal static partial class Coord_Structs {
 
         internal int X { get; private set; }
         internal int Y { get; private set; }
-        //internal Building 
+
+        internal bool Enabled =>
+            Mouse_Gridline_Renderer.IsTileEnabled(this);
+
+        internal static float GetRowXOffset(int y) =>
+            y % 2 != 0 ? 0.5f : 0f;
 
         private Coords2? _Coords2;
         internal Coords2 Coords2 {
             get {
                 _Coords2 ??= new(
-                    X * Server_Settings.gridline_point_spacing,
+                    (X + GetRowXOffset(Y)) * Server_Settings.gridline_point_spacing,
                     Y * Server_Settings.gridline_point_spacing,
                     CoordSpace.GlobalSpace
                 );

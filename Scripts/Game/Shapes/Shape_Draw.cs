@@ -6,35 +6,30 @@ using static elemio.Vector2Line_Struct;
 using static elemio.Coord_Structs;
 using static elemio.Shape_Handler;
 using static elemio.Math_Helper;
+using static elemio.Float_Functions_Extension;
 
 namespace elemio;
 
 internal static class Shape_Draw {
-    internal static void DrawPlus(Coords2 grid_coords2, Color color) {
-        float half_line_len = Client_Settings.plus_lines_lengths / 2f;
-        Vector2Line l_horiz = new(
-            new Vector2(grid_coords2.X.F - half_line_len, grid_coords2.Y.F),
-            new Vector2(grid_coords2.X.F + half_line_len, grid_coords2.Y.F),
-            grid_coords2.Coord_Space
-        );
-        Vector2Line l_vert = l_horiz.Perpendicular(0.5f);
 
-        Rectangle r_horiz = new(
-            l_horiz,
+    internal static void DrawX(Coords2 grid_coords2, float alpha) {
+        ArgumentOutOfRangeException.ThrowIfLessThan(alpha, 0f);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(alpha, 1f);
+
+        Vector3 background_color = Client_Settings.Color_Background.ToVector3();
+        Vector3 line_indicator_color = Client_Settings.Color_Line_Indicator.ToVector3();
+        Color color = new(
+            Lerp(alpha, background_color.X, line_indicator_color.X),
+            Lerp(alpha, background_color.Y, line_indicator_color.Y),
+            Lerp(alpha, background_color.Z, line_indicator_color.Z)
+        );
+
+        float line_thickness = Lerp(
+            alpha,
+            0f,
             Client_Settings.line_indicator_thickness
         );
-
-        Rectangle r_vert = new(
-            l_vert,
-            Client_Settings.line_indicator_thickness
-        );
-
-        DrawRectangle(r_horiz, color, Client_Settings.rounded_gridlines);
-        DrawRectangle(r_vert, color, Client_Settings.rounded_gridlines);
-    }
-
-    internal static void DrawX(Coords2 grid_coords2, Color color) {
-        float half_line_len = Client_Settings.plus_lines_lengths / 2f;
+        float half_line_len = Lerp(alpha, 0f, Client_Settings.plus_lines_lengths / 2f);
         Vector2Line l_horiz = new(
             new Vector2(grid_coords2.X.F - half_line_len, grid_coords2.Y.F),
             new Vector2(grid_coords2.X.F + half_line_len, grid_coords2.Y.F),
@@ -45,12 +40,12 @@ internal static class Shape_Draw {
 
         Rectangle r_diag_1 = new(
             l_diag_1,
-            Client_Settings.line_indicator_thickness
+            line_thickness
         );
 
         Rectangle r_diag_2 = new(
             l_diag_2,
-            Client_Settings.line_indicator_thickness
+            line_thickness
         );
 
         DrawRectangle(r_diag_1, color, Client_Settings.rounded_gridlines);
