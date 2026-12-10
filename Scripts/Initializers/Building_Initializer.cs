@@ -9,8 +9,8 @@ internal static class Building_Initializer {
         // Manually add below ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
         Building[] buildings = [
-             new Village(new(0, 0), Teams_Initializer.Green_Team),
-             new City(new(1, 0), Teams_Initializer.Green_Team),
+             new Village(new(0, 0), Teams_Initializer.Red_Team),
+             new City(new(1, 0), Teams_Initializer.Red_Team),
              new Checkpoint(new(-2, 2), Teams_Initializer.Agnostic_Team)
         ];
 

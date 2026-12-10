@@ -13,6 +13,8 @@ using static elemio.Team_Structs;
 namespace elemio;
 
 internal abstract class IconObject : ShapeObject {
+    private const uint Float_Animation_Random_Stream = 0xF10A7A11u;
+
     internal CoordsTile Tile { get; }
     internal Icon Icon { get; }
 
@@ -155,8 +157,14 @@ internal abstract class IconObject : ShapeObject {
                 animation.Update(elapsed_seconds);
         }
 
+        float animation_elapsed_seconds = elapsed_seconds * (
+            Icon_Is_Hovered || Icon_Is_Focused
+                ? float_animation_speed_factor
+                : 1f
+        );
+
         foreach (AnimationIcon animation_icon in _Animation_Icons) {
-            animation_icon.Update(elapsed_seconds);
+            animation_icon.Update(animation_elapsed_seconds);
             animation_icon.Center = GetAnimationIconPosition(animation_icon);
             animation_icon.Direction = Direction.RotateByRads(
                 animation_icon.Rotation_Rads
@@ -247,5 +255,9 @@ internal abstract class IconObject : ShapeObject {
         new(GetSpriteRotationRads(), AngleType.Radian);
 
     private static int GetAnimationSeed(CoordsTile tile) =>
-        unchecked(tile.X * 73856093 ^ tile.Y * 19349663 ^ 83492791);
+        Random_Seed.DeriveInt(
+            Float_Animation_Random_Stream,
+            tile.X,
+            tile.Y
+        );
 }

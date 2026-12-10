@@ -10,11 +10,6 @@ namespace elemio;
 internal static class IconPack_Initializer {
     private const string Adobe_Folder = "Images/Icons/Packs/Adobe";
 
-    internal const float
-        Adobe_Caravan_Animate_1_Rotations_Per_Second = 0.125f;
-    internal const float
-        Adobe_Caravan_Animate_2_Rotations_Per_Second = 0.175f;
-
     // Manually add below ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
     internal static void Initialize() {
@@ -32,17 +27,17 @@ internal static class IconPack_Initializer {
         AnimationIconDefinition[] caravan_animations = [
             new(
                 caravan_animate_1,
-                new Vector2(-0.287f, -0.49f),
+                new Vector2(-0.195f, -0.24f),
                 AnimationType.Rotate,
                 Rotation.Clockwise,
-                Adobe_Caravan_Animate_2_Rotations_Per_Second
+                0.125f
             ),
             new(
                 caravan_animate_2,
-                new Vector2(0.253f, -0.45f),
+                new Vector2(0.105f, -0.209f),
                 AnimationType.Rotate,
                 Rotation.Clockwise,
-                Adobe_Caravan_Animate_1_Rotations_Per_Second
+                0.15f
             )
         ];
 

@@ -5,6 +5,7 @@ namespace elemio;
 
 internal static partial class Coord_Structs {
     internal struct CoordsTile {
+        private const uint Variance_Random_Stream = 0x9E3779B9u;
 
         internal int X { get; private set; }
         internal int Y { get; private set; }
@@ -51,7 +52,11 @@ internal static partial class Coord_Structs {
             float variance_radius = Server_Settings.building_variance_radius;
             ArgumentOutOfRangeException.ThrowIfLessThan(variance_radius, 0f);
 
-            uint coordinate_hash = GetCoordinateHash(x, y);
+            uint coordinate_hash = Random_Seed.Derive(
+                Variance_Random_Stream,
+                x,
+                y
+            );
             float angle = coordinate_hash
                 / ((float)uint.MaxValue + 1f)
                 * MathF.PI
@@ -61,23 +66,6 @@ internal static partial class Coord_Structs {
                 MathF.Cos(angle),
                 MathF.Sin(angle)
             ) * variance_radius;
-        }
-
-        private static uint GetCoordinateHash(int x, int y) {
-            unchecked {
-                uint hash =
-                    (uint)x * 0x8DA6B343u
-                    ^ (uint)y * 0xD8163841u
-                    ^ 0x9E3779B9u;
-
-                hash ^= hash >> 16;
-                hash *= 0x7FEB352Du;
-                hash ^= hash >> 15;
-                hash *= 0x846CA68Bu;
-                hash ^= hash >> 16;
-
-                return hash;
-            }
         }
 
     }
